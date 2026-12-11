@@ -50,7 +50,7 @@
 
 <section data-titre="L'essentiel">
   <p>Pour comparer plusieurs conditions sur une variable quantitative, on trace souvent une barre par condition, à la hauteur de sa moyenne. On y ajoute une <strong>barre d'erreur</strong>, un trait fin qui montre la dispersion.</p>
-  <p>Voici les trois groupes de l'étude sur la musique, 30&nbsp;participants chacun. Ajoutez les barres d'erreur, puis les participants.</p>
+  <p>Voici les temps de réaction des trois groupes de l'étude sur la musique et la concentration (sans musique, musique classique, rock), 30&nbsp;participants chacun. Ajoutez les barres d'erreur, puis les participants.</p>
 
   <div data-widget="barres-erreur" data-config='{"id": "barres-erreur", "titre": "Temps de réaction moyen selon la musique écoutée", "axe": "Temps de réaction (ms)", "legende": "Barres d’erreur : ± 1 écart-type, de M − ET à M + ET", "bascules": ["Barres d’erreur (± 1 écart-type)", "Les participants, un point chacun"], "chevauchement": {"groupe": 2, "moyenneDe": 1}}'>
     <p data-cas="barres">Chaque barre monte jusqu'à la moyenne de son groupe. En moyenne, le groupe du classique a été le plus rapide.</p>
@@ -60,7 +60,7 @@
     <p data-cas="lecture"><strong>{groupe}</strong>, M = {m}&nbsp;ms et ET = {et}&nbsp;ms. De M − ET à M + ET, soit de {bas} à {haut}&nbsp;ms, on compte {dedans}&nbsp;participants sur {n}.</p>
   </div>
 
-  <p>D'autres graphiques utilisent d'autres barres d'erreur, que vous verrez plus tard. C'est pourquoi il faut toujours lire la légende.</p>
+  <p>D'autres graphiques utilisent d'autres barres d'erreur, comme l'erreur-type ou l'intervalle de confiance. C'est pourquoi il faut toujours lire la légende.</p>
   <p>Représenter les données sert aussi à les vérifier, avant toute analyse. Un graphique fait vite repérer les erreurs de saisie les plus grossières, les valeurs atypiques (<em>outliers</em> en anglais) et les formes inattendues.</p>
   <p>Un camarade a saisi les mêmes temps une seconde fois, et une faute de frappe s'y est glissée. Cherchez-la.</p>
 
@@ -96,8 +96,8 @@
       </div>
     </div>
     <div class="variante" data-titre="Avant les tests">
-      <p class="gq-intro">Pour comparer des groupes, beaucoup de tests, que vous verrez plus tard, demandent deux choses. Les valeurs doivent avoir à peu près une forme en cloche dans chaque groupe, et les groupes des dispersions comparables.</p>
-      <p class="gq-intro">Répondez pour les trois groupes de la musique, puis changez la dispersion du rock.</p>
+      <p class="gq-intro">Pour comparer des groupes, beaucoup de tests statistiques, présentés dans la partie « L'inférence statistique », demandent deux choses. Les valeurs doivent avoir à peu près une forme en cloche dans chaque groupe, et les groupes des dispersions comparables.</p>
+      <p class="gq-intro">Répondez d'abord pour les trois groupes de l'étude sur la musique, puis changez la dispersion du rock.</p>
       <div data-widget="avant-tests" data-config='{"id": "avant-tests", "groupe": 2, "libelle": "Dispersion du groupe rock", "legende": "Sous chaque groupe, un trait de M − ET à M + ET", "reglages": [{"nom": "Resserrée", "facteur": 0.4}, {"nom": "D’origine", "facteur": 1}, {"nom": "Étalée", "facteur": 2.5}]}'>
         <p data-cas="tel-quel">Les trois groupes, tels qu'ils ont été mesurés.</p>
         <p data-cas="change">Pour l'exercice, les temps du rock s'écartent maintenant {k}&nbsp;fois {sens} de leur moyenne. Leur forme, elle, n'a pas changé.</p>
@@ -138,6 +138,6 @@
     <li>Une barre d'erreur ne contient en général qu'une partie des valeurs. Les groupes se chevauchent souvent beaucoup, et une différence de moyennes ne veut pas dire que chacun fait mieux.</li>
     <li><strong>Représenter, c'est déjà analyser.</strong> Dès le début, un graphique de toutes les valeurs montre bien des erreurs, les valeurs isolées et les formes surprenantes.</li>
     <li>On corrige une erreur de saisie quand on retrouve la bonne valeur. Sinon, on retire seulement cette valeur, et on le signale. Une <strong>valeur atypique</strong> réelle se garde, on la signale et on réfléchit à son origine.</li>
-    <li>Beaucoup de tests, vus plus tard, demandent des valeurs à peu près en cloche dans chaque groupe et des dispersions comparables. Des groupes côte à côte permettent de le vérifier.</li>
+    <li>Beaucoup de tests statistiques, présentés dans la partie « L'inférence statistique », demandent des valeurs à peu près en cloche dans chaque groupe et des dispersions comparables. Des groupes côte à côte permettent de le vérifier.</li>
   </ul>
 </section>

@@ -65,9 +65,9 @@
       racine.querySelector('[data-v="m"]').textContent = `± ${f1(m)} pt`;
       verdict.innerHTML = `Avec ${fn(n)} personnes, la marge est de <strong>${f1(m)}&nbsp;points</strong>. `
         + (bas < 50
-          ? `La zone descend sous 50&nbsp;% : une vraie part inférieure à la moitié reste compatible avec ce sondage. On ne peut pas dire que le candidat est en tête.`
-          : `La zone reste au-dessus de 50&nbsp;% : ce sondage indique que le candidat est en tête, à condition que l'échantillon ne soit pas biaisé.`)
-        + (k < TAILLES.length - 1 ? ` Essayez ${fn(TAILLES[k + 1])} personnes, quatre fois plus : la marge est divisée par deux.` : '');
+          ? `La zone descend sous 50&nbsp;%. Une vraie part inférieure à la moitié reste donc compatible avec ce sondage. On ne peut pas dire que le candidat est en tête.`
+          : `La zone reste au-dessus de 50&nbsp;%. Ce sondage indique donc que le candidat est en tête, à condition que l'échantillon ne soit pas biaisé.`)
+        + (k < TAILLES.length - 1 ? ` Essayez ${fn(TAILLES[k + 1])} personnes, soit quatre fois plus. La marge est divisée par deux.` : '');
     }
 
     racine.addEventListener('click', ev => {

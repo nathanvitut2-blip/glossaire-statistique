@@ -14,7 +14,7 @@
 -->
 
 <section data-titre="L'essentiel">
-  <p>La notion précédente a posé une droite sur les 30 étudiants. Mais comment savoir si une droite est bonne&nbsp;? On regarde de combien elle se trompe pour chaque étudiant. Tout le monde ne se trompe pas de la même façon, donc il faut un chiffre qui résume toutes ces erreurs.</p>
+  <p>La notion « Une droite qui prédit » a posé une droite sur les 30 étudiants. Mais comment savoir si une droite est bonne&nbsp;? On regarde de combien elle se trompe pour chaque étudiant. Tout le monde ne se trompe pas de la même façon, donc il faut un chiffre qui résume toutes ces erreurs.</p>
 
   <div class="duo">
     <div class="carte-def" data-couleur="moyenne">
@@ -23,14 +23,14 @@
     </div>
     <div class="carte-def" data-couleur="mode">
       <h3><span class="pastille"></span>L'erreur totale</h3>
-      <p>On élève chaque erreur au carré, puis on additionne les 30 carrés. Les erreurs positives et négatives ne s'annulent plus, et les grosses erreurs pèsent beaucoup plus que les petites. D'autres mesures éviteraient aussi l'annulation, mais le carré est celui qui mène à la moyenne et à la droite des moindres carrés.</p>
+      <p>On élève chaque erreur au carré, puis on additionne les 30 carrés. Les erreurs positives et négatives ne s'annulent plus, et les grosses erreurs pèsent beaucoup plus que les petites. On pourrait aussi éviter l'annulation avec la valeur absolue des erreurs. Le carré est préféré, entre autres parce que c'est lui qui donne la moyenne quand on cherche une seule réponse pour tous, et la droite des moindres carrés quand on cherche une droite.</p>
     </div>
   </div>
 
   <p>Chaque trait orange est l'erreur d'un étudiant, la distance entre son point et la droite. Déplacez les points violets pour faire baisser l'erreur totale. Passez en carrés pour voir l'aire de chaque erreur. Une erreur deux fois plus grande donne un carré quatre fois plus grand.</p>
   <div data-widget="erreur" data-config='{"id": "erreur-droite"}'></div>
 
-  <p>La droite plate sert de point de comparaison. Elle prédit la même note, la moyenne, à tout le monde. Son erreur totale (339,4) mesure donc la variabilité des notes. En la divisant par 30, on retrouve la variance du chapitre 3, 11,3.</p>
+  <p>La droite plate sert de point de comparaison. Elle prédit la même note, la moyenne, à tout le monde. Son erreur totale (339,4) mesure donc la variabilité des notes. En la divisant par 30, on retrouve la variance des notes, 11,3, calculée comme dans la notion « Variance et écart-type ».</p>
   <p>Votre droite se juge par rapport à celle-là. La part d'erreur qu'elle supprime s'appelle le <strong>R²</strong>. Avec la meilleure droite, l'erreur tombe à 190,3, soit 44&nbsp;% de moins. On dit que le sommeil <strong>explique 44&nbsp;% de la variabilité</strong> des notes. Les 56&nbsp;% restants viennent d'autres facteurs que ce modèle ne contient pas, du hasard et des erreurs de mesure.</p>
   <p>Attention au mot « expliquer ». En statistique, il veut dire « permettre de prédire ». Il ne dit rien de la cause. Ici, le sommeil est une VI invoquée, et les étudiants qui dorment plus diffèrent peut-être aussi par leur travail ou leur stress. Une phrase plus prudente serait « 44&nbsp;% de la variabilité des notes est liée au sommeil ».</p>
   <p>La droite qui rend l'erreur totale la plus petite possible existe toujours, et le logiciel la calcule pour vous. On l'appelle la droite des moindres carrés. Vous avez pu la voir avec le bouton « Droite au plus près », et aucune autre droite ne fait mieux.</p>

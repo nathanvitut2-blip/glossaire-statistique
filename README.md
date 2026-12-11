@@ -4,7 +4,7 @@ Un glossaire de statistiques et de méthodologie pour la licence de psychologie,
 
 **Ouvrir le glossaire : https://nathanvitut2-blip.github.io/glossaire-statistique/**
 
-Version actuelle : 0.38.2 alpha. Le glossaire est en cours de construction, comme l'indique le numéro de version.
+Version actuelle : 0.38.3 alpha. Le glossaire est en cours de construction, comme l'indique le numéro de version.
 
 ## Transparence
 
@@ -22,7 +22,7 @@ Le dépôt montre comment le glossaire est fait et ce qui le justifie.
 
 Le glossaire suit une progression : décrire les données, puis comprendre ce que permet de conclure un échantillon, puis modéliser. La partie inférentielle adopte l'approche par comparaison de modèles (Judd, McClelland et Ryan) : un test revient à se demander si un modèle plus complexe prédit mieux les données qu'un modèle plus simple.
 
-**Disponible (version 0.38.2 alpha, 21 notions)**
+**Disponible (version 0.38.3 alpha, 21 notions)**
 
 1. La démarche scientifique : les cinq étapes d'une recherche ; faire parler les données.
 2. Les données et les variables : population et échantillon ; la qualité d'une mesure ; variables dépendantes et indépendantes ; types de variables et échelles de mesure ; coder une variable qualitative.
@@ -52,6 +52,6 @@ Textes, exemples, questions et données d'exemple : [CC BY-NC-SA 4.0](https://cr
 
 ## Citer
 
-Vital, N. (2026). *Glossaire statistique interactif* (version 0.38.2 alpha) [Application web]. Laboratoire CLLE.
+Vital, N. (2026). *Glossaire statistique interactif* (version 0.38.3 alpha) [Application web]. Laboratoire CLLE.
 
 Auteur : Nathan Vital, ORCID [0009-0007-4361-8504](https://orcid.org/0009-0007-4361-8504).

@@ -126,7 +126,7 @@
       if (!n) {
         t = `Dans l'étude réalisée, les étudiants sans écran au lit dorment <strong>${f1(o)}&nbsp;h de plus</strong> que les autres. Le hasard du tirage pourrait-il, à lui seul, produire un tel écart&nbsp;? Simulez une étude où il n'y a aucune différence dans la population, en tirant les deux groupes de 20 parmi les mêmes 5&nbsp;000 étudiants.`;
       } else if (n < 100) {
-        t = `<strong>Dans cette étude simulée, l'écart vaut ${f1(Math.abs(d))}&nbsp;h</strong>, alors que les deux groupes viennent de la même population. C'est la variabilité d'échantillonnage de la notion précédente.`
+        t = `<strong>Dans cette étude simulée, l'écart vaut ${f1(Math.abs(d))}&nbsp;h</strong>, alors que les deux groupes viennent de la même population. C'est la variabilité d'échantillonnage, vue dans la notion « À quoi sert l'inférence ? ».`
           + (n < 5 ? ' Simulez-en d\'autres.' : ' Cliquez sur « Simuler 100 fois » pour voir quels écarts le hasard seul produit.');
       } else {
         t = `Sur ${n.toLocaleString('fr-FR')} études où seul le hasard joue, ${loin ? (loin === 1 ? 'une seule donne' : loin + ' donnent') : 'aucune ne donne'} un écart au moins aussi grand que ${f1(o)}&nbsp;h, dans un sens ou dans l'autre${loin ? ' (points orange)' : ''}. La p-valeur ${loin ? 'vaut donc environ <strong>' + f3(p) : 'est donc inférieure à <strong>' + f3(1 / n)}</strong>.`;

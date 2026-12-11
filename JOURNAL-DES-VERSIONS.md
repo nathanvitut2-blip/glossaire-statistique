@@ -8,6 +8,17 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.38.3 alpha · 11 décembre 2026
+
+Relecture complète de la clarté des 21 notions, des 163 questions d'entraînement et des messages des activités. Le but est que chaque phrase se comprenne seule, y compris quand une question arrive dans un test qui mélange plusieurs notions.
+
+- Renvois imprécis remplacés par le nom de la notion visée : « la notion précédente », « le chapitre 3 », « le petit test de Variables dépendantes », « la suite du chapitre ».
+- « Vous verrez plus tard » remplacé par l'endroit où la notion est traitée (partie « L'inférence statistique », notion « Coder un groupe en 0 et 1 », chapitre « Comparer des modèles »), ou par l'information elle-même (erreur-type et intervalle de confiance pour les autres barres d'erreur).
+- Études présentées dès leur première mention : l'étude sur la musique et la concentration (90 participants, sans musique, classique ou rock), l'université imaginaire de 5 000 étudiants, l'étude sur les écrans au lit (dans les questions d'entraînement, qui peuvent être tirées seules).
+- Questions d'entraînement : une explication renvoyait à « la dernière réponse », alors que l'ordre des réponses est mélangé à chaque test. Elle cite maintenant la réponse visée. Les modèles 1 et 2 sont redéfinis dans l'énoncé.
+- Précisions : méthode des quotas, analogie de la soupe, phrase sur l'attribution d'un effet à la VI, pointures (44 clientes sur 1 000), conditions des tests (« certaines quantités, comme les écarts à la moyenne de chaque groupe »), approches de Fisher et de Neyman-Pearson datées et nommées, conditions d'une conclusion causale, valeur absolue et carré des erreurs, part du R² non expliquée.
+- Quelques phrases à deux-points découpées en phrases simples (activités sur la marge d'erreur et sur la droite, questions de régression).
+
 ## 0.38.2 alpha · 11 décembre 2026
 
 Retours de l'auteur sur la lisibilité des textes et sur une activité.

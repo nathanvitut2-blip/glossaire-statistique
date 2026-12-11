@@ -1,6 +1,6 @@
 <!-- Questions d'entraînement de la notion « Un test compare deux modèles » (test-deux-modeles). Même format que les autres fichiers de quiz. Familles (data-famille) : erreur : calculer ou comprendre l'erreur ; baisse : lire la baisse d'erreur. -->
 <div class="question">
-  <p class="enonce">Dans l'étude des écrans au lit, le modèle 1 prédit le même sommeil pour tous les étudiants. Quelle est cette prédiction ?</p>
+  <p class="enonce">Une étude compare le sommeil de 20 étudiants sans écran au lit et de 20 étudiants qui en regardent un. Le modèle 1 prédit le même sommeil pour tous les étudiants, sans tenir compte du groupe. Quelle est cette prédiction ?</p>
   <ol class="choix">
     <li>La moyenne du groupe sans écran au lit</li>
     <li>La médiane des étudiants qui regardent un écran</li>
@@ -10,19 +10,19 @@
   <p class="explication">Le modèle 1 ignore le groupe. Le meilleur pari, quand on ne sait rien de plus, est la moyenne de tous les étudiants.</p>
   <div class="rappel">
     <p>Le modèle 1 prédit pour chacun la moyenne de tous, sans tenir compte du groupe.</p>
-    <p class="exemple">Avec un écart de 0,9 h, la prédiction du modèle 1 est de 6,85 h pour les 40 étudiants.</p>
+    <p class="exemple">Avec 7,3 h sans écran et 6,4 h avec écran, le modèle 1 prédit 6,85 h pour chacun des 40 étudiants.</p>
   </div>
 </div>
 
 <div class="question" data-famille="erreur">
-  <p class="enonce">Un étudiant sans écran au lit dort 8,0 h. Le modèle 2 prédit 7,3 h pour son groupe. Quelle est son erreur ?</p>
+  <p class="enonce">Un étudiant sans écran au lit dort 8,0 h. Le modèle 2, qui tient compte du groupe, prédit 7,3 h, la moyenne de son groupe. Quelle est son erreur ?</p>
   <ol class="choix">
     <li data-correct>0,7 h</li>
     <li>7,3 h</li>
     <li>8,0 h</li>
     <li>15,3 h</li>
   </ol>
-  <p class="explication">L'erreur est l'écart entre le sommeil réel et la prédiction : 8,0 − 7,3 = 0,7 h. Pour l'erreur totale, on élève ensuite chaque erreur au carré (ici 0,49) avant d'additionner.</p>
+  <p class="explication">L'erreur est l'écart entre le sommeil réel et la prédiction, soit 8,0 − 7,3 = 0,7 h. Pour l'erreur totale, on élève ensuite chaque erreur au carré (ici 0,49) avant d'additionner.</p>
   <div class="rappel">
     <p>L'erreur d'un individu est l'écart entre sa valeur réelle et la valeur prédite par le modèle.</p>
     <p class="exemple">Un étudiant qui dort 6,0 h alors que le modèle prédit 7,3 h a une erreur de −1,3 h.</p>
@@ -55,7 +55,7 @@
   <p class="explication">Les moyennes de groupe s'ajustent aux données de l'échantillon, donc l'erreur ne peut pas augmenter. Elle baisse presque toujours un peu, même sans aucune différence dans la population.</p>
   <div class="rappel">
     <p>Le modèle avec les groupes ne fait jamais pire que celui sans groupes, même quand les groupes sont identiques dans la population.</p>
-    <p class="exemple">Dans les études simulées où seul le hasard joue, chaque point montre une petite baisse d'erreur.</p>
+    <p class="exemple">Quand on simule des études où seul le hasard joue, chacune donne une petite baisse d'erreur, jamais une hausse.</p>
   </div>
 </div>
 
@@ -67,10 +67,10 @@
     <li data-correct>On n'a aucune raison de préférer le modèle 2</li>
     <li>Les groupes sont identiques à 40 %</li>
   </ol>
-  <p class="explication">400 sur 1 000 donnent p = 0,40, bien au-dessus de 0,05. Le hasard seul produit souvent une telle baisse, donc on garde le modèle simple. La dernière réponse confond p-valeur et probabilité de H₀.</p>
+  <p class="explication">400 sur 1 000 donnent p = 0,40, bien au-dessus de 0,05. Le hasard seul produit souvent une telle baisse, donc on garde le modèle simple. Dire que les groupes sont identiques à 40 % confond la p-valeur avec la probabilité de H₀.</p>
   <div class="rappel">
     <p>On préfère le modèle avec les groupes quand la part des baisses simulées au moins aussi grandes est inférieure ou égale à α.</p>
-    <p class="exemple">Avec 12 études sur 1 000, p = 0,012 : le modèle avec les groupes est retenu au seuil de 5 %.</p>
+    <p class="exemple">Si seulement 12 études sur 1 000 donnent une baisse au moins aussi grande, p vaut 0,012, et le modèle avec les groupes est retenu au seuil de 5 %.</p>
   </div>
 </div>
 
@@ -85,6 +85,6 @@
   <p class="explication">Une baisse d'erreur au moins aussi grande que celle observée correspond à un écart au moins aussi grand. Les deux démarches comptent donc les mêmes études simulées.</p>
   <div class="rappel">
     <p>Tester un écart entre deux moyennes ou comparer deux modèles revient au même test.</p>
-    <p class="exemple">Avec 20 étudiants par groupe, la baisse d'erreur vaut 10 fois le carré de l'écart : 0,9 h donne 8,1 h².</p>
+    <p class="exemple">Avec 20 étudiants par groupe, la baisse d'erreur vaut 10 fois le carré de l'écart, et un écart de 0,9 h donne une baisse de 8,1 h².</p>
   </div>
 </div>

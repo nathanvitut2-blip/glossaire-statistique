@@ -92,7 +92,7 @@
       let v;
       if (!touche) v = `La droite plate se trompe de ${f1(PLATE)} au total, c'est le point de départ. Attrapez les points violets et faites baisser l'erreur totale. Basculez en carrés pour voir l'aire que chaque erreur représente.`;
       else if (t > PLATE + 0.05) v = `Votre droite se trompe <strong>plus que la droite plate</strong> (${f1(t)} contre ${f1(PLATE)}). Une pente trop forte ou dans le mauvais sens peut faire pire que de prédire la moyenne pour tout le monde.`;
-      else if (proche) v = `C'est la droite qui rend l'erreur totale la plus petite possible, <strong>${f1(t)}</strong>. Aucune autre droite ne fait mieux. Elle supprime ${Math.round(part * 100)} % de l’erreur de la droite plate. Autrement dit, <strong>${Math.round(part * 100)} % de la variabilité des notes est liée au sommeil</strong>. Le reste est lié à d’autres facteurs, que la droite ne contient pas.`;
+      else if (proche) v = `C'est la droite qui rend l'erreur totale la plus petite possible, <strong>${f1(t)}</strong>. Aucune autre droite ne fait mieux. Elle supprime ${Math.round(part * 100)} % de l’erreur de la droite plate. Autrement dit, <strong>${Math.round(part * 100)} % de la variabilité des notes est liée au sommeil</strong>. Le reste tient à d’autres facteurs, que la droite ne contient pas, au hasard et aux erreurs de mesure.`;
       else v = `L'erreur totale est de <strong>${f1(t)}</strong>, contre ${f1(PLATE)} pour la droite plate. Vous en supprimez ${Math.round(part * 100)} %.` + (part < 0.4 ? ' On peut faire mieux : suivez la direction des points.' : ' Vous êtes proche du mieux possible, cherchez encore.');
       verdict.innerHTML = v;
       if (touche && part >= 0.4) fait.quart = true;

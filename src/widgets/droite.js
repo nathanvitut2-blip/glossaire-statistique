@@ -137,8 +137,8 @@
       const lea = pred(6), ines = pred(9);
       let t;
       if (!touche) t = 'Votre droite est plate, elle donne la même note à tout le monde. Attrapez un des deux points violets et déplacez-le vers le haut ou vers le bas.';
-      else if (plate) t = `La droite est plate. Elle prédit la même note, <strong>${f1(a)}</strong>, pour Léa comme pour Inès. C'est la moyenne : le modèle 1 de la notion précédente, qui ne tient pas compte du sommeil.`;
-      else if (pe < 0) t = `La pente est négative. Votre droite prédit une note plus basse pour Inès (${f1(ines)}) que pour Léa (${f1(lea)}), alors qu'elle dort plus. Les points montent plutôt vers la droite : cette droite ne les suit pas.`;
+      else if (plate) t = `La droite est plate. Elle prédit la même note, <strong>${f1(a)}</strong>, pour Léa comme pour Inès. C'est la moyenne : le modèle 1 de la notion « Un test compare deux modèles », qui ne tient pas compte du sommeil.`;
+      else if (pe < 0) t = `La pente est négative. Votre droite prédit une note plus basse pour Inès (${f1(ines)}) que pour Léa (${f1(lea)}), alors qu'elle dort plus. Les points montent plutôt vers la droite, et cette droite ne les suit pas.`;
       else t = `Chaque heure de sommeil en plus fait monter la note prédite de <strong>${f1(pe)} point</strong>. Léa, qui a dormi 6 h, a une note prédite de ${f1(lea)}, et Inès, qui a dormi 9 h, de ${f1(ines)}.`;
       if (touche && !plate && Math.abs(pe - PENTE) > 0.5) t += ' La droite ne passe pas encore au plus près des points. Essayez de suivre leur direction.';
       if (pred(3) < 0 || pred(3) > 20) t += ' Pour Tom, la note prédite est même impossible.';

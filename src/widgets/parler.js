@@ -38,11 +38,11 @@
     },
     {
       cle: 'tester', court: 'Tester', verrou: true, titre: 'L\'école A fait\u2011elle mieux que l\'école B ?',
-      texte: 'Chez ces 600 élèves, l\'école A a la meilleure moyenne. Un test statistique aide à juger si un écart pareil s\'explique facilement par le seul hasard, et donc s\'il a des chances de se retrouver au-delà de ces élèves. Vous le découvrirez plus tard dans le cours.'
+      texte: 'Chez ces 600 élèves, l\'école A a la meilleure moyenne. Un test statistique aide à juger si un écart pareil s\'explique facilement par le seul hasard, et donc s\'il a des chances de se retrouver au-delà de ces élèves. Cet usage est présenté dans la partie « L\'inférence statistique ».'
     },
     {
       cle: 'modeliser', court: 'Modéliser', verrou: true, titre: 'Le score dépend\u2011il de l\'école et de l\'âge ?',
-      texte: 'Pour analyser comment le score évolue en fonction à la fois de l\'école et de l\'âge des élèves, on modélise les données. Ce sera aussi pour plus tard.'
+      texte: 'Pour analyser comment le score évolue en fonction à la fois de l\'école et de l\'âge des élèves, on modélise les données. Cet usage est lui aussi présenté dans la partie « L\'inférence statistique ».'
     }
   ];
 
