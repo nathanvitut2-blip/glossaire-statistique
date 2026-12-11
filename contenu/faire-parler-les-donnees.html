@@ -1,0 +1,93 @@
+<!--
+  Notion « Faire parler les données »
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte (questions, explications)
+  peut être modifié, mais pas les attributs data-widget et data-config.
+  La liste « usages » est du texte simple : on peut la modifier librement.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Imaginez une chercheuse qui a recueilli une dizaine de mesures différentes auprès de 600 participants. Au moment de partager ses résultats avec la communauté scientifique, elle ne va pas énumérer le score de chaque participant sur chacune des mesures. Ce serait très long, et personne n'en retiendrait rien.</p>
+  <p>Elle a besoin de faire « parler » ses données, et c'est à ça que sert l'outil statistique. Dans <a href="#demarche-scientifique">les cinq étapes d'une recherche</a>, c'est le travail de l'étape Analyser.</p>
+  <p>Le glossaire décrit cinq usages des statistiques, du plus simple au plus élaboré. Les exemples parlent d'élèves de deux écoles, A et B, qui ont passé une épreuve de <strong>fluence verbale</strong>. Il s'agit de citer le plus de mots possible en une minute, par exemple des noms d'animaux.</p>
+  <ol class="usages">
+    <li>
+      <span class="us-num">1</span>
+      <div class="us-corps">
+        <h3>Décompter</h3>
+        <p>Compter combien d'individus tombent dans chaque catégorie.</p>
+        <p class="us-ex">Combien d'élèves à l'école A, et combien à l'école B ?</p>
+      </div>
+    </li>
+    <li>
+      <span class="us-num">2</span>
+      <div class="us-corps">
+        <h3>Résumer</h3>
+        <p>Ramener toutes les valeurs à un nombre qui les représente, comme la moyenne.</p>
+        <p class="us-ex">Quel est le score moyen de fluence verbale ?</p>
+      </div>
+    </li>
+    <li>
+      <span class="us-num">3</span>
+      <div class="us-corps">
+        <h3>Décrire la dispersion</h3>
+        <p>Regarder comment les scores se répartissent autour de la moyenne, par exemple avec l'écart-type.</p>
+        <p class="us-ex">Les élèves ont-ils tous un score proche de la moyenne ?</p>
+      </div>
+    </li>
+    <li class="plus-tard">
+      <span class="us-num">4</span>
+      <div class="us-corps">
+        <h3>Tester des hypothèses <span class="etat">Plus tard</span></h3>
+        <p>Juger si une différence ou un lien observé chez les personnes mesurées s'explique facilement par le seul hasard, ou s'il a des chances de valoir au-delà d'elles (voir <a href="#inference-test">Que fait un test ?</a>).</p>
+        <p class="us-ex">Les élèves de l'école A réussissent-ils mieux que ceux de l'école B, au-delà des seuls élèves mesurés ?</p>
+      </div>
+    </li>
+    <li class="plus-tard">
+      <span class="us-num">5</span>
+      <div class="us-corps">
+        <h3>Modéliser <span class="etat">Plus tard</span></h3>
+        <p>Décrire des relations plus complexes, entre plusieurs variables à la fois.</p>
+        <p class="us-ex">Comment le score de fluence évolue-t-il en fonction de l'école et de l'âge des élèves ?</p>
+      </div>
+    </li>
+  </ol>
+  <p>Les trois premiers usages forment les <strong>statistiques descriptives</strong>, qui occupent les chapitres « Résumer les données » et « Représenter les données ». Tester des hypothèses et modéliser viendront plus tard dans le cours.</p>
+  <p>Voici les scores de fluence verbale de 600 élèves (données simulées). Passez d'un usage à l'autre et regardez ce que chacun fait de ces 600 nombres.</p>
+  <div data-widget="parler" data-config='{"id": "parler-600"}'></div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Quel outil pour quelle question ?">
+      <p>Pour chaque question de recherche, choisissez l'usage des statistiques qui permet d'y répondre.</p>
+      <div data-widget="classer" data-config='{"id": "outil-question", "libelle": "Question", "categories": ["Décompter", "Résumer", "Décrire la dispersion", "Tester une hypothèse", "Modéliser"], "consigne": "Quel usage des statistiques répond à cette question ?", "fin": {"parfait": "Parfait, vous savez quel outil choisir pour chaque question.", "bien": "Très bien. Relisez les explications des questions ratées.", "revoir": "Relisez les cinq usages décrits plus haut, puis retentez votre chance."}}'>
+        <p class="item" data-cat="0" data-expl="On compte des personnes dans une catégorie. C'est un décompte.">Combien de participants de l'étude sont gauchers ?</p>
+        <p class="item" data-cat="0" data-expl="On compte combien d'étudiants tombent dans chaque catégorie, première année et deuxième année.">Dans l'échantillon, combien d'étudiants sont en première année, et combien en deuxième année ?</p>
+        <p class="item" data-cat="1" data-expl="On cherche une valeur qui représente tout le groupe, comme une moyenne ou une médiane.">Quel est le temps de réaction typique des participants à la tâche d'attention ?</p>
+        <p class="item" data-cat="1" data-expl="Une moyenne résume en un seul nombre les heures de sommeil de tous les étudiants.">En moyenne, combien d'heures les étudiants dorment-ils la veille d'un examen ?</p>
+        <p class="item" data-cat="2" data-expl="On ne cherche pas la note typique. On veut savoir si les notes sont serrées ou étalées autour d'elle.">Les notes de l'examen sont-elles toutes proches de 12, ou très étalées ?</p>
+        <p class="item" data-cat="2" data-expl="On s'intéresse aux différences d'une personne à l'autre, c'est-à-dire à la dispersion. L'écart-type permet de la décrire.">Les temps de trajet des étudiants varient-ils beaucoup d'une personne à l'autre ?</p>
+        <p class="item" data-cat="3" data-expl="On veut savoir si l'écart entre les deux écoles s'explique facilement par le seul hasard, ou s'il a des chances de se retrouver au-delà des élèves mesurés. C'est l'exemple du glossaire pour les tests d'hypothèses.">Les élèves de l'école A réussissent-ils mieux que ceux de l'école B, au-delà des seuls élèves mesurés ?</p>
+        <p class="item" data-cat="3" data-expl="On veut savoir si l'écart entre les deux conditions s'explique facilement par le seul hasard, ou s'il a des chances de se retrouver chez d'autres personnes que les participants mesurés. C'est le rôle d'un test.">Au-delà des participants mesurés, répond-on plus vite en écoutant de la musique classique qu'en travaillant dans le silence ?</p>
+        <p class="item" data-cat="4" data-expl="Le score dépend ici de deux choses à la fois, l'école et l'âge. On décrit une relation entre plusieurs variables, c'est modéliser.">Comment le score de fluence évolue-t-il en fonction de l'école et de l'âge des élèves ?</p>
+        <p class="item" data-cat="4" data-expl="On veut décrire comment le stress varie selon deux autres variables en même temps. C'est modéliser, un usage que vous verrez plus tard.">Comment le stress avant un examen varie-t-il selon les heures de sommeil et le temps passé à réviser ?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Chaque fin d'année, beaucoup d'applis de musique envoient à leurs utilisateurs un récapitulatif de leur année. Elles prennent des milliers d'écoutes et en tirent quelques phrases, comme le nombre de jours passés à écouter de la musique, le temps d'écoute moyen ou le style préféré. Elles font parler vos données.</p>
+  <p>Votre téléphone fait la même chose avec votre temps d'écran, et une montre connectée avec vos nuits. Voici une année d'écoute simulée. Regardez-la de trois façons différentes, puis faites parler cette année.</p>
+  <div data-widget="recap" data-config='{"id": "recap-musique"}'></div>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Une longue liste de scores ne dit presque rien. Les statistiques servent à faire « parler » les données, c'est-à-dire à en tirer quelques informations claires que l'on peut partager.</li>
+    <li>Elles permettent de <strong>décompter</strong>, de <strong>résumer</strong> (par exemple avec une moyenne) et de <strong>décrire la dispersion</strong> des valeurs autour de cette moyenne (par exemple avec l'écart-type). Ce sont les statistiques descriptives.</li>
+    <li>Elles permettent aussi de <strong>tester des hypothèses</strong> et de <strong>modéliser</strong> des relations plus complexes. Ces outils viendront plus tard dans le cours.</li>
+    <li>Deux groupes peuvent avoir la même moyenne avec des scores plus ou moins étalés. Pour décrire un groupe, on donne donc sa moyenne et sa dispersion.</li>
+  </ul>
+</section>

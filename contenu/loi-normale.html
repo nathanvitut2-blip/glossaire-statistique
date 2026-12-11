@@ -1,0 +1,88 @@
+<!--
+  Notion « La loi normale »
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte peut être modifié, mais pas
+  les attributs data-widget et data-config.
+  Choix de fond, les mêmes partout (graphiques, activités, questions d'entraînement) :
+    - les pourcentages sont arrondis à « environ 68 %, 95 % et 99,7 % » (valeurs exactes 68,27 %,
+      95,45 % et 99,73 %) ; les graphiques arrondissent à l'unité entre 10 et 99 %, au dixième ailleurs ;
+    - le texte dit « la moyenne » et « l'écart-type », jamais μ ni σ ;
+    - la loi normale est présentée comme une courbe théorique, dont les données réelles s'approchent plus
+      ou moins ; pas de test, pas de score z, pas de table, pas de formule.
+  Couleurs : la courbe en cloche en bleu, la moyenne en orange (comme dans « Moyenne, médiane et mode »),
+  les bandes « moyenne ± écart-type » en violet (comme l'écart-type dans « Variance et écart-type »).
+  Dans « L'essentiel », deux éléments à toucher :
+    - « planche » : une planche de Galton à 12 rangées de clous. Les paragraphes data-cas sont les messages
+      montrés selon ce qui vient de se passer ({droite}, {gauche}, {rangees} et {rarete} sont remplacés
+      par les valeurs : gardez-les tels quels) ;
+    - « cloche » : une loi normale réglable (QI, taille, sommeil). Le paragraphe data-cas="aide" est la
+      consigne. Les trois variables (moyennes, écarts-types, bornes des poignées, phrase) se modifient
+      dans src/widgets/cloche.js.
+  Dans « À vous de manipuler », les six séries de « En cloche ou pas ? » sont dans
+  src/widgets/cloche-ou-pas.js, leurs messages ici (un data-cas par série). Les défis de « Délimitez la
+  zone » se modifient dans src/widgets/zone-cloche.js.
+  Dans « Dans la vie de tous les jours », les pointures sont inventées : 1 000 clientes, moyenne 38,5,
+  écart-type 2 (src/widgets/pointures.js). La dernière phrase cite des nombres lus sur ce graphique
+  (954 et 998 boîtes) : si vous changez les réglages, vérifiez-la.
+  Les questions d'entraînement de la notion sont dans contenu/quiz/loi-normale.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Beaucoup de mesures, comme la taille ou le QI, se regroupent autour de leur moyenne. Plus on s'en éloigne, plus les valeurs se font rares, des deux côtés.</p>
+  <p>Cette forme s'appelle une courbe en cloche, et la plus connue de ces courbes est la <strong>loi normale</strong>. Pour comprendre pourquoi elle revient si souvent, lâchez des billes sur cette planche.</p>
+
+  <div data-widget="planche" data-config='{"id": "planche", "rangees": 12}'>
+    <p data-cas="depart">À chaque clou, une bille dévie au hasard, à gauche ou à droite.</p>
+    <p data-cas="une">Cette bille a dévié {droite}&nbsp;fois à droite et {gauche}&nbsp;fois à gauche. Ses déviations se sont compensées, au moins en partie.</p>
+    <p data-cas="une-loin">Cette bille a dévié {droite}&nbsp;fois à droite et {gauche}&nbsp;fois à gauche. C'est rare.</p>
+    <p data-cas="cent">Les déviations se compensent le plus souvent. Pour finir tout au bord, il faut dévier {rangees}&nbsp;fois du même côté, environ une fois sur {rarete}.</p>
+    <p data-cas="courbe">La courbe suit les piles. Plus il y a de billes, plus elles s'en approchent.</p>
+  </div>
+
+  <p>Votre taille fonctionne de la même façon. Elle dépend de nombreux petits facteurs, comme vos gènes, votre alimentation ou votre santé pendant l'enfance, qui s'additionnent comme les déviations d'une bille.</p>
+  <p>Une loi normale se résume en deux nombres. La moyenne place le sommet de la cloche, et l'écart-type règle sa largeur.</p>
+
+  <div data-widget="cloche" data-config='{"id": "cloche", "variable": "qi", "bande": 1}'>
+    <p data-cas="aide">Attrapez le sommet de la cloche pour changer la moyenne, ou son épaule, à un écart-type de la moyenne, pour changer l'écart-type. La cloche se déplace, s'étale ou se resserre, mais son aire ne change pas, et les pourcentages non plus.</p>
+  </div>
+
+  <p>Dans la notion <a href="#variance-ecart-type">Variance et écart-type</a>, la bande moyenne ± écart-type contenait « une bonne partie » des valeurs. Quand elles suivent une loi normale, cette part vaut environ 68&nbsp;%. Comme la cloche est symétrique, les 32&nbsp;% qui restent se partagent en deux, environ 16&nbsp;% sous la bande et 16&nbsp;% au-dessus.</p>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="En cloche ou pas ?">
+      <p>La loi normale est une courbe théorique. De vraies données s'en approchent plus ou moins, jamais parfaitement.</p>
+      <p>Dans un <a href="#graphiques-quantitatives">histogramme</a>, chaque barre compte les valeurs qui tombent dans un intervalle. Pour chaque histogramme de données simulées, dites si une cloche lui convient.</p>
+      <div data-widget="cloche-ou-pas" data-config='{"id": "cloche-ou-pas"}'>
+        <p data-cas="tailles">Les barres suivent la cloche d'assez près, sans coller parfaitement. C'est ce qu'on attend de vraies mesures.</p>
+        <p data-cas="tr">Les temps s'étirent vers la droite. On peut être bien plus lent que la moyenne, mais pas bien plus rapide.</p>
+        <p data-cas="qi">Les tests de QI sont d'ailleurs construits pour que leurs scores suivent une loi normale.</p>
+        <p data-cas="examen">Les notes s'entassent contre 20, c'est un effet plafond. La cloche déborde sur des notes impossibles.</p>
+        <p data-cas="trajet">Il y a deux bosses, ceux qui viennent à pied et ceux qui prennent le bus. Une seule cloche passe à côté des deux.</p>
+        <p data-cas="sommeil">Les nuits très courtes sont à peu près aussi rares que les très longues.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Délimitez la zone">
+      <p>La part des QI comprise entre deux bornes est l'aire sous la cloche entre ces bornes. Faites glisser les bornes pour relever les défis.</p>
+      <div data-widget="zone-cloche" data-config='{"id": "zone", "a": 90, "b": 110}'></div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Un magasin de chaussures pour femmes prépare sa commande pour ses 1&nbsp;000 prochaines clientes. Leurs pointures suivent à peu près une loi normale, de moyenne 38,5 et d'écart-type 2 (chiffres inventés pour l'exemple).</p>
+  <p>Quelle part des clientes voulez-vous servir ?</p>
+  <div data-widget="pointures" data-config='{"id": "pointures"}'></div>
+  <p>Passer de 95 à 99,7&nbsp;% des clientes demande quatre pointures de plus, pour seulement 44&nbsp;boîtes. C'est pour cela que les très petites et les très grandes pointures sont souvent difficiles à trouver.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>La <strong>loi normale</strong> est une courbe en cloche, symétrique autour de la moyenne. Elle apparaît quand une mesure dépend de nombreux petits facteurs indépendants qui s'additionnent.</li>
+    <li>La moyenne place le sommet de la cloche, et l'écart-type règle sa largeur.</li>
+    <li>Sous une loi normale, environ 68&nbsp;% des valeurs sont à moins d'un écart-type de la moyenne, 95&nbsp;% à moins de deux, et 99,7&nbsp;% à moins de trois.</li>
+    <li>C'est une courbe théorique. De vraies données s'en approchent plus ou moins, et certaines, comme les temps de réaction, n'y ressemblent pas.</li>
+    <li>Beaucoup de tests, que vous verrez plus tard, supposent que certaines valeurs suivent à peu près une loi normale. D'où l'intérêt de savoir la reconnaître.</li>
+  </ul>
+</section>

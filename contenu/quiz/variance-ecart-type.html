@@ -1,0 +1,123 @@
+<!-- Questions d'entraînement de la notion « Variance et écart-type » (variance-ecart-type). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel montré en cas d'erreur, avec un exemple de la vie de tous les jours. Comme dans la notion, la variance se calcule en divisant par le nombre de valeurs. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     dispersion : même centre, dispersion différente
+     extreme : une valeur extrême déplace l'étendue ou l'écart-type, pas l'écart interquartile
+     sommeil : questions qui parlent de sommeil (pour varier les contextes) -->
+<div class="question">
+  <p class="enonce">Comment calcule-t-on la variance d'une série de valeurs ?</p>
+  <ol class="choix">
+    <li>On fait la moyenne des écarts entre chaque valeur et la moyenne.</li>
+    <li data-correct>On fait la moyenne des carrés des écarts à la moyenne.</li>
+    <li>On prend la racine carrée de la moyenne des valeurs.</li>
+    <li>On soustrait la plus petite valeur à la plus grande valeur.</li>
+  </ol>
+  <p class="explication">Les écarts à la moyenne s'annulent toujours, et leur moyenne vaut 0. On les met donc au carré avant d'en faire la moyenne. Soustraire la plus petite valeur à la plus grande donne l'étendue.</p>
+  <div class="rappel">
+    <p>La variance est la moyenne des carrés des écarts entre chaque valeur et la moyenne. Mis au carré, les écarts perdent leur signe et ne s'annulent plus.</p>
+    <p class="exemple">Vous dormez 6, 7 et 8&nbsp;heures sur trois nuits. Les écarts à la moyenne, 7&nbsp;heures, valent −1, 0 et +1, leurs carrés 1, 0 et 1, et la variance vaut 2 ÷ 3, environ 0,67.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="sommeil">
+  <p class="enonce">Quatre étudiants ont dormi 5, 7, 8 et 8&nbsp;heures, soit 7&nbsp;heures en moyenne. Que vaut la somme de leurs écarts à la moyenne ?</p>
+  <ol class="choix">
+    <li>4&nbsp;heures</li>
+    <li>6&nbsp;heures</li>
+    <li data-correct>0&nbsp;heure</li>
+    <li>28&nbsp;heures</li>
+  </ol>
+  <p class="explication">Les écarts valent −2, 0, +1 et +1. Les écarts négatifs compensent exactement les écarts positifs, et leur somme fait toujours 0.</p>
+  <div class="rappel">
+    <p>Autour de la moyenne, les écarts vers le bas compensent toujours les écarts vers le haut. C'est pour cela qu'on les met au carré avant d'en faire la moyenne.</p>
+    <p class="exemple">Vous dépensez 8, 10 et 12&nbsp;€ pour trois repas, soit 10&nbsp;€ en moyenne. Les écarts −2, 0 et +2 s'annulent.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Sur quatre jours, votre trajet dure 20, 22, 26 et 28&nbsp;minutes, soit 24&nbsp;minutes en moyenne. Quelle est la variance de ces durées ?</p>
+  <ol class="choix" data-fixe>
+    <li data-correct>10&nbsp;minutes au carré</li>
+    <li>3&nbsp;minutes au carré</li>
+    <li>40&nbsp;minutes au carré</li>
+    <li>0&nbsp;minute au carré</li>
+  </ol>
+  <p class="explication">Les écarts valent −4, −2, +2 et +4, et leurs carrés 16, 4, 4 et 16. Leur somme, 40, divisée par les 4&nbsp;valeurs donne 10.</p>
+  <div class="rappel">
+    <p>Pour la variance, on calcule l'écart de chaque valeur à la moyenne et on le met au carré. On fait ensuite la moyenne de ces carrés, en divisant par le nombre de valeurs.</p>
+    <p class="exemple">Vos notes 9, 11 et 13 ont une moyenne de 11. Les carrés des écarts valent 4, 0 et 4, et la variance vaut 8 ÷ 3, environ 2,67.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">La variance des temps de réaction d'un groupe vaut 400&nbsp;ms au carré. Que vaut l'écart-type ?</p>
+  <ol class="choix">
+    <li>200&nbsp;ms</li>
+    <li>400&nbsp;ms</li>
+    <li>160&nbsp;000&nbsp;ms</li>
+    <li data-correct>20&nbsp;ms</li>
+  </ol>
+  <p class="explication">L'écart-type est la racine carrée de la variance, et √400 = 20. Il revient en millisecondes, l'unité des temps de réaction.</p>
+  <div class="rappel">
+    <p>L'écart-type est la racine carrée de la variance. Il s'exprime dans la même unité que les valeurs, ce qui le rend plus facile à lire.</p>
+    <p class="exemple">Si la variance de vos temps de trajet vaut 25&nbsp;minutes au carré, leur écart-type vaut 5&nbsp;minutes.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une chercheuse mesure des temps de réaction en millisecondes. Dans quelle unité s'exprime leur variance ?</p>
+  <ol class="choix">
+    <li>En millisecondes</li>
+    <li data-correct>En millisecondes au carré</li>
+    <li>Sans unité, en pourcentage</li>
+  </ol>
+  <p class="explication">La variance fait la moyenne d'écarts mis au carré, donc de millisecondes au carré. Sa racine carrée, l'écart-type, revient en millisecondes.</p>
+  <div class="rappel">
+    <p>La variance s'exprime dans l'unité de la variable au carré, difficile à interpréter. L'écart-type, sa racine carrée, revient à l'unité de départ.</p>
+    <p class="exemple">Pour des heures de sommeil, la variance est en heures au carré, alors que l'écart-type est en heures, comme vos nuits.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="dispersion">
+  <p class="enonce">Deux groupes ont un temps de réaction moyen de 300&nbsp;ms. L'écart-type vaut 15&nbsp;ms dans le groupe A et 120&nbsp;ms dans le groupe B. Que peut-on dire ?</p>
+  <ol class="choix">
+    <li data-correct>Les temps du groupe B sont bien plus dispersés.</li>
+    <li>Le groupe B est plus lent en moyenne que le groupe A.</li>
+    <li>Les deux groupes se ressemblent, leur moyenne est la même.</li>
+    <li>Les temps du groupe A sont les plus dispersés des deux.</li>
+  </ol>
+  <p class="explication">À moyenne égale, un écart-type plus grand veut dire des valeurs plus éloignées de la moyenne. Les participants du groupe B diffèrent beaucoup plus entre eux.</p>
+  <div class="rappel">
+    <p>Un écart-type élevé indique des valeurs dispersées, un écart-type faible des valeurs serrées autour de la moyenne. Deux séries de même moyenne peuvent donc être très différentes.</p>
+    <p class="exemple">Deux cafés vous servent en 5&nbsp;minutes en moyenne. Si l'écart-type vaut 30&nbsp;secondes dans l'un et 4&nbsp;minutes dans l'autre, le premier est bien plus prévisible.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="extreme">
+  <p class="enonce">Dans un groupe de 20&nbsp;étudiants, la note la plus basse passe de 6 à 0, pour une copie blanche. Que deviennent l'écart-type et l'écart interquartile ?</p>
+  <ol class="choix">
+    <li>Les deux augmentent d'autant.</li>
+    <li>L'écart interquartile augmente, pas l'écart-type.</li>
+    <li data-correct>L'écart-type augmente, pas l'écart interquartile.</li>
+    <li>Aucun des deux ne change.</li>
+  </ol>
+  <p class="explication">La note 0 s'éloigne encore de la moyenne, et son écart mis au carré pèse lourd dans l'écart-type. Q1 et Q3 dépendent des notes du milieu, qui n'ont pas bougé.</p>
+  <div class="rappel">
+    <p>L'écart-type tient compte de toutes les valeurs, et une seule valeur extrême peut le faire grimper. L'écart interquartile ne dépend que de la moitié centrale des valeurs.</p>
+    <p class="exemple">Si l'un de vos trajets du mois dure 2&nbsp;heures un jour de grève, l'écart-type de vos trajets grimpe, alors que leur écart interquartile ne bouge pas.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Les notes d'un amphi ont une moyenne de 12 et un écart-type de 3. Que peut-on en dire ?</p>
+  <ol class="choix">
+    <li>Toutes les notes sont entre 9 et 15.</li>
+    <li data-correct>En général, une bonne partie des notes sont entre 9 et 15.</li>
+    <li>Exactement la moitié des notes sont entre 9 et 15.</li>
+    <li>Aucune note ne dépasse 15.</li>
+  </ol>
+  <p class="explication">Entre la moyenne moins un écart-type et la moyenne plus un écart-type, on trouve en général une bonne partie des notes, mais pas toutes. C'est entre Q1 et Q3 que se trouve la moitié centrale des notes, pas forcément entre 9 et 15.</p>
+  <div class="rappel">
+    <p>L'écart-type donne l'ordre de grandeur des écarts à la moyenne. En général, une bonne partie des valeurs tombe à moins d'un écart-type de la moyenne, mais certaines sont plus loin.</p>
+    <p class="exemple">Si vous dormez 7&nbsp;heures en moyenne avec un écart-type d'une heure, beaucoup de vos nuits durent entre 6 et 8&nbsp;heures, mais vous avez déjà pu dormir 4&nbsp;heures.</p>
+  </div>
+</div>

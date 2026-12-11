@@ -1,0 +1,189 @@
+<!--
+  Notion « La qualité d'une mesure »
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte (situations, explications)
+  peut être modifié, mais pas les attributs data-widget et data-config.
+  La chaîne « op-chaine », les familles de données et les cartes sont du texte simple : on peut les modifier librement.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Bien construire l'échantillon (voir <a href="#population-echantillon">Population et échantillon</a>) n'est qu'une première étape. Les variables mesurées doivent ensuite traduire réellement ce que le chercheur souhaite observer. Même avec un échantillon représentatif, une mesure inadéquate peut rendre les résultats trompeurs.</p>
+  <p>En psychologie, beaucoup de choses qui nous intéressent ne se voient pas directement, comme l'anxiété, l'attention ou la motivation. Pour les étudier, il faut décider comment les mesurer. C'est ce qu'on appelle <strong>opérationnaliser</strong> une variable, c'est-à-dire traduire une idée théorique en une mesure concrète, dans un protocole.</p>
+  <ol class="op-chaine">
+    <li>
+      <span class="op-etape">Le concept</span>
+      <strong>L'anxiété</strong>
+      <small>Ce que l'on veut étudier</small>
+    </li>
+    <li>
+      <span class="op-etape">L'outil de mesure</span>
+      <strong>Un questionnaire validé de 20 questions</strong>
+      <small>La façon de le mesurer</small>
+    </li>
+    <li>
+      <span class="op-etape">Les données</span>
+      <strong>Un score par participant</strong>
+      <small>Ce que l'on analysera</small>
+    </li>
+  </ol>
+
+  <p>Selon ce que l'on mesure, les données prennent des formes très variées, et ne s'analysent pas avec les mêmes outils. L'activité « Cinq façons de mesurer l'anxiété » en montre des exemples.</p>
+
+  <p>Quel que soit le type de données, on attend d'une mesure deux qualités.</p>
+  <div class="duo">
+    <div class="carte-def" data-couleur="mode">
+      <h3><span class="pastille"></span>La validité</h3>
+      <p>La capacité d'une mesure à saisir le concept qu'elle prétend mesurer.</p>
+      <p class="exemple">Pour mesurer l'anxiété, une seule question comme « Je me sens anxieux » saisit bien moins le concept qu'un <strong>questionnaire validé scientifiquement</strong>, conçu pour en couvrir les différentes dimensions.</p>
+    </div>
+    <div class="carte-def" data-couleur="mediane">
+      <h3><span class="pastille"></span>La fidélité</h3>
+      <p>La stabilité d'une mesure. Une mesure fidèle donne des résultats semblables quand on la répète dans des conditions comparables.</p>
+      <p class="exemple">Un questionnaire fidèle donne <strong>à peu près le même score</strong> à une personne dont l'anxiété n'a pas changé. De même, deux observateurs qui remplissent la même grille doivent trouver à peu près le même résultat.</p>
+    </div>
+  </div>
+
+  <p>Imaginez que l'on mesure dix fois l'anxiété d'une même personne. Réglez la validité et la fidélité de l'outil, puis regardez où tombent les mesures.</p>
+  <div data-widget="cible" data-config='{"id": "cible"}'></div>
+
+  <p>Une mesure fidèle limite le <strong>bruit</strong>, c'est-à-dire l'erreur aléatoire qui change d'une mesure à l'autre. Plus il y a de bruit, plus les liens observés entre les variables s'affaiblissent, et plus un effet qui existe vraiment risque de passer inaperçu.</p>
+  <p>Une mesure peu valide pose un autre problème. Comme un échantillon biaisé, elle déforme les résultats, et ajouter des participants n'y change rien. Veiller à la qualité des mesures est donc aussi important que de soigner la représentativité de l'échantillon. Il faut les deux pour que les résultats disent quelque chose de la réalité que le chercheur veut comprendre.</p>
+  <p>Le choix de l'échelle de mesure détermine aussi les analyses possibles, voir <a href="#echelles">Types de variables et échelles de mesure</a>.</p>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Cinq façons de mesurer l'anxiété">
+      <p>L'anxiété peut se mesurer de bien des façons. Ouvrez chaque famille de mesures pour voir à quoi ressemblent les données qu'elle produit.</p>
+      <div data-widget="familles" data-config='{"id": "familles"}'>
+        <div class="famille">
+          <svg class="fam-icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg><strong>Questionnaires</strong><small>Échelles de stress, d'anxiété, de satisfaction…</small>
+          <div class="fam-detail">
+            <h4>Un questionnaire d'anxiété, le GAD-7</h4>
+            <p>Le GAD-7 (Spitzer et ses collègues, 2006) est un questionnaire court et validé, très utilisé pour mesurer l'anxiété. Voici ses sept questions, avec les réponses d'une participante imaginaire.</p>
+            <div class="ex-questionnaire">
+              <p class="exq-consigne">Au cours des deux dernières semaines, selon quelle fréquence avez-vous été gêné(e) par les problèmes suivants ?</p>
+              <p class="exq-echelle"><span><b>0</b> Jamais</span><span><b>1</b> Plusieurs jours</span><span><b>2</b> Plus de la moitié du temps</span><span><b>3</b> Presque tous les jours</span></p>
+              <ol class="exq-items">
+                <li data-reponse="1">Un sentiment de nervosité, d'anxiété ou de tension</li>
+                <li data-reponse="2">Une incapacité à arrêter de s'inquiéter ou à contrôler ses inquiétudes</li>
+                <li data-reponse="2">Une inquiétude excessive à propos de différentes choses</li>
+                <li data-reponse="1">Des difficultés à se détendre</li>
+                <li data-reponse="0">Une agitation telle qu'il est difficile de tenir en place</li>
+                <li data-reponse="1">Une tendance à être facilement contrarié(e) ou irritable</li>
+                <li data-reponse="1">Un sentiment de peur comme si quelque chose de terrible risquait de se produire</li>
+              </ol>
+              <p class="exq-total">Score d'anxiété <strong data-total></strong> sur 21</p>
+            </div>
+            <p>Chaque réponse vaut de 0 à 3 points. En les additionnant, on transforme sept réponses en un seul score, un nombre que l'on pourra ensuite analyser.</p>
+          </div>
+        </div>
+        <div class="famille">
+          <svg class="fam-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 3h4M12 3v2.5"/></svg><strong>Tests cognitifs</strong><small>Temps de réaction, nombre d'erreurs, scores de mémoire ou d'attention</small>
+          <div class="fam-detail">
+            <h4>Un test cognitif, le Stroop émotionnel</h4>
+            <p>Des mots apparaissent à l'écran, écrits en couleur. La personne doit dire le plus vite possible la couleur de l'encre, sans tenir compte du sens du mot. Certains mots sont neutres, d'autres évoquent une menace.</p>
+            <div class="ex-stroop">
+              <div class="exs-ecran">
+                <span class="exs-k">Mot neutre</span>
+                <span class="exs-mot exs-bleu">TABLE</span>
+                <span class="exs-rep">On doit répondre « bleu »</span>
+                <span class="exs-tr"><strong>610 ms</strong> en moyenne</span>
+              </div>
+              <div class="exs-ecran">
+                <span class="exs-k">Mot menaçant</span>
+                <span class="exs-mot exs-vert">DANGER</span>
+                <span class="exs-rep">On doit répondre « vert »</span>
+                <span class="exs-tr"><strong>650 ms</strong> en moyenne</span>
+              </div>
+            </div>
+            <p>Chez les personnes anxieuses, les mots menaçants ont tendance à capter l'attention, et nommer leur couleur prend un peu plus de temps. Le score est la différence entre les deux temps, ici 40 millisecondes (chiffres imaginés pour l'exemple).</p>
+          </div>
+        </div>
+        <div class="famille">
+          <svg class="fam-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><strong>Observations</strong><small>Fréquence d'un comportement, durée d'une activité, interactions sociales</small>
+          <div class="fam-detail">
+            <h4>Une grille d'observation</h4>
+            <p>Un observateur regarde un étudiant pendant les cinq minutes qui précèdent un oral. Toutes les 30 secondes, il coche les comportements qu'il voit.</p>
+            <div class="ex-observation">
+              <p class="exo-tete"><span>Comportement</span><span class="exo-temps">Intervalles de 30 secondes</span><span>Total</span></p>
+              <ul class="exo-grille">
+                <li data-cases="1101101110">Agite la jambe</li>
+                <li data-cases="0100100101">Se touche le visage</li>
+                <li data-cases="0010010010">Regarde l'heure</li>
+                <li data-cases="0000110000">Se ronge les ongles</li>
+              </ul>
+              <p class="exo-total">Comportements d'agitation observés <strong data-total></strong></p>
+            </div>
+            <p>Le score est le nombre de cases cochées. Souvent, deux observateurs remplissent la même grille sans se concerter, pour vérifier que la mesure est fidèle.</p>
+          </div>
+        </div>
+        <div class="famille">
+          <svg class="fam-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4Z"/><path d="M8 9.5h8M8 12.5h5"/></svg><strong>Entretiens</strong><small>Réponses à des questions ouvertes, catégorisation du discours</small>
+          <div class="fam-detail">
+            <h4>Un entretien, puis une catégorisation du discours</h4>
+            <div class="ex-entretien">
+              <div class="exe-bloc">
+                <span class="ec-k">La grille d'entretien</span>
+                <ol class="exe-questions">
+                  <li>Pouvez-vous me raconter la dernière fois où vous vous êtes senti(e) anxieux(se) ?</li>
+                  <li>Que ressentiez-vous dans votre corps ?</li>
+                  <li>À quoi pensiez-vous à ce moment-là ?</li>
+                  <li>Qu'avez-vous fait ensuite ?</li>
+                </ol>
+              </div>
+              <div class="exe-bloc">
+                <span class="ec-k">Un extrait de réponse, découpé en catégories</span>
+                <blockquote class="exe-reponse">« La veille de l'examen, <mark class="c1">j'avais le cœur qui battait fort</mark> et <mark class="c1">je n'arrivais pas à dormir</mark>. <mark class="c2">Je me disais que j'allais tout rater.</mark> Du coup, <mark class="c3">j'ai relu mes fiches jusqu'à trois heures du matin</mark>. »</blockquote>
+                <p class="exe-legende"><span class="c1">Sensations physiques <b>2</b></span><span class="c2">Pensées <b>1</b></span><span class="c3">Comportements <b>1</b></span></p>
+              </div>
+            </div>
+            <p>La personne répond librement. Le chercheur découpe ensuite le discours et range chaque passage dans une catégorie. En comptant les passages de chaque catégorie, l'entretien devient des données.</p>
+          </div>
+        </div>
+        <div class="famille">
+          <svg class="fam-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5h4l2-4.5 3.5 9 2.5-6.5 1.5 2h5.5"/></svg><strong>Données physiologiques</strong><small>Rythme cardiaque, activité cérébrale…</small>
+          <div class="fam-detail">
+            <h4>Le rythme cardiaque pendant un discours</h4>
+            <p>Une participante doit préparer puis faire un discours devant un jury, une situation souvent utilisée en laboratoire pour provoquer du stress. Une ceinture enregistre son rythme cardiaque minute par minute (données imaginées).</p>
+            <div class="ex-physio" data-bpm="72,71,73,72,72,75,79,83,85,86,92,96,98,97,95,88,82,78,76,75,74,73,73,72,72,72" data-phases="Repos:5,Préparation|Prépa:5,Discours|Oral:5,Récupération|Récup.:10"></div>
+            <p>Le score peut être la hausse par rapport au repos, ici <strong data-hausse></strong> battements par minute de plus. On mesure aussi la transpiration de la peau, l'activité du cerveau ou le cortisol dans la salive, une hormone liée au stress.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="variante" data-titre="Mesurer deux fois">
+      <p>Vingt participants remplissent la même mesure d'anxiété deux lundis de suite (données simulées). Comparez un questionnaire de 20 questions et une seule question notée de 1 à 10.</p>
+      <div data-widget="retest" data-config='{"id": "retest"}'></div>
+    </div>
+    <div class="variante" data-titre="Validité ou fidélité ?">
+      <p>Pour chaque situation, dites si la mesure pose surtout un problème de validité ou un problème de fidélité.</p>
+      <div data-widget="classer" data-config='{"id": "validite-fidelite", "categories": ["Problème de validité", "Problème de fidélité"], "consigne": "Quelle qualité manque surtout à cette mesure ?", "fin": {"parfait": "Parfait, vous faites bien la différence entre validité et fidélité.", "bien": "Très bien. Relisez les explications des situations ratées. Demandez-vous si la mesure vise le bon concept, ou si elle change d’une fois à l’autre.", "revoir": "Relisez les deux cartes de « L’essentiel », puis retentez votre chance. La validité concerne le concept visé, la fidélité la stabilité de la mesure."}}'>
+        <p class="item" data-cat="0" data-expl="Les réponses sont stables, mais le sommeil ne couvre qu'une petite partie de l'anxiété, et il dépend aussi de bien d'autres choses. La mesure vise mal le concept.">Pour mesurer l'anxiété, on demande seulement aux participants s'ils dorment mal. Leurs réponses sont les mêmes d'une semaine à l'autre.</p>
+        <p class="item" data-cat="1" data-expl="Une même personne devrait obtenir à peu près le même score d'une semaine à l'autre. Ici, la mesure n'est pas stable.">Un test d'attention passé deux fois, à une semaine d'intervalle, donne des scores sans rapport pour une même personne.</p>
+        <p class="item" data-cat="0" data-expl="On peut venir en cours par obligation, ou être très motivé et travailler chez soi. La présence saisit mal la motivation.">Pour mesurer la motivation des étudiants, on compte leurs heures de présence en cours.</p>
+        <p class="item" data-cat="1" data-expl="Le résultat dépend de la personne qui observe. Une grille d'observation précise rendrait la mesure plus fidèle.">Deux observateurs comptent les gestes agressifs dans une cour de récréation et trouvent des nombres très différents.</p>
+        <p class="item" data-cat="0" data-expl="Le test prétend mesurer la mémoire, mais il mesure surtout autre chose. La mesure ne vise pas le bon concept.">Un test de mémoire a des consignes si compliquées qu'il mesure surtout la compréhension du français.</p>
+        <p class="item" data-cat="1" data-expl="La main ajoute une erreur différente à chaque mesure, du même ordre de grandeur que les temps que l'on cherche à mesurer.">Des temps de réaction sont mesurés avec un chronomètre déclenché à la main.</p>
+        <p class="item" data-cat="0" data-expl="Le tour de tête se mesure de façon très stable, mais il ne dit presque rien de l'intelligence. La mesure est fidèle sans être valide.">Pour mesurer l'intelligence, on mesure le tour de tête des participants.</p>
+        <p class="item" data-cat="1" data-expl="Le stress de la personne est le même, mais le score varie selon le moment. La mesure manque de stabilité.">Les réponses à un questionnaire de stress changent beaucoup selon l'heure à laquelle on le remplit, alors que le stress de la personne est le même.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Votre téléphone ou votre montre compte vos pas, et beaucoup de gens s'en servent pour savoir s'ils ont assez bougé dans la journée. Le nombre de pas devient alors une façon d'opérationnaliser l'activité physique. Est-ce une bonne mesure ? Composez votre journée et comparez (chiffres imaginés pour l'exemple).</p>
+  <div data-widget="montre" data-config='{"id": "montre"}'></div>
+  <p>La fidélité se retrouve aussi à l'université. Quand deux enseignants corrigent la même copie, on espère qu'ils mettent à peu près la même note. S'ils donnent 9 et 15, la note dépend surtout du correcteur, et la mesure est peu fidèle. Les grilles de correction servent justement à rendre la note plus stable d'un correcteur à l'autre.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Même avec un bon échantillon, des mesures qui traduisent mal ce que le chercheur veut observer faussent les résultats.</li>
+    <li><strong>Opérationnaliser</strong> une variable, c'est traduire un concept théorique (l'anxiété, l'attention…) en une mesure concrète (un questionnaire, un temps de réaction…).</li>
+    <li>Une mesure est <strong>valide</strong> quand elle saisit bien le concept qu'elle prétend mesurer.</li>
+    <li>Une mesure est <strong>fidèle</strong> quand elle donne des résultats semblables si on la répète dans des conditions comparables. Une mesure peut être fidèle sans être valide, mais une mesure peu fidèle ne peut pas être vraiment valide.</li>
+    <li>Une mesure peu fidèle ajoute du <strong>bruit</strong>, qui brouille les analyses. Une mesure peu valide fausse les résultats, car elle mesure en partie autre chose. La qualité de la mesure compte autant que celle de l'échantillon.</li>
+  </ul>
+</section>

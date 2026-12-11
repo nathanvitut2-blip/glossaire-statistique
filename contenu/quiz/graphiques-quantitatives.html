@@ -1,0 +1,123 @@
+<!-- Questions d'entraînement de la notion « Graphiques pour les variables quantitatives » (graphiques-quantitatives). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel montré en cas d'erreur, avec un exemple de la vie de tous les jours. Comme dans la notion, les classes s'écrivent [a ; b[ (la borne de gauche est comprise), l'axe des effectifs d'un histogramme part de 0, et les moustaches suivent la règle la plus courante : jusqu'à la dernière valeur à moins de 1,5 écart interquartile de la boîte. Tous les calculs ont été vérifiés. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     lien-cause : un lien n'est pas une cause
+     sommeil : questions qui parlent de sommeil (pour varier les contextes) -->
+<div class="question">
+  <p class="enonce">Un histogramme de temps de trajet a des classes de 10&nbsp;minutes, [30 ; 40[, [40 ; 50[, [50 ; 60[ et ainsi de suite. Dans quelle classe tombe un trajet de 50&nbsp;minutes ?</p>
+  <ol class="choix">
+    <li>[40 ; 50[</li>
+    <li data-correct>[50 ; 60[</li>
+    <li>Dans les deux classes à la fois</li>
+    <li>Dans aucune, il est sur la limite</li>
+  </ol>
+  <p class="explication">Chaque classe contient sa borne de gauche et exclut celle de droite. Un trajet de 50&nbsp;minutes ouvre donc la classe [50 ; 60[.</p>
+  <div class="rappel">
+    <p>Les classes d'un histogramme ont la même largeur et se suivent sans trou ni chevauchement. Une valeur égale à une borne tombe dans la classe qui commence à cette borne.</p>
+    <p class="exemple">Un bus qui passe à 8&nbsp;h pile compte dans la tranche [8&nbsp;h ; 9&nbsp;h[, pas dans [7&nbsp;h ; 8&nbsp;h[.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Pourquoi les barres d'un histogramme se touchent-elles ?</p>
+  <ol class="choix">
+    <li>Pour que le graphique prenne moins de place</li>
+    <li>Parce que chaque barre doit toucher l'axe de 0</li>
+    <li data-correct>Parce que chaque classe suit la précédente</li>
+    <li>Parce que la variable étudiée est qualitative</li>
+  </ol>
+  <p class="explication">Les classes découpent un axe continu, et chacune commence là où la précédente s'arrête. Dans un diagramme en barres, au contraire, les catégories sont distinctes et les barres séparées.</p>
+  <div class="rappel">
+    <p>Un histogramme représente une variable quantitative découpée en classes. Ses barres se touchent, et la hauteur de chacune est l'effectif de sa classe.</p>
+    <p class="exemple">Les tranches de prix [0 ; 10&nbsp;€[ et [10 ; 20&nbsp;€[ se suivent sans trou, et aucun prix ne tombe entre les deux.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Pour 100&nbsp;temps de réaction, vous passez de classes de 50&nbsp;ms à des classes de 5&nbsp;ms. Que risque-t-il d'arriver ?</p>
+  <ol class="choix">
+    <li data-correct>Le graphique devient hérissé et illisible</li>
+    <li>La moyenne des temps de réaction change aussi</li>
+    <li>Les barres finissent par se séparer les unes des autres</li>
+    <li>L'axe vertical ne peut plus partir de 0</li>
+  </ol>
+  <p class="explication">Avec des classes très étroites, chacune ne compte qu'un ou deux temps. Les barres montent et descendent au hasard, et la forme générale disparaît.</p>
+  <div class="rappel">
+    <p>La largeur des classes change l'allure d'un histogramme. Trop étroites, il devient hérissé, et trop larges, la forme se perd.</p>
+    <p class="exemple">Classer les tailles de votre groupe au millimètre près donne une barre par personne ou presque, et aucune forme ne se dégage.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Comment construit-on un polygone de fréquences à partir d'un histogramme ?</p>
+  <ol class="choix">
+    <li>En reliant le coin gauche du haut de chaque barre</li>
+    <li>En reliant le haut des deux barres les plus hautes</li>
+    <li>En traçant une droite au plus près de toutes les barres</li>
+    <li data-correct>En reliant le milieu du haut des barres</li>
+  </ol>
+  <p class="explication">Chaque point se place au milieu de sa classe, à la hauteur de la barre. Le polygone se ferme à 0, au milieu de la classe vide de chaque côté.</p>
+  <div class="rappel">
+    <p>Le polygone de fréquences relie le milieu du haut des barres d'un histogramme. Plusieurs polygones se superposent sans se cacher, ce qui aide à comparer des groupes.</p>
+    <p class="exemple">Pour comparer les heures de sommeil de deux promos, deux polygones superposés restent lisibles, là où deux histogrammes se cacheraient.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Dans une série de scores d'anxiété, Q1 = 40 et Q3 = 60. Selon la règle la plus courante, au-delà de quel score une valeur haute est-elle atypique ?</p>
+  <ol class="choix" data-fixe>
+    <li>Au-delà de 70</li>
+    <li data-correct>Au-delà de 90</li>
+    <li>Au-delà de 80</li>
+    <li>Au-delà de 120</li>
+  </ol>
+  <p class="explication">L'écart interquartile vaut 60 − 40 = 20, et 1,5 × 20 = 30. La limite haute est donc 60 + 30 = 90, et chaque score au-delà est dessiné seul.</p>
+  <div class="rappel">
+    <p>Chaque moustache va jusqu'à la valeur la plus éloignée qui reste à moins de 1,5 écart interquartile de la boîte. Chaque valeur au-delà est atypique et se dessine seule.</p>
+    <p class="exemple">Si la moitié centrale de votre promo met de 20 à 40&nbsp;minutes pour venir, un trajet de plus de 70&nbsp;minutes sera dessiné seul.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">L'histogramme d'une série s'étire vers la droite, sans aucune valeur isolée. À quoi ressemble sa boîte à moustaches ?</p>
+  <ol class="choix">
+    <li>Plusieurs points isolés à droite de la boîte</li>
+    <li>Une boîte parfaitement symétrique</li>
+    <li data-correct>Une moustache droite plus longue</li>
+    <li>Une moustache gauche plus longue</li>
+  </ol>
+  <p class="explication">La queue de la série allonge la moustache de droite. Une série étirée n'a pas forcément de valeur atypique, qui serait un point seul au-delà des limites.</p>
+  <div class="rappel">
+    <p>Une boîte à moustaches montre aussi la forme d'une série. Une moustache plus longue d'un côté signale une série étirée de ce côté.</p>
+    <p class="exemple">À la caisse, la plupart attendent peu et quelques-uns très longtemps. La boîte des temps d'attente a une longue moustache à droite.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="sommeil lien-cause">
+  <p class="enonce">Pour 150&nbsp;étudiants, le nuage des heures de sommeil et de la note de concentration monte nettement. Que pouvez-vous en dire ?</p>
+  <ol class="choix">
+    <li data-correct>Ils tendent à augmenter ensemble</li>
+    <li>Dormir plus améliore la concentration</li>
+    <li>La concentration fait mieux dormir</li>
+    <li>Les deux variables n'ont aucun lien</li>
+  </ol>
+  <p class="explication">Un nuage qui monte montre une corrélation positive, une tendance. Le sommeil n'a pas été manipulé, et une autre variable, comme le stress, pourrait jouer sur les deux.</p>
+  <div class="rappel">
+    <p>Un nuage de points place chaque personne selon ses deux valeurs. Il montre un lien entre deux variables, jamais à lui seul une cause.</p>
+    <p class="exemple">Les jours où l'on vend le plus de glaces, il y a aussi plus de coups de soleil. La chaleur explique les deux, les glaces n'y sont pour rien.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Pour lequel de ces graphiques l'axe doit-il obligatoirement partir de 0 ?</p>
+  <ol class="choix">
+    <li>Le nuage de points</li>
+    <li>La boîte à moustaches</li>
+    <li>Les trois, sans exception</li>
+    <li data-correct>L'histogramme</li>
+  </ol>
+  <p class="explication">La hauteur d'une barre représente un effectif, et elle n'est fidèle que si l'axe part de 0. Une boîte ou un nuage se lisent à la place des repères et des points, pas à une longueur depuis 0.</p>
+  <div class="rappel">
+    <p>Dans un histogramme, comme dans un diagramme en barres, la hauteur de chaque barre est un effectif. L'axe vertical part donc de 0.</p>
+    <p class="exemple">Sur un axe qui part de 6, une barre de 12&nbsp;cafés paraît trois fois plus haute qu'une barre de 8, alors qu'elle ne compte qu'une fois et demie plus de cafés.</p>
+  </div>
+</div>

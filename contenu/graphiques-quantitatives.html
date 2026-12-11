@@ -1,0 +1,170 @@
+<!--
+  Notion « Graphiques pour les variables quantitatives » (troisième notion du chapitre 4)
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte (les paragraphes data-cas,
+  data-etape, les questions et les items) peut être modifié librement. Les mots entre accolades, comme
+  {w} ou {mediane}, sont remplacés par des valeurs calculées : gardez-les tels quels.
+  Dans data-config, n'utilisez jamais d'apostrophe droite ' : écrivez ’ à la place.
+  Choix de fond, les mêmes partout (graphiques, activités, questions d'entraînement) :
+    - les classes d'un histogramme ont toutes la même largeur et s'écrivent [a ; b[ : chaque classe
+      contient sa borne de gauche et pas celle de droite (500 ms tombe dans [500 ; 550[) ;
+    - la hauteur d'une barre est l'effectif de sa classe, et l'axe des effectifs part de 0. Cette règle
+      vaut pour les barres et les histogrammes, pas pour l'axe d'une boîte à moustaches ni pour un nuage ;
+    - le polygone de fréquences relie le milieu du haut des barres et se ferme à 0, au milieu de la
+      classe vide de chaque côté ;
+    - médiane et quartiles se calculent comme dans « Étendue, quartiles et écart interquartile » ;
+    - les moustaches suivent la règle la plus courante (Tukey) : elles vont jusqu'à la valeur la plus
+      éloignée qui reste à moins de 1,5 fois l'écart interquartile de la boîte, et chaque valeur au-delà
+      est dessinée seule, comme valeur atypique. Certains logiciels vont jusqu'au minimum et au maximum ;
+    - une série étirée d'un côté n'a pas forcément de valeur atypique (le glossaire mélange les deux) ;
+    - un nuage de points montre une tendance, jamais à lui seul une cause ; pas de droite ni de coefficient
+      de corrélation ici ;
+    - l'écart-type divise par le nombre de valeurs n ; pas de test ni d'inférence.
+  Couleurs : médiane en sarcelle et quartiles en bleu (comme dans « Étendue, quartiles… »), polygone
+  dans le violet du chapitre. Les trois conditions de l'étude sur la musique gardent la même couleur
+  partout : aucune musique en bleu, classique en rose, rock en ambre.
+  Toutes les séries sont inventées pour l'exemple. Elles sont écrites, avec ce qu'on a vérifié, en tête
+  de chaque fichier de src/widgets/ : histogramme.js (100 temps), boite-moustaches.js (20 temps, ou
+  "valeurs" dans data-config), associer-boites.js (4 × 40 notes), trois-conditions.js (3 × 30 temps,
+  dont la moyenne et l'écart-type retombent exactement sur ceux du tableau du glossaire),
+  nuage-sommeil.js (60 étudiants). Les nuages de « Quelle tendance ? » sont tirés au hasard selon
+  data-cat.
+  Dans « L'essentiel », deux éléments à toucher :
+    - « histogramme » : "largeurs" donne les largeurs de classe proposées par le curseur, "depart" celle
+      du début. data-largeurs dit pour quelles largeurs s'affiche chaque message. {w} est la largeur,
+      {k} le nombre de barres, {classe} la classe la plus haute, {v} un temps touché, {effectif} l'effectif
+      d'une classe touchée ;
+    - « boite-moustaches » : une légende par étape (data-titre, et data-bouton pour le bouton qui mène à
+      l'étape suivante). Le paragraphe data-cas="sans" remplace l'étape 6 si la série n'a aucune valeur
+      atypique.
+  Le paragraphe juste après l'histogramme cite 500 ms, un temps de la série qui tombe sur une borne.
+  Dans « À vous de manipuler », trois activités :
+    - « Associez histogrammes et boîtes » : les messages, un par série trouvée ;
+    - « Trois groupes, trois graphiques » : un message par graphique, puis deux questions. data-bonne est
+      le numéro du bon groupe, en partant de 0 (0 aucune musique, 1 classique, 2 rock). Dans les messages,
+      « écart-type » ne se coupe jamais en fin de ligne ; dans le paragraphe d'introduction, le
+      <span class="cc-insecable"> autour de « écarts-types » fait de même ;
+    - « Quelle tendance ? » : chaque <p class="item"> est un nuage. data-cat donne la bonne réponse
+      (0 il monte, 1 il descend, 2 pas de lien visible), data-x et data-y le nom des axes, data-expl
+      l'explication.
+  Dans « Dans la vie de tous les jours », le nuage du téléphone et du sommeil. Le point que l'étudiant
+  place n'est enregistré nulle part.
+  Les questions d'entraînement de la notion sont dans contenu/quiz/graphiques-quantitatives.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Une variable quantitative prend des valeurs numériques, comme un temps de réaction. Pour voir comment ces valeurs se répartissent, on les regroupe en <strong>classes</strong>, des intervalles de même largeur.</p>
+  <p>Voici les temps de 100&nbsp;participants à une tâche d'attention (temps inventés pour l'exemple).</p>
+
+  <div data-widget="histogramme" data-config='{"id": "histogramme", "largeurs": [10, 20, 25, 50, 100, 200], "depart": 50}'>
+    <p data-cas="points">Chaque point est le temps d'un participant. Ils se serrent vers 500&nbsp;ms et s'étirent vers la droite.</p>
+    <p data-cas="piles">Chaque temps tombe dans sa classe. La hauteur d'une pile est l'<strong>effectif</strong> de la classe, le nombre de participants qu'elle contient.</p>
+    <p data-cas="barres">Voici l'<strong>histogramme</strong>. Ses barres se touchent, car chaque classe commence là où la précédente s'arrête.</p>
+    <p data-cas="etroites" data-largeurs="10 20">Avec des classes de {w}&nbsp;ms, chacune compte peu de temps. L'histogramme devient hérissé et la forme se perd.</p>
+    <p data-cas="bien" data-largeurs="25 50">Avec des classes de {w}&nbsp;ms, la forme se lit bien. Les temps culminent dans {classe}, puis s'étirent vers la droite.</p>
+    <p data-cas="larges" data-largeurs="100 200">Avec des classes de {w}&nbsp;ms, il ne reste que {k}&nbsp;barres. La forme de la série disparaît.</p>
+    <p data-cas="polygone">Le <strong>polygone de fréquences</strong> relie le milieu du haut des barres et se ferme à 0 de chaque côté. Plusieurs polygones se superposent sans se cacher. Son nom vient de l'anglais, où <em>frequency</em> désigne d'abord un effectif. Pour comparer des groupes de tailles différentes, on placerait ses points à la hauteur des proportions.</p>
+    <p data-cas="point">Ce participant a mis {v}&nbsp;ms.</p>
+    <p data-cas="tuile">Ce participant a mis {v}&nbsp;ms. Il est dans la classe {classe}.</p>
+    <p data-cas="lecture">Classe {classe}, {effectif}.</p>
+    <p data-cas="invite">Touchez le graphique pour lire une valeur.</p>
+    <p data-cas="etroites-mille">Avec {w}&nbsp;ms de large, les {k}&nbsp;barres restent assez lisses, car chacune compte beaucoup de temps. Avec mille temps, on peut se permettre des classes étroites.</p>
+    <p data-cas="bien-mille">Avec {w}&nbsp;ms de large, la forme se lit bien. Les temps culminent dans {classe}, puis s'étirent vers la droite, comme pour 100&nbsp;participants, mais de façon plus nette.</p>
+    <p data-cas="larges-mille">Avec {w}&nbsp;ms de large, il ne reste que {k}&nbsp;barres. Même avec mille temps, des classes trop larges effacent la forme.</p>
+    <p data-cas="etroites-melange">Avec {w}&nbsp;ms de large, chaque classe compte peu de temps et l'histogramme est hérissé. On devine deux paquets de participants, sans en être sûr.</p>
+    <p data-cas="bien-melange">Avec {w}&nbsp;ms de large, deux bosses apparaissent, l'une autour de 480&nbsp;ms et l'autre autour de 640&nbsp;ms. Ce sont deux groupes de participants, mélangés dans la même série.</p>
+    <p data-cas="larges-melange">Avec {w}&nbsp;ms de large, il ne reste que {k}&nbsp;barres. Les deux groupes sont encore là, mais on ne voit plus leur forme, ni où ils commencent et finissent.</p>
+  </div>
+
+  <p>Chaque classe contient sa borne de gauche, mais pas celle de droite. Un temps de 500&nbsp;ms tombe donc dans [500 ; 550[, pas dans [450 ; 500[. C'est la règle de ce glossaire. Selon le logiciel, c'est parfois l'inverse : R, par défaut, met la borne de droite dans la classe. Si votre histogramme ne ressemble pas tout à fait à celui d'un logiciel, vérifiez d'abord ce réglage des bornes.</p>
+  <p>La <strong>boîte à moustaches</strong> (<em>boxplot</em> en anglais) résume une série avec sa médiane et ses quartiles. Construisez-la pour 20&nbsp;participants (temps inventés).</p>
+
+  <div data-widget="boite-moustaches" data-config='{"id": "boite"}'>
+    <p data-etape="1" data-titre="Les temps" data-bouton="Couper en deux">Les {n}&nbsp;temps sont rangés du plus court au plus long. Au-dessus, l'histogramme de la même série.</p>
+    <p data-etape="2" data-titre="La médiane" data-bouton="Couper chaque moitié">La médiane, {mediane}&nbsp;ms, partage la série en deux moitiés de {moitie}&nbsp;temps.</p>
+    <p data-etape="3" data-titre="Les quartiles" data-bouton="Dessiner la boîte">Q1, {q1}&nbsp;ms, est la médiane de la moitié basse. Q3, {q3}&nbsp;ms, est celle de la moitié haute.</p>
+    <p data-etape="4" data-titre="La boîte" data-bouton="Tracer les moustaches">La boîte va de Q1 à Q3 et contient la moitié centrale des temps. Sa largeur, {iqr}&nbsp;ms, est l'écart interquartile.</p>
+    <p data-etape="5" data-titre="Les moustaches" data-bouton="Voir la valeur atypique">Les limites sont à 1,5&nbsp;fois l'écart interquartile de la boîte, soit {marge}&nbsp;ms. Chaque moustache s'arrête au dernier temps avant sa limite, ici {moustacheBasse} et {moustacheHaute}&nbsp;ms.</p>
+    <p data-etape="6" data-titre="La valeur atypique" data-bouton="À vous de jouer">Le temps de {atypique}&nbsp;ms dépasse la limite de {limiteHaute}&nbsp;ms. On le dessine seul, c'est une <strong>valeur atypique</strong>.</p>
+    <p data-etape="6" data-cas="sans">Aucun temps ne dépasse les limites. La série n'a pas de valeur atypique.</p>
+    <p data-etape="7" data-titre="À vous de jouer" data-bouton="Recommencer">Faites glisser un temps le long de l'axe et regardez la boîte se recalculer. La médiane vaut {mediane}&nbsp;ms, la boîte va de {q1} à {q3}&nbsp;ms et les moustaches s'arrêtent à {moustacheBasse} et {moustacheHaute}&nbsp;ms.</p>
+  </div>
+
+  <p>Cette règle des moustaches est la plus courante. Certains logiciels prolongent pourtant les moustaches jusqu'au minimum et au maximum.</p>
+  <p>Enfin, pour deux variables quantitatives mesurées chez les mêmes personnes, on trace un <strong>nuage de points</strong> (<em>scatterplot</em> en anglais). Chaque personne devient un point, placé selon ses deux valeurs. Quand le nuage monte, on parle de <strong>corrélation positive</strong>, et de corrélation négative quand il descend. Un lien n'est pas pour autant une cause.</p>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Associez histogrammes et boîtes">
+      <p class="gq-intro">Quatre partiels, 40&nbsp;étudiants chacun (notes sur 20 inventées). Retrouvez la boîte à moustaches de chaque histogramme.</p>
+      <div data-widget="associer-boites" data-config='{"id": "associer"}'>
+        <p data-cas="depart">Touchez un histogramme, puis la boîte qui résume la même série.</p>
+        <p data-cas="choisi-h">Histogramme {lettre} choisi. Touchez maintenant sa boîte.</p>
+        <p data-cas="choisi-b">Boîte choisie. Touchez maintenant son histogramme.</p>
+        <p data-cas="faux">Ce n'est pas sa boîte. Comparez la place de la médiane et la longueur des moustaches.</p>
+        <p data-cas="symetrique">Bien vu. La série est symétrique, et ses deux moustaches ont à peu près la même longueur.</p>
+        <p data-cas="droite">Bien vu. Les notes s'étirent vers la droite, et la moustache de droite s'allonge.</p>
+        <p data-cas="gauche">Bien vu. Les notes s'étirent vers la gauche, et la moustache de gauche s'allonge.</p>
+        <p data-cas="atypique">Bien vu. Une note est isolée, loin des autres, et la boîte la dessine seule au-delà de la moustache.</p>
+        <p data-cas="fin">Les quatre paires sont trouvées. Une série étirée allonge une moustache, alors qu'une valeur atypique est un point seul.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Trois groupes, trois graphiques">
+      <p class="gq-intro">Voici les trois groupes de l'étude sur la musique et la concentration, 30&nbsp;participants chacun. Les temps sont inventés, mais leurs moyennes et <span class="cc-insecable">écarts-types</span> sont ceux du tableau du glossaire.</p>
+      <div data-widget="trois-conditions" data-config='{"id": "trois", "groupes": ["Aucune musique", "Musique classique", "Musique rock"], "courts": ["Sans musique", "Classique", "Rock"]}'>
+        <p data-cas="histogrammes">Les trois histogrammes se superposent et se cachent les uns les autres. Passez aux polygones.</p>
+        <p data-cas="polygones">Chaque groupe devient une ligne, et les trois formes se lisent ensemble. Les trois groupes comptent 30&nbsp;participants, leurs effectifs se comparent donc directement.</p>
+        <p data-cas="boites">Une boîte par groupe, sur le même axe. Médianes et dispersions se comparent sans calcul.</p>
+        <p data-cas="classe">Dans {classe}, {n0}&nbsp;participants sans musique, {n1} avec du classique et {n2} avec du rock.</p>
+        <p data-cas="invite">Touchez une classe ou une boîte pour lire ses nombres.</p>
+        <p data-cas="groupe"><strong>{groupe}</strong>, médiane {mediane}&nbsp;ms, boîte de {q1} à {q3}&nbsp;ms. Moyenne {moyenne}&nbsp;ms, écart-type {et}&nbsp;ms.</p>
+        <div class="gx-question" data-bonne="1">
+          <p>Quel groupe a été le plus rapide ?</p>
+          <p data-cas="juste">Oui. Sa médiane est la plus à gauche, du côté des temps courts.</p>
+          <p data-cas="faux">Pas celui-ci. Cherchez la médiane la plus à gauche, du côté des temps courts.</p>
+        </div>
+        <div class="gx-question" data-bonne="2">
+          <p>Quel groupe a les temps les plus dispersés ?</p>
+          <p data-cas="juste">Oui, mais de peu. Sa boîte est la plus large, et ses temps s'étendent le plus loin d'un bout de moustache à l'autre.</p>
+          <p data-cas="faux">Pas celui-ci. Comparez la largeur des boîtes, puis la distance d'un bout de moustache à l'autre.</p>
+        </div>
+      </div>
+    </div>
+    <div class="variante" data-titre="Quelle tendance ?">
+      <p class="gq-intro">Six nuages de points, inventés pour l'exemple. Pour chacun, regardez où va le nuage de gauche à droite.</p>
+      <div data-widget="quelle-tendance" data-config='{"id": "tendance", "categories": ["Il monte", "Il descend", "Pas de lien visible"], "consigne": "De gauche à droite, le nuage…", "fin": {"parfait": "Parfait. Vous lisez sans peine la tendance d’un nuage.", "bien": "Très bien. Relisez les explications des nuages ratés.", "revoir": "Suivez le nuage de gauche à droite, puis retentez votre chance."}}'>
+        <p class="item" data-cat="0" data-x="Heures de révision" data-y="Note à l'examen" data-expl="Plus les étudiants révisent, plus leur note tend à être haute. C'est une corrélation positive.">Révisions et note à l'examen</p>
+        <p class="item" data-cat="1" data-x="Absences en TD" data-y="Note à l'examen" data-expl="Plus les absences sont nombreuses, plus la note tend à baisser. C'est une corrélation négative.">Absences et note à l'examen</p>
+        <p class="item" data-cat="2" data-x="Pointure" data-y="Note à l'examen" data-expl="Le nuage forme une tache sans direction. La note ne semble pas liée à la pointure.">Pointure et note à l'examen</p>
+        <p class="item" data-cat="0" data-x="Âge" data-y="Temps de réaction" data-expl="Chez ces adultes, le temps de réaction tend à s'allonger avec l'âge.">Âge et temps de réaction, de 20 à 80&nbsp;ans</p>
+        <p class="item" data-cat="1" data-x="Température extérieure" data-y="Cafés chauds vendus" data-expl="Les jours chauds, la cafétéria tend à vendre moins de cafés chauds.">Température et cafés chauds vendus à la cafétéria</p>
+        <p class="item" data-cat="2" data-x="Jour de naissance dans le mois" data-y="Temps de trajet" data-expl="Aucune direction ne se dessine. Le jour de naissance ne dit rien du trajet.">Jour de naissance et temps de trajet</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Votre fac a interrogé 60&nbsp;étudiants sur leur temps de téléphone le soir et leur sommeil (réponses inventées pour l'exemple). Touchez un point, puis placez le vôtre.</p>
+  <div data-widget="nuage-sommeil" data-config='{"id": "sommeil"}'>
+    <p data-cas="depart">Chaque point est un étudiant. De gauche à droite, le nuage descend.</p>
+    <p data-cas="point">Cet étudiant passe {x} sur son téléphone le soir et dort {y}.</p>
+    <p data-cas="invite">Touchez un point pour lire ses deux valeurs.</p>
+    <p data-cas="vous">Votre point, {x} de téléphone et {y} de sommeil, s'ajoute au nuage.</p>
+    <p data-cas="aide">Votre point n'est enregistré nulle part. Il disparaît quand vous quittez la page.</p>
+  </div>
+  <p>Plus le temps de téléphone est long, plus le sommeil tend à être court. C'est une <strong>corrélation négative</strong>, un lien entre deux variables, pas la preuve d'une cause.</p>
+  <p>Personne n'a fixé le temps de téléphone des étudiants, on l'a seulement observé, comme une VI invoquée. Le stress des examens, par exemple, pourrait à la fois écourter les nuits et allonger les soirées sur l'écran.</p>
+  <p>Ici, l'axe du sommeil commence à 4&nbsp;h. Dans un nuage, c'est permis, car on lit la place des points et non la longueur d'une barre.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Un <strong>histogramme</strong> regroupe les valeurs en classes de même largeur, de la forme [a ; b[. Ses barres se touchent, et leur hauteur, l'effectif, se lit sur un axe qui part de 0.</li>
+    <li>Le <strong>polygone de fréquences</strong> relie le milieu du haut des barres et se ferme à 0. Il permet de superposer plusieurs groupes.</li>
+    <li>La <strong>boîte à moustaches</strong> va de Q1 à Q3, avec la médiane. Chaque moustache s'arrête à la dernière valeur à moins de 1,5 écart interquartile de la boîte, et chaque valeur au-delà est atypique.</li>
+    <li>Une série étirée d'un côté allonge la moustache de ce côté. Elle n'a pas forcément de valeur atypique.</li>
+    <li>Un <strong>nuage de points</strong> montre une tendance entre deux variables, une corrélation positive s'il monte, négative s'il descend. Il ne prouve pas une cause.</li>
+  </ul>
+</section>

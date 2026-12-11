@@ -1,0 +1,138 @@
+<!--
+  Notion « Variables dépendantes et indépendantes »
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte (hypothèses, situations, explications)
+  peut être modifié, mais pas les attributs data-widget et data-config.
+  Dans l'activité « Où est la VD ? », chaque hypothèse contient deux passages marqués
+  <b data-role="vd">…</b> (la variable dépendante) et <b data-role="vi">…</b> (la variable indépendante).
+  Dans « L'essentiel », trois petits éléments à toucher :
+    - « sens » : chaque .paire donne la VI, la VD et les deux phrases (data-sens="bon" quand la flèche
+      va dans le bon sens, data-sens="envers" sinon) ; data-depart="envers" fait partir la flèche à l'envers.
+    - « roles » : la liste .vars donne les variables, chaque .cas une question (data-vd, data-vi avec les
+      codes des variables, séparés par des espaces), son intitulé et son bilan.
+    - « pouvoir » : les deux cartes se modifient librement ; data-demo indique le petit essai à ajouter.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Dans <a href="#qualite-mesure">La qualité d'une mesure</a>, on s'est demandé si un outil mesure bien ce qu'il prétend mesurer. Ce que l'on mesure ainsi s'appelle une <strong>variable</strong>, comme un temps de réaction, une note ou un âge. Dans une étude, toutes les variables ne jouent pas le même rôle.</p>
+
+  <div class="duo vv-duo">
+    <div class="carte-def" data-couleur="moyenne">
+      <h3><span class="vv-tag vd">VD</span>La variable dépendante</h3>
+      <p>C'est ce que l'on cherche à expliquer ou à prédire, l'effet que l'on veut observer.</p>
+      <p class="exemple">Dans une expérience sur l'attention, <strong>le temps de réaction</strong> des participants.</p>
+    </div>
+    <div class="carte-def">
+      <h3><span class="vv-tag vi">VI</span>La variable indépendante</h3>
+      <p>C'est ce que l'on fait varier, ou que l'on relève chez les participants, pour examiner son influence sur la VD.</p>
+      <p class="exemple">Dans la même expérience, <strong>la présence ou l'absence d'une distraction visuelle</strong> pendant la tâche.</p>
+    </div>
+  </div>
+
+  <p>Pour ne pas les confondre, demandez-vous ce qui dépend de quoi. Retournez la flèche et voyez quelle phrase tient debout.</p>
+  <div data-widget="sens" data-config='{"id": "sens"}'>
+    <div class="paire" data-depart="envers">
+      <span data-role="vi">La distraction visuelle</span>
+      <span data-role="vd">Le temps de réaction</span>
+      <p data-sens="bon">Le temps de réaction dépend peut-être de la distraction. C'est justement ce que l'expérience cherche à savoir.</p>
+      <p data-sens="envers">La distraction dépendrait de votre temps de réaction ? C'est pourtant le chercheur qui décide s'il y a une distraction ou non.</p>
+    </div>
+    <div class="paire">
+      <span data-role="vi">La pluie</span>
+      <span data-role="vd">Le nombre de clients en terrasse</span>
+      <p data-sens="bon">Le nombre de clients en terrasse dépend sans doute de la pluie.</p>
+      <p data-sens="envers">La pluie dépendrait du nombre de clients en terrasse ? La météo se moque bien des clients.</p>
+    </div>
+    <div class="paire" data-depart="envers">
+      <span data-role="vi">La musique écoutée pendant la tâche</span>
+      <span data-role="vd">La concentration</span>
+      <p data-sens="bon">La concentration dépend peut-être de la musique que l'on écoute.</p>
+      <p data-sens="envers">La musique dépendrait de la concentration ? C'est le chercheur qui choisit la musique, avant même le début de la tâche.</p>
+    </div>
+  </div>
+
+  <p>Une étude compte souvent une seule VD et plusieurs VI. Prenons une recherche sur la réussite à l'université, et changez de question pour voir les rôles bouger.</p>
+  <div data-widget="roles" data-config='{"id": "roles"}'>
+    <ul class="vars">
+      <li data-v="heures">Le nombre d'heures d'étude</li>
+      <li data-v="pedago">Le type de pédagogie reçue</li>
+      <li data-v="nse">Le niveau socio-économique</li>
+      <li data-v="note">La note finale à l'examen</li>
+    </ul>
+    <div class="cas" data-vd="note" data-vi="heures pedago nse">
+      <p class="intitule">Qu'est-ce qui influence la note finale ?</p>
+      <p class="bilan"><strong>Une seule VD et trois VI.</strong> Beaucoup d'études sont construites ainsi, avec une variable à expliquer et plusieurs choses qui pourraient l'influencer.</p>
+    </div>
+    <div class="cas" data-vd="heures" data-vi="pedago nse">
+      <p class="intitule">Qu'est-ce qui influence le temps passé à étudier ?</p>
+      <p class="bilan"><strong>Les heures d'étude sont passées du côté de la VD.</strong> Une même variable peut être VI dans une étude et VD dans une autre. Tout dépend de la question que l'on pose.</p>
+    </div>
+    <div class="cas" data-vd="note" data-vi="pedago">
+      <p class="intitule">Le type de pédagogie change-t-il la note ?</p>
+      <p class="bilan"><strong>Une seule VI cette fois.</strong> Les autres variables existent toujours, mais cette question ne porte pas sur elles.</p>
+    </div>
+  </div>
+
+  <p>Parmi les VI, on distingue deux grands types. Tout dépend de qui fixe la valeur de la VI pour chaque participant. Soit c'est le chercheur, soit il la trouve déjà chez le participant et se contente de la constater. Essayez dans chacune des deux cartes.</p>
+  <div data-widget="pouvoir" data-config='{"id": "pouvoir"}'>
+    <div class="carte-def" data-couleur="mediane" data-demo="provoquee">
+      <h3><span class="pastille"></span>VI provoquée</h3>
+      <p>Le chercheur la manipule. C'est lui qui décide des conditions, et de qui les reçoit ou à quel moment. S'il répartit les participants au hasard entre les conditions, les groupes se ressemblent en moyenne sur tout le reste. Une différence de VD peut alors être attribuée à la VI.</p>
+    </div>
+    <div class="carte-def" data-couleur="mode" data-demo="invoquee">
+      <h3><span class="pastille"></span>VI invoquée</h3>
+      <p>Le chercheur ne la manipule pas. C'est une caractéristique ou une habitude que les participants ont déjà, comme l'âge ou le fait de méditer. Il la constate, puis s'en sert pour comparer des groupes.</p>
+    </div>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Faites l'expérience">
+      <p>Voici une petite version de l'expérience du glossaire, et c'est vous le participant. Dès que le rond devient vert, touchez la zone le plus vite possible.</p>
+      <p class="w-aide">Dix essais en tout, cinq sans distraction et cinq avec, dans un ordre tiré au hasard. Comptez moins d'une minute.</p>
+      <div data-widget="reflexe" data-config='{"id": "reflexe"}'></div>
+    </div>
+    <div class="variante" data-titre="Où est la VD ?">
+      <p>Chaque phrase est une hypothèse de recherche, avec deux variables. Touchez celle que l'on cherche à expliquer.</p>
+      <div data-widget="hypothese" data-config='{"id": "trouver-vd", "fin": {"parfait": "Parfait, vous trouvez la VD à tous les coups, même quand elle arrive en premier dans la phrase.", "bien": "Très bien. Relisez les explications des hypothèses ratées. Demandez-vous à chaque fois ce qui dépend de quoi.", "revoir": "Relisez la partie « L’essentiel », puis retentez votre chance. La VD est ce que l’on cherche à expliquer, où qu’elle soit dans la phrase."}}'>
+        <p class="item" data-expl="On cherche à expliquer le temps de réaction, c'est la VD. La distraction est ce que l'on fait varier pour voir son effet. C'est l'exemple du glossaire.">Une <b data-role="vi">distraction visuelle</b> allonge <b data-role="vd">le temps de réaction</b>.</p>
+        <p class="item" data-expl="La VD n'est pas toujours à la fin de la phrase. Ici, c'est la note que l'on cherche à expliquer, et elle arrive en premier."><b data-role="vd">La note à l'examen final</b> dépend <b data-role="vi">du nombre d'heures d'étude</b>.</p>
+        <p class="item" data-expl="C'est l'hypothèse vue dans la notion sur les cinq étapes d'une recherche. On cherche à expliquer le stress. Le sommeil est ce qui pourrait l'influencer.">Les étudiants qui <b data-role="vi">dorment plus</b> sont moins <b data-role="vd">stressés</b> avant un examen.</p>
+        <p class="item" data-expl="Même si le chercheur se contente souvent de mesurer les deux variables, c'est le sentiment de solitude qu'il cherche à expliquer. C'est donc la VD.">Le <b data-role="vi">temps passé sur les réseaux sociaux</b> renforce <b data-role="vd">le sentiment de solitude</b>.</p>
+        <p class="item" data-expl="On cherche à expliquer combien de mots les participants retiennent. La musique est la VI, et le chercheur peut décider qui l'écoute, c'est une VI provoquée.">Apprendre <b data-role="vi">en écoutant de la musique</b> diminue <b data-role="vd">le nombre de mots retenus</b>.</p>
+        <p class="item" data-expl="On cherche à expliquer la mémoire de travail, c'est la VD. L'âge est la VI. Le chercheur ne peut pas le choisir, c'est une VI invoquée."><b data-role="vd">La mémoire de travail</b> diminue avec <b data-role="vi">l'âge</b>.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Quel rôle pour cette variable ?">
+      <p>Pour chaque variable, dites quel rôle elle joue dans l'étude décrite.</p>
+      <div data-widget="classer" data-config='{"id": "vd-vi-types", "categories": ["VD", "VI provoquée", "VI invoquée"], "libelle": "Variable", "consigne": "Quel rôle joue cette variable dans l’étude ?", "fin": {"parfait": "Parfait, vous distinguez sans hésiter la VD et les deux types de VI.", "bien": "Très bien. Relisez les explications des variables ratées. Demandez-vous d’abord ce que l’on cherche à expliquer, puis si c’est le chercheur qui choisit la VI.", "revoir": "Relisez la partie « L’essentiel », puis retentez votre chance. Cherchez d’abord la VD, puis demandez-vous si le chercheur manipule la VI ou s’il la constate."}}'>
+        <p class="item" data-cat="1" data-expl="C'est le chercheur qui décide combien de café reçoit chaque participant. Il manipule la variable, elle est donc provoquée.">Dans une étude sur le café et la mémoire, la quantité de café donnée aux participants.</p>
+        <p class="item" data-cat="0" data-expl="C'est l'effet que l'on cherche à observer, ce qui dépend peut-être du café.">Dans une étude sur le café et la mémoire, le nombre de mots dont chaque participant se souvient.</p>
+        <p class="item" data-cat="2" data-expl="On ne peut pas décider de l'âge d'un participant. Le chercheur le constate, puis il compare les groupes d'âge.">Dans une étude sur le sommeil des adolescents, l'âge des participants (13, 15 ou 17 ans).</p>
+        <p class="item" data-cat="1" data-expl="C'est l'exemple du glossaire. L'expérience présente ou non la distraction, c'est donc une VI provoquée.">Dans une étude sur le temps de réaction, la présence ou l'absence d'une distraction visuelle pendant la tâche.</p>
+        <p class="item" data-cat="0" data-expl="C'est l'exemple du glossaire. La note est ce que l'on cherche à expliquer.">Dans une étude sur la réussite académique, la note finale à l'examen.</p>
+        <p class="item" data-cat="2" data-expl="Le chercheur ne peut pas choisir le milieu social d'un étudiant. C'est une caractéristique des participants, qu'il ne peut que mesurer.">Dans une étude sur la réussite académique, le niveau socio-économique des étudiants.</p>
+        <p class="item" data-cat="1" data-expl="La répartition au hasard décide qui suit le programme. C'est donc le chercheur qui fait varier cette VI.">Dans une étude sur la méditation et le stress au travail, le fait de suivre ou non un programme de méditation, décidé au hasard pour chaque salarié.</p>
+        <p class="item" data-cat="0" data-expl="Le score de stress est l'effet que l'on cherche à observer, ce qui pourrait dépendre de la méditation.">Dans une étude sur la méditation et le stress au travail, le score de chaque salarié à un questionnaire de stress.</p>
+        <p class="item" data-cat="2" data-expl="Être dyslexique ou non est une caractéristique de l'enfant. Le chercheur ne peut pas la provoquer, il la constate.">Dans une étude sur la lecture, le fait que l'enfant soit dyslexique ou non.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>On raisonne en VD et en VI plus souvent qu'on ne le croit. Prenez la batterie de votre téléphone, qui ne tient plus la journée. Vous cherchez à expliquer son autonomie, c'est votre VD. Plusieurs choses pourraient l'influencer, mais vous n'avez pas la main sur toutes. Essayez (chiffres imaginés pour l'exemple).</p>
+  <div data-widget="batterie" data-config='{"id": "batterie"}'></div>
+  <p>Il en va de même avec des personnes. Vous pouvez réviser un soir en musique et un soir dans le silence, puis comparer ce que vous avez retenu. La musique est alors une VI provoquée, et ce que vous avez retenu est la VD. En revanche, personne ne choisit son âge, ni d'être gaucher ou droitier. Une étude ne peut que constater ces caractéristiques, ce sont des VI invoquées.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>La <strong>variable dépendante (VD)</strong> est ce que l'on cherche à expliquer ou à prédire, l'effet que l'on veut observer. Les <strong>variables indépendantes (VI)</strong> sont ce que l'on fait varier, ou que l'on relève chez les participants, pour examiner leur influence sur la VD.</li>
+    <li>Une étude a souvent une seule VD et plusieurs VI. Pour les repérer, demandez-vous ce qui dépend de quoi, quelle que soit la place des mots dans la phrase.</li>
+    <li>Le rôle d'une variable dépend de la question posée. Les heures d'étude peuvent être une VI dans une étude et la VD dans une autre.</li>
+    <li>Une VI <strong>provoquée</strong> est manipulée par le chercheur, comme la présence ou non de distracteurs. Une VI <strong>invoquée</strong> est une caractéristique ou une habitude des participants que le chercheur constate sans la choisir, souvent parce qu'il ne le peut pas, comme l'âge.</li>
+    <li>Avec une VI provoquée et une répartition au hasard des participants entre les conditions, les groupes se ressemblent en moyenne sur tout le reste. Avec une VI invoquée, ils diffèrent souvent sur d'autres choses, et il faut conclure avec plus de prudence.</li>
+  </ul>
+</section>

@@ -1,0 +1,120 @@
+<!--
+  Notion « Types de variables et échelles de mesure »
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte (définitions, exemples,
+  variables à classer, explications) peut être modifié, mais pas les attributs data-widget et data-config.
+  Dans l'escalier, chaque <div class="marche"> garde ses attributs data-nom, data-famille et data-question ;
+  son paragraphe et sa liste d'exemples se modifient librement. Les quatre marches restent dans l'ordre.
+  Dans l'activité « Musique et concentration », les en-têtes du tableau portent la bonne réponse
+  (data-echelle : 0 nominale, 1 ordinale, 2 intervalle, 3 rapport ; data-nature : discrete ou continue).
+  Le tableau récapitulatif de « À retenir » est du texte simple.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Dans <a href="#vd-vi">Variables dépendantes et indépendantes</a>, chaque variable avait un rôle. Elle a aussi un type, qui décide de ce que l'on peut en faire. Avant même de choisir un calcul ou un graphique, il faut savoir de quel type de variable il s'agit.</p>
+  <p>Les types de variables forment un escalier de quatre marches. À chaque marche, on peut poser une question de plus aux données. Touchez une marche pour la voir en action.</p>
+
+  <div data-widget="escalier" data-config='{"id": "escalier"}'>
+    <div class="marche" data-nom="Nominale" data-famille="Qualitative" data-question="Est-ce pareil ?">
+      <p>Chaque valeur est une catégorie, sans aucun ordre entre elles. On peut seulement dire si deux personnes appartiennent à la même catégorie.</p>
+      <ul><li>Groupe sanguin</li><li>Couleur des cheveux</li><li>Couleur des yeux</li><li>Sexe</li><li>Catégorie socio-professionnelle</li></ul>
+    </div>
+    <div class="marche" data-nom="Ordinale" data-famille="Qualitative" data-question="Lequel est au-dessus ?">
+      <p>Les catégories suivent un ordre. On sait laquelle est au-dessus de l'autre, mais pas de combien.</p>
+      <ul><li>Douleur faible, modérée ou sévère</li><li>Degré de satisfaction</li><li>Niveau d'éducation</li></ul>
+    </div>
+    <div class="marche" data-nom="Intervalle" data-famille="Quantitative" data-question="De combien ?">
+      <p>Ce sont des nombres, et un même écart a le même sens partout sur l'échelle. Mais le zéro est une convention. Il ne veut pas dire « rien du tout ».</p>
+      <ul><li>Température en °C</li><li>Score de QI</li><li>Année de naissance</li></ul>
+    </div>
+    <div class="marche" data-nom="Rapport" data-famille="Quantitative" data-question="Combien de fois plus ?">
+      <p>On l'appelle aussi échelle de ratio. Son zéro est absolu, il veut dire « rien du tout ». C'est l'échelle la plus riche, on peut tout y calculer, même des rapports.</p>
+      <p>Le temps de réaction mesuré dans le petit test de <a href="#vd-vi">Variables dépendantes et indépendantes</a> en est un bon exemple.</p>
+      <ul><li>Âge</li><li>Poids</li><li>Revenu</li><li>Temps de réaction en millisecondes</li><li>Température en kelvins</li></ul>
+    </div>
+  </div>
+
+  <p>En psychologie, on traite en général une note de 0 à 10, ou le score total d'un questionnaire qui additionne plusieurs réponses, comme une variable quantitative sur une échelle d'intervalle. C'est une convention. Elle suppose que les écarts entre deux valeurs voisines se valent à peu près. Une seule réponse à quelques choix, de « Pas du tout d'accord » à « Tout à fait d'accord », reste en revanche ordinale.</p>
+
+  <p>Les variables quantitatives sont aussi <strong>discrètes</strong> ou <strong>continues</strong>. En général, une variable discrète compte, et une variable continue mesure. Lancez la tâche d'attention pour voir la différence.</p>
+  <div data-widget="compteur" data-config='{"id": "compteur"}'></div>
+
+  <p>Les variables qualitatives peuvent elles aussi entrer dans les analyses qui demandent des nombres, à condition de les traduire en chiffres. On verra comment le faire sans leur inventer de valeur dans <a href="#codage">Coder une variable qualitative</a>.</p>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Celsius ou Kelvin ?">
+      <p>Ces deux thermomètres affichent les mêmes températures, A et B. Le premier est gradué en degrés Celsius, le second en kelvins. En kelvins, le zéro est le zéro absolu, l'absence totale d'agitation thermique. Réglez les deux températures et comparez.</p>
+      <div data-widget="thermo" data-config='{"id": "thermo"}'></div>
+    </div>
+    <div class="variante" data-titre="Quelle échelle ?">
+      <p>Pour chaque variable, choisissez son échelle de mesure.</p>
+      <div data-widget="classer" data-config='{"id": "echelles-tri", "categories": ["Nominale", "Ordinale", "Intervalle", "Rapport"], "libelle": "Variable", "consigne": "Sur quelle échelle est mesurée cette variable ?", "fin": {"parfait": "Parfait, vous placez chaque variable sur la bonne marche de l’escalier.", "bien": "Très bien. Relisez les explications des variables ratées. Demandez-vous d’abord si ce sont des catégories ou des nombres, puis ce que veut dire le zéro.", "revoir": "Remontez l’escalier de « L’essentiel », puis retentez votre chance. Cherchez la question la plus riche que l’on peut poser à la variable."}}'>
+        <p class="item" data-cat="0" data-expl="Les quatre groupes sont des catégories sans ordre. Aucun n'est au-dessus d'un autre, on peut seulement dire si deux personnes ont le même.">Le groupe sanguin d'un participant (A, B, AB ou O).</p>
+        <p class="item" data-cat="0" data-expl="Ces numéros sont des étiquettes. Le 75 n'est pas au-dessus du 31, et calculer 75 − 31 n'a aucun sens. Une variable peut s'écrire avec des chiffres et rester nominale.">Le département où vit chaque participant, noté par son numéro (31, 69, 75…).</p>
+        <p class="item" data-cat="1" data-expl="Les trois niveaux suivent un ordre, mais l'écart entre « faible » et « modérée » n'est pas mesurable.">Le niveau de douleur décrit par un patient, faible, modérée ou sévère.</p>
+        <p class="item" data-cat="1" data-expl="Le classement dit qui est devant, pas de combien. Le premier a pu arriver une seconde ou dix minutes avant le deuxième.">La place d'un coureur à l'arrivée d'un marathon (1er, 2e, 3e…).</p>
+        <p class="item" data-cat="1" data-expl="Les cinq réponses suivent un ordre, comme un degré de satisfaction. Mais rien ne dit que l'écart entre deux réponses voisines est toujours le même.">La réponse à la phrase « Je me sens à l'aise en groupe », parmi cinq choix allant de « Pas du tout d'accord » à « Tout à fait d'accord ».</p>
+        <p class="item" data-cat="2" data-expl="Un écart de 15 points a le même sens partout sur l'échelle. Mais un QI de 130 n'indique pas deux fois plus d'intelligence qu'un QI de 65, car le zéro ne veut rien dire.">Le score de QI d'un participant.</p>
+        <p class="item" data-cat="2" data-expl="Le point de départ du calendrier est un repère choisi par convention. On peut calculer un écart, 6 ans entre 1998 et 2004, mais dire qu'une année est « deux fois » une autre n'a aucun sens. L'âge, lui, est sur une échelle de rapport.">L'année de naissance d'un participant (1998, 2004…).</p>
+        <p class="item" data-cat="3" data-expl="Un temps de 0&nbsp;ms serait l'absence totale de temps, c'est un vrai zéro. 400&nbsp;ms, c'est bien deux fois plus long que 200&nbsp;ms. La variable est continue.">Le temps de réaction, en millisecondes.</p>
+        <p class="item" data-cat="3" data-expl="Zéro erreur veut dire aucune erreur, et 6 erreurs, c'est deux fois plus que 3. C'est un comptage, donc une variable discrète. On fait 2 ou 3 erreurs, jamais 2,5.">Le nombre d'erreurs à un test d'attention.</p>
+        <p class="item" data-cat="3" data-expl="Zéro minute veut dire aucun temps passé. Deux heures, c'est bien deux fois plus qu'une heure. La variable est continue.">Le temps passé sur les réseaux sociaux dans la journée, en minutes.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Musique et concentration">
+      <p>Imaginons une petite étude sur l'effet de la musique sur la concentration, pendant une tâche d'attention de 5&nbsp;minutes. Chaque participant écoute une seule musique, aucune, classique ou rock. Voici les données de six participants (imaginées pour l'exemple). Donnez son type à chaque colonne, comme on le fait dans un logiciel de statistique.</p>
+      <div data-widget="typage" data-config='{"id": "musique"}'>
+        <table>
+          <thead>
+            <tr>
+              <th>Participant</th>
+              <th data-echelle="0" data-indice="Peut-on dire que la musique rock est « au-dessus » de la musique classique ?" data-expl="Aucune, classique ou rock sont trois catégories sans ordre. La musique est une variable qualitative nominale. C'est aussi la VI de l'étude, celle que le chercheur fait varier.">Musique</th>
+              <th data-echelle="1" data-indice="Les niveaux vont de « faible » à « très élevée ». Y a-t-il un ordre ? Connaît-on l'écart exact entre deux niveaux ?" data-expl="Cinq niveaux ordonnés, de faible à très élevée. On sait qui se dit plus concentré, mais pas de combien. C'est une variable ordinale.">Concentration</th>
+              <th data-echelle="3" data-nature="continue" data-indice="Que voudrait dire un temps de 0 milliseconde ?" data-expl="Zéro milliseconde serait l'absence totale de temps, et 480&nbsp;ms, c'est deux fois plus long que 240&nbsp;ms. C'est une échelle de rapport. La variable est continue, car entre deux temps il en existe toujours un autre.">Temps de réaction (ms)</th>
+              <th data-echelle="3" data-nature="discrete" data-indice="Que veut dire « zéro erreur » ? Peut-on dire que 6 erreurs, c'est deux fois plus que 3 ?" data-expl="Zéro erreur veut dire aucune erreur, c'est une échelle de rapport. Et comme on compte les erreurs une par une, sans jamais en faire 2,5, la variable est discrète.">Erreurs</th>
+              <th data-echelle="2" data-nature="continue" data-indice="Que veut dire 0&nbsp;°C ? Est-ce une absence de chaleur ?" data-expl="En degrés Celsius, le zéro est une convention. On peut comparer des écarts, pas dire « deux fois plus chaud ». C'est une échelle d'intervalle, et la température est continue.">Salle (°C)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>P1</td><td>aucune</td><td>élevée</td><td>412</td><td>2</td><td>21,5</td></tr>
+            <tr><td>P2</td><td>classique</td><td>moyenne</td><td>438</td><td>3</td><td>22,0</td></tr>
+            <tr><td>P3</td><td>rock</td><td>faible</td><td>486</td><td>6</td><td>20,5</td></tr>
+            <tr><td>P4</td><td>aucune</td><td>très élevée</td><td>395</td><td>1</td><td>21,0</td></tr>
+            <tr><td>P5</td><td>rock</td><td>assez faible</td><td>467</td><td>4</td><td>23,0</td></tr>
+            <tr><td>P6</td><td>classique</td><td>élevée</td><td>421</td><td>2</td><td>19,5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Ouvrez une appli de livraison de repas. Sur la fiche d'un restaurant, presque chaque information est d'un type différent. Touchez-les une par une, ou chaussez vos lunettes de statisticien pour tout voir d'un coup (restaurants et chiffres imaginés pour l'exemple).</p>
+  <div data-widget="fiche" data-config='{"id": "fiche"}'></div>
+  <p>Méfiez-vous aussi des numéros. Le numéro d'un maillot de foot s'écrit avec des chiffres, mais il ne mesure rien. Le numéro 10 n'est pas deux fois plus que le numéro 5, ni même au-dessus de lui. C'est une étiquette, donc une variable nominale.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Les variables <strong>qualitatives</strong> rangent les personnes dans des catégories, sur une échelle nominale ou ordinale. Les variables <strong>quantitatives</strong> sont des mesures numériques, sur une échelle d'intervalle ou de rapport.</li>
+    <li>Sur une échelle d'<strong>intervalle</strong>, le zéro est une convention. 20&nbsp;°C n'est pas deux fois plus chaud que 10&nbsp;°C. Sur une échelle de <strong>rapport</strong>, le zéro veut dire « rien du tout », et 400&nbsp;ms, c'est bien deux fois plus long que 200&nbsp;ms.</li>
+    <li>Une variable quantitative est <strong>discrète</strong> quand ses valeurs possibles sont séparées les unes des autres, le plus souvent parce qu'elle compte, comme un nombre d'erreurs. Elle est <strong>continue</strong> quand elle mesure, comme une taille ou un temps, même si l'on arrondit ses valeurs.</li>
+    <li>Un nombre n'est pas forcément une mesure. Un numéro de département ou de maillot reste une étiquette.</li>
+    <li>Le type d'une variable décide de la façon de la décrire et de l'analyser. On ne calcule pas la moyenne d'un groupe sanguin, mais on peut chercher le groupe le plus fréquent, son mode (voir <a href="#moyenne-mediane-mode">Moyenne, médiane et mode</a>).</li>
+  </ul>
+  <table class="es-recap">
+    <caption>Les échelles en un coup d'œil</caption>
+    <thead>
+      <tr><th scope="col">Famille</th><th scope="col">Échelle</th><th scope="col">Ce qu'elle mesure</th><th scope="col">Exemples</th></tr>
+    </thead>
+    <tbody>
+      <tr class="sc-0"><td data-lib="Famille" rowspan="2" class="es-recap-fam">Qualitative</td><th scope="row" data-lib="Échelle"><span class="es-tag sc-0">Nominale</span></th><td data-lib="Ce qu'elle mesure">Des catégories sans ordre</td><td data-lib="Exemples">Couleur des yeux, groupe sanguin, catégorie socio-professionnelle</td></tr>
+      <tr class="sc-1"><th scope="row" data-lib="Échelle"><span class="es-tag sc-1">Ordinale</span></th><td data-lib="Ce qu'elle mesure">Des catégories ordonnées, aux écarts non mesurables</td><td data-lib="Exemples">Niveau d'éducation (primaire, secondaire, supérieur), satisfaction (faible, moyenne, élevée)</td></tr>
+      <tr class="sc-2"><td data-lib="Famille" rowspan="2" class="es-recap-fam">Quantitative</td><th scope="row" data-lib="Échelle"><span class="es-tag sc-2">Intervalle</span></th><td data-lib="Ce qu'elle mesure">Des nombres aux écarts comparables, avec un zéro arbitraire</td><td data-lib="Exemples">Température en °C, score de QI, année de naissance</td></tr>
+      <tr class="sc-3"><th scope="row" data-lib="Échelle"><span class="es-tag sc-3">Rapport</span></th><td data-lib="Ce qu'elle mesure">Des nombres avec un zéro absolu, dont les rapports ont un sens</td><td data-lib="Exemples">Âge, poids, temps de réaction, revenu</td></tr>
+    </tbody>
+  </table>
+</section>

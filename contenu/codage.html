@@ -1,0 +1,125 @@
+<!--
+  Notion « Coder une variable qualitative »
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte peut être modifié, mais pas
+  les attributs data-widget et data-config.
+  Dans « L'essentiel », deux éléments à toucher :
+    - « codage » : la couleur des yeux de dix participants, codée en numéros puis en indicatrices.
+      Ses textes changent avec les numéros choisis, ils se modifient dans src/widgets/codage.js ;
+    - « rang » : la satisfaction, que le logiciel a numérotée par ordre alphabétique. Les trois
+      paragraphes data-cas (codes dans le désordre, ordre à l'envers, codage par rang) se modifient ici.
+  Dans l'activité « Codez vous-même », chaque .partie garde son attribut data-codage ; son titre, sa
+  consigne et son message de réussite (.bravo) se modifient librement.
+  Les questions d'entraînement de la notion sont dans contenu/quiz/codage.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Pour décrire une variable qualitative, il suffit souvent de compter les personnes de chaque catégorie. Mais beaucoup d'analyses statistiques ne travaillent qu'avec des nombres. Traduire alors les catégories d'une <a href="#echelles">variable qualitative</a> en chiffres s'appelle le <strong>codage</strong>.</p>
+  <p>Voici la couleur des yeux de dix participants. Donnez un numéro à chaque couleur, puis regardez la moyenne.</p>
+
+  <div data-widget="codage" data-config='{"id": "yeux"}'></div>
+
+  <p>Des numéros inventent un ordre entre les couleurs. On crée plutôt une <strong>indicatrice</strong> par catégorie, une colonne qui vaut 1 quand la personne est dans la catégorie, et 0 sinon.</p>
+
+  <p>La satisfaction, elle, suit un ordre, et se code par <strong>rang</strong>. Ici, le logiciel a numéroté les niveaux par ordre alphabétique. Corrigez son codage.</p>
+
+  <div data-widget="rang" data-config='{"id": "satisfaction"}'>
+    <p data-cas="faux">Rangée par code, la ligne fait des zigzags. Les codes ne suivent pas l'ordre des niveaux.</p>
+    <p data-cas="envers">L'ordre est gardé, mais à l'envers. On donne d'habitude le code 1 au niveau le plus faible.</p>
+    <p data-cas="rang">La ligne monte en escalier, les codes gardent l'ordre. Ils ne disent rien des écarts, en revanche. Rien ne prouve que « moyen » soit pile entre « faible » et « élevé ».</p>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Codez vous-même">
+      <p>Voici cinq participants d'une étude, avec leur niveau d'anglais et leur filière. Codez ces deux variables comme vous le feriez dans un tableur, puis vérifiez.</p>
+      <div data-widget="coder" data-config='{"id": "coder"}'>
+        <div class="partie" data-codage="rang">
+          <h3>Le niveau d'anglais</h3>
+          <p class="consigne">Cette variable est ordinale. Codez-la par rang, avec 1 pour le niveau le plus faible et 3 pour le plus élevé. Touchez une case pour changer son code.</p>
+          <p class="bravo">Chaque niveau a son rang, et les codes montent avec le niveau d'anglais.</p>
+        </div>
+        <div class="partie" data-codage="indicatrices">
+          <h3>La filière</h3>
+          <p class="consigne">Cette variable est nominale. Mettez un 1 dans la colonne de la filière de chaque participant, et laissez 0 ailleurs. Touchez une case pour la changer.</p>
+          <p class="bravo">Chaque participant a un seul 1, dans la colonne de sa filière. La moyenne de chaque colonne donne la part des participants de cette filière.</p>
+        </div>
+      </div>
+    </div>
+    <div class="variante" data-titre="Quel codage ?">
+      <p>Pour chaque variable, choisissez comment la faire entrer dans une analyse.</p>
+      <div data-widget="classer" data-config='{"id": "codage-tri", "categories": ["Rien à coder", "Codage par rang", "Indicatrices 0/1"], "libelle": "Variable", "consigne": "Comment traduire cette variable en chiffres ?", "fin": {"parfait": "Parfait, vous choisissez à chaque fois le codage qui respecte la nature de la variable.", "bien": "Très bien. Relisez les explications des variables ratées. Demandez-vous d’abord si les catégories suivent un ordre.", "revoir": "Revoyez la partie « L’essentiel », puis retentez votre chance. Un ordre entre les catégories permet le rang. Sans ordre, il faut des indicatrices."}}'>
+        <p class="item" data-cat="2" data-expl="Aucune couleur n'est au-dessus d'une autre. Des numéros inventeraient un ordre, et leur moyenne n'aurait aucun sens. On crée une indicatrice par couleur.">La couleur des yeux d'un participant (bleu, vert, marron…).</p>
+        <p class="item" data-cat="1" data-expl="Les trois niveaux suivent un ordre. Le codage par rang, 1 pour faible, 2 pour moyen et 3 pour élevé, garde cet ordre.">Le niveau de satisfaction, faible, moyen ou élevé.</p>
+        <p class="item" data-cat="0" data-expl="Le temps de réaction est déjà une mesure numérique, sur une échelle de rapport. Il n'y a rien à traduire.">Le temps de réaction, en millisecondes.</p>
+        <p class="item" data-cat="2" data-expl="Droitier, gaucher et ambidextre sont des catégories sans ordre. Chacune reçoit sa propre indicatrice.">La latéralité d'un participant (droitier, gaucher ou ambidextre).</p>
+        <p class="item" data-cat="2" data-expl="Ces numéros sont des étiquettes. Le 75 n'est pas au-dessus du 31, et un « département moyen » n'aurait aucun sens. Même écrit avec des chiffres, le département se code avec des indicatrices.">Le département où vit le participant, noté par son numéro (31, 69, 75…).</p>
+        <p class="item" data-cat="1" data-expl="Primaire, secondaire et supérieur suivent un ordre. Le rang le garde, sans prétendre que les écarts entre niveaux sont égaux.">Le niveau d'études (primaire, secondaire ou supérieur).</p>
+        <p class="item" data-cat="0" data-expl="On compte les erreurs une par une. C'est déjà un nombre qui mesure quelque chose, il n'y a rien à coder.">Le nombre d'erreurs à un test d'attention.</p>
+        <p class="item" data-cat="2" data-expl="Aucune musique, classique ou rock sont trois conditions sans ordre. Pour l'analyse, chaque condition reçoit son indicatrice.">La condition d'un participant dans une étude, sans musique, avec musique classique ou avec musique rock.</p>
+        <p class="item" data-cat="0" data-expl="L'âge en années est déjà un nombre qui mesure quelque chose, sur une échelle de rapport. Il n'y a rien à traduire.">L'âge d'un participant, en années.</p>
+        <p class="item" data-cat="1" data-expl="Sans mention, assez bien, bien et très bien suivent un ordre. Le rang le garde, sans prétendre que les écarts entre mentions sont égaux.">La mention obtenue au baccalauréat (sans mention, assez bien, bien ou très bien).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Certains logiciels de questionnaire en ligne enregistrent chaque réponse par sa place dans la liste. Répondez, puis regardez le tableur (les neuf autres réponses sont inventées).</p>
+  <div data-widget="sondage" data-config='{"id": "sondage"}'></div>
+  <p>Avant un calcul, demandez-vous toujours ce que veulent dire les numéros d'une colonne.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Le <strong>codage</strong> traduit les catégories d'une variable qualitative en chiffres, sans leur donner de valeur propre.</li>
+    <li>Pour une variable <strong>nominale</strong>, on crée une <strong>indicatrice</strong> 0/1 par catégorie. Sa moyenne est la proportion de la catégorie. Dans une analyse, on en garde souvent une de moins, car la dernière se déduit des autres.</li>
+    <li>Pour une variable <strong>ordinale</strong>, on peut coder par <strong>rang</strong>. Le rang garde l'ordre, sans mesurer les écarts.</li>
+    <li>Numéroter des catégories sans ordre invente un ordre, et leur « moyenne » ne veut rien dire. Les tests qui utilisent ces codes viendront plus tard.</li>
+  </ul>
+  <div class="cd-recap">
+    <div class="cd-recap-carte cd-r-nom">
+      <span class="cd-recap-tag" data-sans-renvoi>Nominale</span>
+      <strong>Une indicatrice par catégorie</strong>
+      <table class="cd-recap-ex">
+        <caption class="sr-only">Exemple de codage de la couleur des yeux en indicatrices</caption>
+        <thead><tr><th scope="col">Yeux</th><th scope="col">Bleu</th><th scope="col">Vert</th><th scope="col">Marron</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">bleu</th><td class="un">1</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">marron</th><td>0</td><td>0</td><td class="un">1</td></tr>
+          <tr><th scope="row">vert</th><td>0</td><td class="un">1</td><td>0</td></tr>
+        </tbody>
+      </table>
+      <p>Couleur des yeux, groupe sanguin, filière, département</p>
+    </div>
+    <div class="cd-recap-carte cd-r-ord">
+      <span class="cd-recap-tag" data-sans-renvoi>Ordinale</span>
+      <strong>Un code par rang</strong>
+      <table class="cd-recap-ex">
+        <caption class="sr-only">Exemple de codage de la satisfaction par rang</caption>
+        <thead><tr><th scope="col">Satisfaction</th><th scope="col">Code</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">faible</th><td>1</td></tr>
+          <tr><th scope="row">moyen</th><td>2</td></tr>
+          <tr><th scope="row">élevé</th><td>3</td></tr>
+        </tbody>
+      </table>
+      <p>Satisfaction, niveau d'études, douleur ressentie</p>
+    </div>
+    <div class="cd-recap-carte cd-r-quanti">
+      <span class="cd-recap-tag" data-sans-renvoi>Quantitative</span>
+      <strong>Rien à coder</strong>
+      <table class="cd-recap-ex">
+        <caption class="sr-only">Exemple de variable quantitative, gardée telle quelle</caption>
+        <thead><tr><th scope="col">Temps (ms)</th><th scope="col">Dans l'analyse</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">412</th><td>412</td></tr>
+          <tr><th scope="row">395</th><td>395</td></tr>
+          <tr><th scope="row">486</th><td>486</td></tr>
+        </tbody>
+      </table>
+      <p>Temps de réaction, âge, nombre d'erreurs</p>
+    </div>
+  </div>
+</section>

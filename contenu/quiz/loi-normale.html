@@ -1,0 +1,122 @@
+<!-- Questions d'entraînement de la notion « La loi normale » (loi-normale). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel montré en cas d'erreur, avec un exemple de la vie de tous les jours. Comme dans la notion, les pourcentages sont arrondis à environ 68 %, 95 % et 99,7 %, et le texte dit « la moyenne » et « l'écart-type », sans symboles. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     regle-68 : la règle des 68 % -->
+<div class="question">
+  <p class="enonce">Quelle forme a la courbe d'une loi normale ?</p>
+  <ol class="choix">
+    <li>Une courbe qui monte sans cesse vers la droite</li>
+    <li>Une courbe en U, haute sur les deux bords</li>
+    <li data-correct>Une cloche, symétrique autour de la moyenne</li>
+    <li>Une cloche penchée, étirée vers la droite</li>
+  </ol>
+  <p class="explication">Les valeurs proches de la moyenne sont les plus fréquentes. Elles deviennent de plus en plus rares en s'éloignant, de la même façon des deux côtés.</p>
+  <div class="rappel">
+    <p>La loi normale a la forme d'une cloche, avec son sommet sur la moyenne. Les deux côtés de la cloche sont identiques, comme dans un miroir.</p>
+    <p class="exemple">La plupart de vos amies ont une taille proche de la moyenne. Les très grandes et les très petites sont rares, et à peu près aussi rares les unes que les autres.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="regle-68">
+  <p class="enonce">Les QI suivent une loi normale de moyenne 100 et d'écart-type 15. Quelle part des personnes a un QI entre 85 et 115 ?</p>
+  <ol class="choix">
+    <li>Environ 50&nbsp;%</li>
+    <li data-correct>Environ 68&nbsp;%</li>
+    <li>Environ 95&nbsp;%</li>
+    <li>Environ 99,7&nbsp;%</li>
+  </ol>
+  <p class="explication">85 et 115 sont à un écart-type de part et d'autre de la moyenne, et cette bande contient environ 68&nbsp;% des valeurs. 95&nbsp;% correspond à deux écarts-types, de 70 à 130.</p>
+  <div class="rappel">
+    <p>Dans une loi normale, environ 68&nbsp;% des valeurs sont à moins d'un écart-type de la moyenne. On trouve environ 95&nbsp;% à moins de deux écarts-types, et 99,7&nbsp;% à moins de trois.</p>
+    <p class="exemple">Si la durée de vos nuits suit à peu près une loi normale de moyenne 7&nbsp;heures et d'écart-type 1&nbsp;heure, environ 68&nbsp;% d'entre elles durent entre 6 et 8&nbsp;heures.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">La taille des femmes adultes suit à peu près une loi normale de moyenne 165&nbsp;cm et d'écart-type 7&nbsp;cm. Entre quelles tailles se trouvent environ 95&nbsp;% des femmes ?</p>
+  <ol class="choix">
+    <li>Entre 158 et 172&nbsp;cm</li>
+    <li>Entre 160 et 170&nbsp;cm</li>
+    <li>Entre 144 et 186&nbsp;cm</li>
+    <li data-correct>Entre 151 et 179&nbsp;cm</li>
+  </ol>
+  <p class="explication">Environ 95&nbsp;% des valeurs sont à moins de deux écarts-types de la moyenne. Deux écarts-types font 14&nbsp;cm, d'où 165 − 14 = 151 et 165 + 14 = 179.</p>
+  <div class="rappel">
+    <p>Pour trouver la bande des 95&nbsp;%, on retire puis on ajoute deux écarts-types à la moyenne. Pour 68&nbsp;%, on prend un seul écart-type, et pour 99,7&nbsp;%, trois.</p>
+    <p class="exemple">Si le poids des œufs d'un élevage suit à peu près une loi normale de moyenne 60&nbsp;g et d'écart-type 4&nbsp;g, environ 95&nbsp;% d'entre eux pèsent entre 52 et 68&nbsp;g.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="regle-68">
+  <p class="enonce">Les scores à un test suivent une loi normale de moyenne 50 et d'écart-type 10. Quelle part des personnes a un score supérieur à 60 ?</p>
+  <ol class="choix">
+    <li data-correct>Environ 16&nbsp;%</li>
+    <li>Environ 32&nbsp;%</li>
+    <li>Environ 34&nbsp;%</li>
+    <li>Environ 2&nbsp;%</li>
+  </ol>
+  <p class="explication">60 est à un écart-type au-dessus de la moyenne. Environ 68&nbsp;% des scores sont entre 40 et 60, et il en reste 32&nbsp;% en dehors. La cloche étant symétrique, ils se partagent en deux moitiés de 16&nbsp;%, l'une sous 40, l'autre au-dessus de 60.</p>
+  <div class="rappel">
+    <p>La cloche est symétrique, et ce qui reste en dehors d'une bande se partage à égalité entre les deux côtés. En dehors de la bande des 68&nbsp;%, il reste environ 16&nbsp;% de chaque côté.</p>
+    <p class="exemple">Si la durée de vos nuits suit à peu près une loi normale de moyenne 7&nbsp;heures et d'écart-type 1&nbsp;heure, environ 16&nbsp;% d'entre elles durent plus de 8&nbsp;heures.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Deux lois normales ont la même moyenne, mais la seconde a un écart-type deux fois plus grand. Comment est sa cloche ?</p>
+  <ol class="choix">
+    <li>Plus étroite et plus haute</li>
+    <li data-correct>Plus large et plus basse</li>
+    <li>Décalée vers les grandes valeurs</li>
+    <li>Exactement de la même forme</li>
+  </ol>
+  <p class="explication">L'écart-type règle la largeur de la cloche. Son aire totale ne change pas, alors une cloche qui s'étale doit aussi s'abaisser.</p>
+  <div class="rappel">
+    <p>La moyenne place le sommet de la cloche, et l'écart-type règle sa largeur. Plus l'écart-type est grand, plus la cloche est large et basse.</p>
+    <p class="exemple">Deux machines remplissent des bouteilles d'un litre en moyenne. Si l'écart-type vaut 2&nbsp;ml pour l'une et 10&nbsp;ml pour l'autre, la cloche de la seconde est bien plus étalée.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Laquelle de ces variables suit le moins bien une loi normale ?</p>
+  <ol class="choix">
+    <li>La taille des femmes adultes d'un pays</li>
+    <li>Les scores à un test de QI bien construit</li>
+    <li>Les heures de sommeil d'étudiants en semaine</li>
+    <li data-correct>Les temps de réaction à un signal</li>
+  </ol>
+  <p class="explication">Les temps de réaction s'étirent vers la droite. On peut être bien plus lent que la moyenne, mais pas bien plus rapide, et la courbe n'est pas symétrique.</p>
+  <div class="rappel">
+    <p>Beaucoup de variables ne suivent pas une loi normale. Une série étirée d'un côté, bloquée par un plafond ou à deux bosses n'a pas la forme d'une cloche.</p>
+    <p class="exemple">Le revenu des ménages n'est pas en cloche. La plupart gagnent des sommes moyennes, mais quelques-uns gagnent beaucoup plus, et la courbe s'étire vers la droite.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Pourquoi la taille des adultes suit-elle à peu près une loi normale ?</p>
+  <ol class="choix">
+    <li data-correct>Elle dépend de nombreux petits facteurs qui s'additionnent.</li>
+    <li>Elle est mesurée avec une très grande précision, au millimètre.</li>
+    <li>Elle dépend surtout d'un seul gène, transmis par les parents.</li>
+    <li>La taille est une variable continue, et toute variable continue suit une loi normale.</li>
+  </ol>
+  <p class="explication">Gènes, alimentation, santé pendant l'enfance et bien d'autres facteurs ajoutent chacun un petit effet. Ces effets se compensent le plus souvent, comme les déviations des billes de la planche.</p>
+  <div class="rappel">
+    <p>Une mesure faite de nombreux petits effets indépendants, qui s'additionnent, prend souvent la forme d'une cloche. Ces effets se compensent le plus souvent, et vont rarement tous dans le même sens.</p>
+    <p class="exemple">Le poids d'une baguette dépend de la pâte, de la cuisson, de l'humidité… Ces petits écarts s'additionnent, et les baguettes d'une boulangerie ont des poids en cloche.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Vous mesurez la taille de 200&nbsp;étudiantes et tracez leur histogramme. À quoi pouvez-vous vous attendre ?</p>
+  <ol class="choix">
+    <li>Il suit exactement la courbe en cloche.</li>
+    <li>Il n'a aucune raison de ressembler à une cloche.</li>
+    <li data-correct>Il ressemble à une cloche, mais pas exactement.</li>
+    <li>Il a deux bosses, une de chaque côté de la moyenne.</li>
+  </ol>
+  <p class="explication">La loi normale est une courbe théorique. De vraies mesures s'en approchent, avec des barres un peu au-dessus ou un peu en dessous de la courbe.</p>
+  <div class="rappel">
+    <p>La loi normale est une courbe idéale, que de vraies données ne suivent jamais parfaitement. On regarde si elles s'en approchent assez.</p>
+    <p class="exemple">Si vous pesez 50&nbsp;pommes d'un même verger, leur histogramme ressemble à une cloche, avec des creux et des bosses dus au hasard.</p>
+  </div>
+</div>

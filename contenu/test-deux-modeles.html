@@ -1,0 +1,82 @@
+<!--
+  Notion « Un test compare deux modèles » (troisième notion du chapitre 5, partie « L'inférence statistique »)
+  Choix de fond :
+    - même étude que « Que fait un test ? » (écrans au lit). On redit le test avec des prédictions : le modèle 1
+      prédit la moyenne de tous, le modèle 2 la moyenne du groupe. Pas de droite, de PRE ni de F : ils viennent
+      avec « comparer-deux ». L'erreur totale est la somme des carrés des erreurs, qui sera reprise dans
+      « Mesurer l'erreur » ;
+    - le modèle 2 ne fait jamais pire (les moyennes de groupes s'ajustent aux données), donc la question est de
+      savoir si la baisse dépasse ce que le hasard produit. Deux groupes de 20 : baisse = 10 × écart². La p-valeur
+      est donc celle de la notion précédente : c'est le même test dit autrement ;
+    - « deux-modeles » (src/widgets/deux-modeles.js) : erreur totale 52,4 / 59,6 / 65,9 h² (modèle 1) et 51,5
+      (modèle 2) pour les écarts 0,3 / 0,9 / 1,2 h. Baisse 0,9 / 8,1 / 14,4 h² ;
+    - les deux jeux de tri sont des « classer » (data-cat : l'indice de la bonne catégorie, data-expl : l'explication).
+  Les questions d'entraînement sont dans contenu/quiz/test-deux-modeles.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Reprenons l'étude des écrans au lit : 20 étudiants sans écran, 20 avec. Imaginez que vous deviez <strong>deviner combien un étudiant a dormi</strong>. Vous avez deux façons de répondre.</p>
+
+  <div class="duo">
+    <div class="carte-def" data-couleur="mediane">
+      <h3>Modèle 1, je réponds pareil pour tous</h3>
+      <p>Je ne sais rien de l'étudiant. Je donne la moyenne des 40, soit 6,85&nbsp;h.</p>
+    </div>
+    <div class="carte-def" data-couleur="moyenne">
+      <h3>Modèle 2, je tiens compte du groupe</h3>
+      <p>Je sais s'il regarde un écran au lit. Je donne la moyenne de son groupe, 7,30&nbsp;h ou 6,40&nbsp;h.</p>
+    </div>
+  </div>
+
+  <p>On se trompe moins en connaissant le groupe, mais de combien&nbsp;? Essayez les deux réponses. Chaque point est un étudiant. Cochez « Montrer l'erreur » pour voir de combien chacun s'écarte de la réponse donnée. La barre « erreur totale » résume tous ces écarts, et plus elle est courte, mieux la réponse marche.</p>
+  <div data-widget="deux-modeles" data-config='{"id": "deux-modeles"}'></div>
+
+  <p>Attention, tenir compte du groupe fait <strong>toujours</strong> baisser l'erreur un peu, même quand les deux groupes sont identiques dans la population. Les moyennes des groupes se collent aux données de l'étude. La vraie question est donc de savoir si la baisse est plus grande que celle que le hasard produit tout seul. C'est ce que montre le second graphique.</p>
+  <p>C'est exactement le raisonnement de la notion précédente, dit autrement. On suppose qu'il n'y a aucune différence, on simule des études, et l'on place le résultat observé parmi ceux du hasard. Ici, la baisse d'erreur grandit avec l'écart entre les moyennes, et la p-valeur est la même. Un test revient à comparer ces deux façons de répondre, ce que l'on appelle deux <strong>modèles</strong>.</p>
+
+  <div class="carte-def" data-couleur="mode">
+    <h3>Données = modèle + erreur</h3>
+    <p>Chaque sommeil observé se coupe en deux morceaux, ce que le modèle prédit et l'erreur qui reste. Le modèle 1, le plus simple, s'appelle le <strong>modèle compact</strong>. Le modèle 2 lui ajoute le groupe, c'est le <strong>modèle augmenté</strong>. Toute la suite de l'inférence repose sur cette idée. On compare un modèle compact et un modèle augmenté, et l'on se demande si ce que l'on ajoute réduit assez l'erreur.</p>
+    <p class="exemple">Si un étudiant sans écran a dormi 8,1&nbsp;h, le modèle 2 prédit 7,3&nbsp;h. Son erreur vaut donc 0,8&nbsp;h, et 8,1 = 7,3 + 0,8.</p>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+        <div class="variante" data-titre="Quel modèle retenir ?">
+      <p>Quatre étudiants en psychologie ont mené chacun une étude de deux groupes de 20. Pour chacun, le graphique montre les baisses d'erreur que le seul hasard produit. Avec un seuil α de 5&nbsp;%, quel modèle retenez-vous&nbsp;?</p>
+      <div data-widget="verdict" data-config='{"id": "verdict-modeles", "cas": [
+        {"qui": "Hugo", "texte": "Hugo a refait l’étude des écrans au lit. Tenir compte du groupe fait baisser l’erreur totale de <strong>8,1 h²</strong>.", "baisse": 8.1, "et": 1.15},
+        {"qui": "Inès", "texte": "Inès compare le sommeil des étudiants qui boivent un café après 16 h et des autres. La baisse d’erreur vaut <strong>0,9 h²</strong>.", "baisse": 0.9, "et": 1.15},
+        {"qui": "Malik", "texte": "Malik compare les étudiants qui font du sport le soir et les autres. La baisse d’erreur vaut <strong>5,9 h²</strong>.", "baisse": 5.9, "et": 1.15},
+        {"qui": "Camille", "texte": "Camille refait l’étude des écrans au lit chez des étudiants qui travaillent la nuit. Leur sommeil varie beaucoup plus d’une personne à l’autre (écart-type de 2,5 h au lieu de 1,15 h). La baisse d’erreur vaut <strong>8,1 h²</strong>, comme chez Hugo.", "baisse": 8.1, "et": 2.5}]}'></div>
+    </div>
+    <div class="variante" data-titre="Juste ou fausse ?">
+      <p>Pour chaque phrase sur la comparaison des deux modèles, dites si elle est juste ou fausse.</p>
+      <div data-widget="classer" data-config='{"id": "dm-phrases", "categories": ["Juste", "Fausse"], "libelle": "Phrase", "consigne": "Cette phrase est-elle juste ?", "fin": {"parfait": "Parfait, vous avez bien compris ce que compare le test.", "bien": "Très bien. Relisez les explications des phrases ratées. Le modèle avec les groupes réduit toujours l’erreur un peu, la question est de savoir si c’est plus que le hasard.", "revoir": "Relisez la partie « L’essentiel », puis retentez votre chance. Le modèle 2 baisse toujours l’erreur, même sans vraie différence, et c’est la comparaison avec les baisses dues au hasard qui permet de conclure."}}'>
+        <p class="item" data-cat="0" data-expl="Prédire par la moyenne de chaque groupe ne peut jamais faire pire que prédire par la moyenne de tous. Au pire, les deux moyennes sont égales et l'erreur reste la même.">L'erreur totale du modèle avec les groupes n'est jamais plus grande que celle du modèle sans les groupes.</p>
+        <p class="item" data-cat="1" data-expl="Même quand les deux groupes viennent de la même population, les moyennes des groupes s'ajustent un peu au hasard du tirage, et l'erreur baisse un peu. Une baisse seule ne prouve rien.">Si l'erreur baisse avec les groupes, c'est que les groupes diffèrent dans la population.</p>
+        <p class="item" data-cat="0" data-expl="Avec deux groupes de 20, la baisse vaut 10 fois le carré de l'écart. Un grand écart entre les moyennes donne une grande baisse.">Plus l'écart entre les deux moyennes est grand, plus l'erreur baisse quand on passe au modèle avec les groupes.</p>
+        <p class="item" data-cat="1" data-expl="Il faut comparer à ce que le hasard produit. Quand le sommeil varie beaucoup d'un étudiant à l'autre, le hasard seul donne de grandes baisses, et une baisse de 8 h² peut n'avoir rien de surprenant.">Une baisse d'erreur de 8&nbsp;h² est forcément significative.</p>
+        <p class="item" data-cat="0" data-expl="Les deux démarches reviennent au même. Une baisse d'erreur au moins aussi grande correspond à un écart au moins aussi grand, donc à la même p-valeur.">Tester l'écart entre les deux moyennes ou comparer les deux modèles donne la même p-valeur.</p>
+        <p class="item" data-cat="1" data-expl="Une baisse compatible avec le hasard ne prouve pas que les groupes sont identiques dans la population. L'étude n'a simplement pas assez d'éléments pour conclure.">Si la baisse d'erreur est ce que le hasard produit souvent, on prouve que les groupes sont identiques.</p>
+        <p class="item" data-cat="0" data-expl="Les erreurs au-dessus et au-dessous de la prédiction se compensent quand on les additionne. En les élevant au carré, elles comptent toutes pour une erreur positive.">On élève les erreurs au carré pour que les erreurs positives et négatives ne s'annulent pas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Vous voulez deviner la température d'un jour de l'année. Vous pouvez répondre la moyenne de l'année, ou la moyenne du mois. Le mois renseigne beaucoup, donc l'erreur baisse fortement, et ce n'est pas un effet du hasard.</p>
+  <p>Répondre la moyenne du jour de la semaine ne sert à rien, le lundi n'est pas plus chaud que le jeudi. Sur vos données, l'erreur baisserait pourtant un tout petit peu, comme dans les études simulées. Un test sert à faire la différence entre les deux situations.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>On peut répondre la même chose pour tous, ou tenir compte du groupe. Ce sont deux <strong>modèles</strong>, le modèle compact et le modèle augmenté.</li>
+    <li>Données = modèle + erreur. Chaque valeur observée est la prédiction du modèle plus l'erreur qui reste.</li>
+    <li>L'<strong>erreur</strong> d'un étudiant est l'écart entre son sommeil réel et la réponse donnée. L'<strong>erreur totale</strong> additionne les carrés de ces écarts, pour que les erreurs positives et négatives ne s'annulent pas. D'autres choix auraient aussi évité cela, mais avec les carrés, la meilleure réponse unique est la moyenne.</li>
+    <li>Tenir compte du groupe baisse toujours l'erreur un peu, même sans vraie différence. Il faut comparer la baisse à celles que le hasard produit.</li>
+    <li>La p-valeur s'estime par la part des baisses simulées au moins aussi grandes que la baisse observée. Un test compare ainsi deux modèles.</li>
+  </ul>
+</section>

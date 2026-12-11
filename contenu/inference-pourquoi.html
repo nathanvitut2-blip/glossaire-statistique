@@ -1,0 +1,135 @@
+<!--
+  Notion « À quoi sert l'inférence ? » (première notion du chapitre 5, partie « L'inférence statistique »)
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte peut être modifié, mais pas
+  les attributs data-widget et data-config.
+  Choix de fond :
+    - on ne parle pas encore de test ni de modèle : la notion installe seulement l'idée que la moyenne d'un
+      échantillon varie d'un tirage à l'autre, et que l'inférence sert à en tenir compte ;
+    - « tirages » : 5 000 étudiants simulés (moyenne 7,0 h, écart-type 1,2 h avant de borner à 4-10 h, soit 1,15 h), échantillons de 10, 40 ou 160,
+      un échantillon face à la population puis des centaines d'échantillons. Le code est dans src/widgets/tirages.js.
+      Largeur théorique de la zone des 95 % : 2 × 1,96 × 1,15 / √n, soit 1,42 h (n = 10), 0,71 h (40), 0,36 h (160) ;
+    - « entonnoir » (src/widgets/entonnoir.js, 0.30) : première activité de la galerie, on interroge jusqu'à 300 étudiants un par un,
+      la zone (t × s / √n) se resserre, puis « Révéler » compare à la vraie moyenne ;
+    - les trois jeux de tri sont des « classer » (data-cat : l'indice de la bonne catégorie, data-expl : l'explication) ;
+    - « marge » (src/widgets/marge.js) : sondage à 52 %, marge 1,96 × √(0,52 × 0,48 / n), soit 9,8 points pour
+      n = 100, 4,9 pour 400, 3,1 pour 1 000 et 1,5 pour 4 000.
+  Les questions d'entraînement sont dans contenu/quiz/inference-pourquoi.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Jusqu'ici, on a décrit des données, avec une moyenne, un écart-type ou un graphique. Or ces données viennent presque toujours d'un échantillon, alors que la recherche s'intéresse à la population. Il faut donc distinguer deux manières de se servir des statistiques.</p>
+
+  <div class="duo">
+    <div class="carte-def" data-couleur="moyenne">
+      <h3><span class="pastille"></span>Décrire</h3>
+      <p>Résumer les données que l'on a, avec une moyenne, un écart-type ou un graphique. Cela dit ce qui s'est passé dans l'échantillon.</p>
+      <p class="exemple">Les 40 étudiants interrogés dorment <strong>6,9&nbsp;heures</strong> en moyenne.</p>
+    </div>
+    <div class="carte-def" data-couleur="mediane">
+      <h3><span class="pastille"></span>Inférer</h3>
+      <p>Dire ce que l'on peut conclure sur la population à partir de l'échantillon, en chiffrant l'incertitude. Ce sont les statistiques inférentielles.</p>
+      <p class="exemple">Les étudiants de l'université dorment <strong>sans doute près de 6,9&nbsp;heures</strong>, avec une marge d'incertitude.</p>
+    </div>
+  </div>
+
+  <p>Voici le sommeil de 5&nbsp;000 étudiants, que l'on connaît tous ici. Une vraie recherche n'en interroge qu'une partie. Interrogez un échantillon et comparez sa moyenne (en orange) à celle de la population (en pointillés). Refaites ensuite l'étude 100 fois. Chaque point du second graphique est la moyenne d'un échantillon.</p>
+  <div data-widget="tirages" data-config='{"id": "tirages-sommeil"}'></div>
+
+  <p>Chaque échantillon donne une moyenne un peu différente, alors que la population ne change pas. On appelle cela la <strong>variabilité d'échantillonnage</strong>. Elle vient du seul hasard du tirage.</p>
+  <p>Avec plus d'étudiants, les moyennes se resserrent autour de celle de la population. La zone où tombent 95&nbsp;% d'entre elles fait près d'une heure et demie de large avec 10 étudiants, environ 0,7&nbsp;h avec 40, et moins d'une demi-heure avec 160. Interroger quatre fois plus de monde la divise à peu près par deux.</p>
+  <p>Dans une vraie recherche, on ne refait pas l'étude 100 fois. On n'a qu'un échantillon, donc un seul point du second graphique, et l'on ne sait pas s'il est tombé près ou loin de la population. Les outils de l'inférence servent à estimer cette variabilité à partir de ce seul échantillon. Les notions suivantes montreront comment.</p>
+
+  <p>L'inférence répond à quatre grandes sortes de questions. Les voici, toutes posées sur le sommeil des étudiants.</p>
+  <div class="inf-quatre">
+    <div class="carte-def">
+      <h3><span class="pastille"></span>Estimer</h3>
+      <p>Donner une valeur de la population, avec sa marge d'incertitude.</p>
+      <p class="exemple">Combien d'heures dorment, en moyenne, les étudiants de l'université&nbsp;?</p>
+      <svg viewBox="0 0 76 60" aria-hidden="true"><line class="a" x1="4" y1="52" x2="72" y2="52"/><path class="t" d="M18 30H58M18 23v14M58 23v14"/><circle class="f" cx="38" cy="30" r="6"/></svg>
+    </div>
+    <div class="carte-def" data-couleur="moyenne">
+      <h3><span class="pastille"></span>Comparer</h3>
+      <p>Chercher si des groupes ont des moyennes différentes dans la population.</p>
+      <p class="exemple">Les étudiants de première année dorment-ils moins que ceux de troisième année&nbsp;?</p>
+      <svg viewBox="0 0 76 60" aria-hidden="true"><line class="a" x1="4" y1="52" x2="72" y2="52"/><circle class="f" cx="22" cy="44" r="4"/><circle class="f" cx="22" cy="35" r="4"/><circle class="f" cx="22" cy="26" r="4"/><circle class="f" cx="54" cy="30" r="4"/><circle class="f" cx="54" cy="21" r="4"/><circle class="f" cx="54" cy="12" r="4"/><path class="t" d="M10 35H34M42 21H66"/></svg>
+    </div>
+    <div class="carte-def" data-couleur="mediane">
+      <h3><span class="pastille"></span>Relier</h3>
+      <p>Chercher si deux variables varient ensemble.</p>
+      <p class="exemple">Les étudiants qui dorment plus sont-ils aussi les moins stressés&nbsp;?</p>
+      <svg viewBox="0 0 76 60" aria-hidden="true"><line class="a" x1="4" y1="52" x2="72" y2="52"/><line class="a" x1="4" y1="4" x2="4" y2="52"/><circle class="f" cx="14" cy="14" r="4"/><circle class="f" cx="24" cy="22" r="4"/><circle class="f" cx="32" cy="16" r="4"/><circle class="f" cx="40" cy="30" r="4"/><circle class="f" cx="50" cy="28" r="4"/><circle class="f" cx="58" cy="40" r="4"/><circle class="f" cx="67" cy="42" r="4"/></svg>
+    </div>
+    <div class="carte-def" data-couleur="mode">
+      <h3><span class="pastille"></span>Prédire</h3>
+      <p>Prévoir la valeur d'une variable à partir d'une autre.</p>
+      <p class="exemple">Peut-on prévoir la note à l'examen à partir des heures de sommeil de la veille&nbsp;?</p>
+      <svg viewBox="0 0 76 60" aria-hidden="true"><line class="a" x1="4" y1="52" x2="72" y2="52"/><line class="a" x1="4" y1="4" x2="4" y2="52"/><path class="a" stroke-dasharray="3 3" d="M46 26V52M46 26H4"/><path class="t" d="M10 46L70 12"/><circle class="f" cx="46" cy="26" r="6"/></svg>
+    </div>
+  </div>
+  <p>Les analyses que vous verrez pendant votre licence, comme le t de Student, l'ANOVA, la corrélation ou la régression, répondent à ces questions. La suite du chapitre montrera que les tests reposent presque tous sur une même idée, comparer ce que l'on observe à ce que le seul hasard du tirage produit facilement.</p>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Combien d'étudiants faut-il interroger ?">
+      <p>Vous menez l'étude vous-même. Vous ne connaissez pas la moyenne de sommeil des 5&nbsp;000 étudiants, et chaque étudiant interrogé coûte du temps. Interrogez-en autant que vous voulez, puis révélez la vraie moyenne.</p>
+      <div data-widget="entonnoir" data-config='{"id": "entonnoir-sommeil"}'></div>
+      <p>La zone violette se resserre vite au début, puis de plus en plus lentement. Passer de 10 à 40 étudiants la réduit beaucoup, passer de 250 à 280 presque pas. Quant à la vraie moyenne, elle est dans la zone environ 19 fois sur 20, que l'on interroge 10 étudiants ou 200, à condition de fixer ce nombre d'avance. Avec peu d'étudiants, la zone est seulement plus large pour garder cette fiabilité. Si, au contraire, on s'arrête dès que la zone paraît assez étroite, la fiabilité baisse un peu : dans nos simulations, la vraie moyenne n'est alors dans la zone que 92 à 94 fois sur 100. C'est la même idée que refaire une étude jusqu'à obtenir un résultat qui plaît, que la suite du chapitre reprendra.</p>
+      <p>Une zone de ce genre s'appelle un <strong>intervalle de confiance à 95&nbsp;%</strong>. Le « 95&nbsp;% » parle de la méthode, qui réussit environ 19 fois sur 20. Une fois la zone calculée, la vraie moyenne y est ou n'y est pas. On ne peut donc pas dire qu'elle a 95&nbsp;% de chances d'être entre ces deux bornes-là.</p>
+    </div>
+    <div class="variante" data-titre="Quelle question se pose-t-on ?">
+      <p>Pour chaque situation, dites quelle sorte de question l'inférence cherche à résoudre.</p>
+      <div data-widget="classer" data-config='{"id": "inference-question", "categories": ["Estimer", "Comparer", "Relier", "Prédire"], "libelle": "Situation", "consigne": "Quelle question cherche-t-on à résoudre ?", "fin": {"parfait": "Parfait, vous reconnaissez à chaque fois la question posée.", "bien": "Très bien. Relisez les explications des situations ratées. Demandez-vous si l’on cherche une valeur, une différence entre groupes, un lien ou une prévision.", "revoir": "Relisez la partie « L’essentiel », puis retentez votre chance. Estimer donne une valeur de la population, comparer porte sur des groupes, relier cherche un lien et prédire donne une valeur attendue."}}'>
+        <p class="item" data-cat="0" data-expl="On cherche une valeur de la population, le temps de trajet moyen, à partir d'un échantillon de 120 étudiants.">Une enseignante veut connaître le temps de trajet moyen de tous les étudiants de l'université, à partir de 120 d'entre eux.</p>
+        <p class="item" data-cat="1" data-expl="On met deux groupes en regard, ceux qui révisent en groupe et ceux qui révisent seuls, et l'on se demande si leurs moyennes diffèrent.">On veut savoir si les étudiants qui révisent en groupe ont de meilleures notes que ceux qui révisent seuls.</p>
+        <p class="item" data-cat="2" data-expl="On se demande si deux variables, le temps passé sur les réseaux sociaux et l'anxiété, varient ensemble. Il s'agit de repérer un lien, pas de prévoir une valeur précise.">On se demande si les étudiants qui passent le plus de temps sur les réseaux sociaux sont aussi les plus anxieux.</p>
+        <p class="item" data-cat="3" data-expl="On veut obtenir une valeur attendue, la note finale, pour un étudiant donné, à partir d'une autre variable.">On veut prévoir la note finale d'un étudiant à partir de son nombre d'heures d'étude.</p>
+        <p class="item" data-cat="0" data-expl="On estime une proportion de la population, la part des Français favorables à la mesure, à partir de 1 000 personnes interrogées.">Un sondage interroge 1&nbsp;000 personnes pour estimer la part des Français favorables à une mesure.</p>
+        <p class="item" data-cat="1" data-expl="Deux conditions, avec et sans musique, sont mises en regard. On se demande si leurs moyennes diffèrent dans la population.">On compare le temps de réaction de participants qui écoutent de la musique et de participants qui n'en écoutent pas.</p>
+        <p class="item" data-cat="2" data-expl="On cherche si le nombre d'heures d'étude va avec la note, c'est-à-dire s'il existe un lien entre les deux variables.">On se demande si le nombre d'heures d'étude va avec la note obtenue à l'examen.</p>
+        <p class="item" data-cat="3" data-expl="On veut donner un score d'anxiété attendu pour une personne donnée, à partir de la durée de son sommeil.">Une psychologue veut prévoir le score d'anxiété d'une personne à partir de la durée de son sommeil.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Quelle étude est la plus digne de confiance ?">
+      <p>On veut connaître le sommeil moyen des étudiants d'une université. Pour chaque paire d'études, dites laquelle donne l'estimation la plus digne de confiance.</p>
+      <div data-widget="classer" data-config='{"id": "inference-fiable", "categories": ["Étude A", "Étude B"], "libelle": "Paire", "consigne": "Quelle étude donne l’estimation la plus digne de confiance ?", "fin": {"parfait": "Parfait, vous tenez compte à la fois de la taille de l’échantillon, de la façon de le recruter et de la mesure.", "bien": "Très bien. Relisez les explications des paires ratées. Un grand échantillon ne compense ni un recrutement biaisé ni une mauvaise mesure.", "revoir": "Relisez la partie « L’essentiel », puis retentez votre chance. À recrutement égal, le plus grand échantillon varie moins. Mais un échantillon biaisé ou mal mesuré reste peu fiable, même très grand."}}'>
+        <p class="item" data-cat="1" data-expl="Les deux échantillons sont tirés au hasard. Le plus grand donne une moyenne qui varie moins d'un tirage à l'autre."><span class="vv-tag">A</span> 30 étudiants tirés au hasard.<br><span class="vv-tag i">B</span> 300 étudiants tirés au hasard.</p>
+        <p class="item" data-cat="1" data-expl="Les volontaires d'une association de sport ne ressemblent pas forcément aux autres étudiants. Un grand échantillon biaisé reste biaisé, alors que 200 étudiants tirés au hasard représentent bien l'université."><span class="vv-tag">A</span> 2&nbsp;000 étudiants volontaires, recrutés sur le site d'une association de sport.<br><span class="vv-tag i">B</span> 200 étudiants tirés au hasard dans la liste des inscrits.</p>
+        <p class="item" data-cat="0" data-expl="Même façon de recruter, au hasard. Avec quatre fois plus d'étudiants, la variation de la moyenne d'un tirage à l'autre est divisée par deux."><span class="vv-tag">A</span> 160 étudiants tirés au hasard.<br><span class="vv-tag i">B</span> 40 étudiants tirés au hasard.</p>
+        <p class="item" data-cat="1" data-expl="Même taille, mais les étudiants d'un cours de 8&nbsp;h ont peut-être des horaires de sommeil particuliers. Le tirage au hasard dans toute l'université évite ce biais."><span class="vv-tag">A</span> 100 étudiants d'un seul amphi, pendant un cours de 8&nbsp;h.<br><span class="vv-tag i">B</span> 100 étudiants tirés au hasard dans toute l'université.</p>
+        <p class="item" data-cat="0" data-expl="Même taille, même tirage. Mais « Dormez-vous bien ? » ne mesure pas une durée de sommeil. La montre mesure ce que l'on cherche."><span class="vv-tag">A</span> 400 étudiants tirés au hasard, qui portent une montre qui mesure leur sommeil.<br><span class="vv-tag i">B</span> 400 étudiants tirés au hasard, à qui l'on demande « Dormez-vous bien ? ».</p>
+        <p class="item" data-cat="0" data-expl="Les étudiants qui vivent en résidence universitaire ne ressemblent pas forcément aux autres. Le tirage au hasard parmi tous les inscrits évite ce biais."><span class="vv-tag">A</span> 1&nbsp;000 étudiants tirés au hasard parmi tous les inscrits.<br><span class="vv-tag i">B</span> 1&nbsp;000 étudiants volontaires, recrutés dans les résidences universitaires.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Ce que l'inférence peut faire">
+      <p>L'inférence chiffre l'incertitude due au hasard du tirage. Elle ne règle pas tout. Pour chaque situation, dites si elle peut aider.</p>
+      <div data-widget="classer" data-config='{"id": "inference-limites", "categories": ["Elle peut aider", "Elle ne peut pas aider"], "libelle": "Situation", "consigne": "L’inférence peut-elle aider ?", "fin": {"parfait": "Parfait, vous savez ce que l’inférence peut chiffrer et ce qu’elle ne corrige pas.", "bien": "Très bien. Relisez les explications des situations ratées. Demandez-vous si le problème vient du hasard du tirage ou de la façon de recruter et de mesurer.", "revoir": "Relisez la partie « L’essentiel », puis retentez votre chance. L’inférence chiffre le hasard du tirage, elle ne corrige ni un échantillon biaisé ni une mesure peu valide."}}'>
+        <p class="item" data-cat="0" data-expl="C'est exactement ce que chiffre l'inférence, l'écart que le seul hasard du tirage peut produire entre la moyenne de l'échantillon et celle de la population.">Savoir de combien la moyenne d'un échantillon peut s'écarter de celle de la population, à cause du seul hasard.</p>
+        <p class="item" data-cat="1" data-expl="Un échantillon recruté dans un seul amphi garde son biais, même s'il est très grand. L'inférence ne corrige pas la façon de recruter.">Rendre représentatif un échantillon recruté uniquement dans un amphi.</p>
+        <p class="item" data-cat="0" data-expl="On peut se demander si l'écart observé est plus grand que ce que le hasard du tirage produit facilement. Les notions suivantes en donnent les outils.">Juger si l'écart entre les moyennes de deux groupes dépasse ce que le hasard du tirage produit facilement.</p>
+        <p class="item" data-cat="1" data-expl="La validité tient à la façon de mesurer, pas au hasard du tirage. Un questionnaire qui mesure mal reste mal mesuré, quel que soit l'échantillon.">Rendre valide un questionnaire qui ne mesure pas bien ce qu'il prétend mesurer.</p>
+        <p class="item" data-cat="0" data-expl="C'est l'estimation, une valeur pour la population accompagnée d'une marge d'incertitude.">Estimer la moyenne de la population, avec une marge d'incertitude.</p>
+        <p class="item" data-cat="1" data-expl="Avec une VI invoquée comme l'âge, les groupes diffèrent souvent sur d'autres points. C'est une question de plan d'étude, que l'inférence ne règle pas.">Prouver qu'une VI invoquée, comme l'âge, est la cause d'une différence entre deux groupes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Un sondage annonce que 52&nbsp;% des personnes interrogées voteraient pour un candidat, avec une marge d'erreur de 3&nbsp;points. Ces 3&nbsp;points ne viennent pas d'une faute de calcul. Ils chiffrent la variabilité d'échantillonnage. Avec 1&nbsp;000 personnes tirées au hasard, 95&nbsp;% des sondages tombent à moins de 3&nbsp;points environ de la vraie part dans la population.</p>
+  <p>Choisissez le nombre de personnes interrogées, et regardez la marge autour des 52&nbsp;%.</p>
+  <div data-widget="marge" data-config='{"id": "marge-sondage"}'></div>
+  <p>Avec 1&nbsp;000 personnes, la zone va de 48,9 à 55,1&nbsp;%. Une vraie part sous la moitié reste donc compatible avec ce sondage, et l'on ne peut pas annoncer que le candidat est en tête. Avec 4&nbsp;000 personnes, quatre fois plus, la marge tombe à 1,5&nbsp;point et la zone reste au-dessus de 50&nbsp;%.</p>
+  <p>Cette marge ne corrige pas un mauvais recrutement. Un sondage fait uniquement auprès des visiteurs d'un site garde son biais, même avec 100&nbsp;000 réponses.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Les statistiques <strong>descriptives</strong> résument les données observées. Les statistiques <strong>inférentielles</strong> utilisent un échantillon pour conclure sur la population, en chiffrant l'incertitude.</li>
+    <li>Deux échantillons d'une même population donnent des moyennes différentes. C'est la <strong>variabilité d'échantillonnage</strong>, due au seul hasard du tirage.</li>
+    <li>Plus l'échantillon est grand, moins sa moyenne varie d'un tirage à l'autre. Pour diviser cette variation par deux, il faut environ quatre fois plus de personnes.</li>
+    <li>Une recherche n'a qu'un échantillon. L'inférence sert à estimer, à partir de lui seul, de combien sa moyenne peut s'écarter de celle de la population.</li>
+    <li>L'inférence sert à estimer, comparer, relier ou prédire. Elle ne corrige ni un échantillon biaisé ni une mesure peu valide.</li>
+  </ul>
+</section>

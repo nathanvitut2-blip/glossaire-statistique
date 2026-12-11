@@ -1,0 +1,143 @@
+<!--
+  Notion « Comparer plusieurs conditions » (quatrième et dernière notion du chapitre 4)
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte (les paragraphes data-cas,
+  data-etape, les questions) peut être modifié librement, de même que les libellés écrits dans
+  data-config (titres, légendes, boutons). Les mots entre accolades, comme {n} ou {m}, sont remplacés par
+  des valeurs calculées : gardez-les tels quels.
+  Dans data-config, n'utilisez jamais d'apostrophe droite ' : écrivez ’ à la place.
+  Choix de fond, les mêmes partout (graphiques, activités, questions d'entraînement) :
+    - les barres d'erreur représentent l'écart-type : elles vont de M − ET à M + ET (± 1 écart-type).
+      Le glossaire dit « écart-type ou erreur standard » ; l'erreur standard est gardée pour la partie
+      sur l'inférence. Chaque graphique écrit ce que représentent ses barres, et le texte prévient que
+      d'autres graphiques en utilisent d'autres ;
+    - on ne dit jamais que toutes les valeurs sont entre M − ET et M + ET : les graphiques comptent
+      combien y tombent vraiment (20, 22 et 20 participants sur 30 pour la musique) ;
+    - aucune conclusion n'est tirée du chevauchement des barres. Une phrase dit que savoir si une
+      différence est solide demandera des tests, vus plus tard ;
+    - « normalité des résidus » (glossaire) devient, pour une comparaison de groupes : des valeurs à peu
+      près en forme de cloche dans chaque groupe, et des dispersions comparables. Pas de « modèle » ;
+    - une erreur de saisie donne une valeur impossible ou absurde, et se corrige quand on retrouve la
+      bonne valeur ; une valeur atypique réelle est rare mais possible, elle se garde et se signale. « Valeur
+      atypique » garde le sens de la notion précédente (au-delà des moustaches), et l'on écrit « valeur
+      atypique réelle » quand on l'oppose à l'erreur ;
+    - l'axe d'un diagramme en barres part de 0 ; l'écart-type divise par le nombre de valeurs n ;
+    - statistique descriptive seulement : pas de test, pas d'inférence.
+  Couleurs : les trois conditions de la musique gardent celles de la notion précédente (aucune musique en
+  bleu, classique en rose, rock en ambre) ; les barres d'erreur sont dans la couleur du texte ; la
+  moyenne de référence (tirets) est en orange, comme toutes les moyennes du glossaire.
+  Les 90 temps de la musique sont ceux de la notion précédente, recopiés dans src/widgets/08-comparer.js
+  (leurs moyennes et écarts-types retombent exactement sur le tableau du glossaire). Les autres données
+  sont inventées et écrites, avec ce qu'on a vérifié, en tête de leur fichier : erreur-ou-atypique.js
+  (30 participants), petit-dejeuner.js (2 × 50 notes).
+  Dans « L'essentiel », deux éléments à toucher :
+    - « barres-erreur » : messages "barres", "erreur", "points" (selon les bascules), "lecture" quand on
+      touche une barre. Dans "points", {n} compte les participants du groupe "chevauchement.groupe" plus
+      rapides que la moyenne du groupe "chevauchement.moyenneDe" (0 aucune musique, 1 classique, 2 rock) ;
+    - « erreur-saisie » : "erreur" donne le groupe, le temps juste (il doit exister dans la série du
+      groupe) et le temps tapé. Le glossaire propose « 5 200 au lieu de 520 », mais aucune série ne
+      contient 520 ms : on a pris 523 ms tapé 5 230, la même faute (un zéro de trop).
+  Dans « À vous de manipuler », deux activités :
+    - « Erreur ou valeur atypique ? » : un message par valeur suspecte (data-cas="P07-age"…), les
+      valeurs elles-mêmes sont dans src/widgets/erreur-ou-atypique.js ;
+    - « Avant les tests » : les réglages de la dispersion du rock ("facteur" multiplie l'écart de chaque
+      temps à la moyenne) ; la bonne réponse à la question des dispersions est « oui » seulement pour le
+      facteur 1.
+  Dans « Dans la vie de tous les jours », le titre de presse et les notes sont inventés (moyennes 12,4
+  et 11,6). Le dernier paragraphe cite l'écart de 0,8 point : si vous changez les notes, relisez-le.
+  Les questions d'entraînement de la notion sont dans contenu/quiz/comparer-conditions.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Pour comparer plusieurs conditions sur une variable quantitative, on trace souvent une barre par condition, à la hauteur de sa moyenne. On y ajoute une <strong>barre d'erreur</strong>, un trait fin qui montre la dispersion.</p>
+  <p>Voici les trois groupes de l'étude sur la musique, 30&nbsp;participants chacun. Ajoutez les barres d'erreur, puis les participants.</p>
+
+  <div data-widget="barres-erreur" data-config='{"id": "barres-erreur", "titre": "Temps de réaction moyen selon la musique écoutée", "axe": "Temps de réaction (ms)", "legende": "Barres d’erreur : ± 1 écart-type, de M − ET à M + ET", "bascules": ["Barres d’erreur (± 1 écart-type)", "Les participants, un point chacun"], "chevauchement": {"groupe": 2, "moyenneDe": 1}}'>
+    <p data-cas="barres">Chaque barre monte jusqu'à la moyenne de son groupe. En moyenne, le groupe du classique a été le plus rapide.</p>
+    <p data-cas="erreur">Chaque trait va d'un écart-type sous la moyenne à un écart-type au-dessus. Les trois groupes sont à peu près aussi dispersés.</p>
+    <p data-cas="points">Les trois groupes se chevauchent largement. {n}&nbsp;participants du rock sur {total} ont même été plus rapides que la moyenne du classique.</p>
+    <p data-cas="invite">Touchez une barre pour lire ses nombres.</p>
+    <p data-cas="lecture"><strong>{groupe}</strong>, M = {m}&nbsp;ms et ET = {et}&nbsp;ms. De M − ET à M + ET, soit de {bas} à {haut}&nbsp;ms, on compte {dedans}&nbsp;participants sur {n}.</p>
+  </div>
+
+  <p>D'autres graphiques utilisent d'autres barres d'erreur, que vous verrez plus tard. C'est pourquoi il faut toujours lire la légende.</p>
+  <p>Représenter les données sert aussi à les vérifier, avant toute analyse. Un graphique fait vite repérer les erreurs de saisie les plus grossières, les valeurs atypiques (<em>outliers</em> en anglais) et les formes inattendues.</p>
+  <p>Un camarade a saisi les mêmes temps une seconde fois, et une faute de frappe s'y est glissée. Cherchez-la.</p>
+
+  <div data-widget="erreur-saisie" data-config='{"id": "erreur-saisie", "erreur": {"groupe": 0, "vraie": 523, "tapee": 5230}, "titre": "Temps de réaction moyen selon la musique écoutée, seconde saisie", "axe": "Temps de réaction (ms)", "legende": "Barres d’erreur : ± 1 écart-type", "bascule": "Afficher les participants", "corriger": "Corriger en {vraie} ms", "remettre": "Remettre l’erreur"}'>
+    <p data-cas="depart">Le tableau ne montre rien d'impossible, mais sur le graphique, la barre d'erreur du groupe sans musique est démesurée, au point de descendre sous 0&nbsp;ms. Un écart-type aussi grand cache souvent une valeur très éloignée des autres.</p>
+    <p data-cas="points">Un point se détache tout en haut, loin de tous les autres. Touchez-le.</p>
+    <p data-cas="suspect">Ce participant sans musique aurait mis {tapee}&nbsp;ms, quand les autres ont mis {maxAutres}&nbsp;ms au plus. Sa feuille de passation indique {vraie}&nbsp;ms.</p>
+    <p data-cas="corrige">La moyenne revient de {mAvant} à {m}&nbsp;ms, et l'écart-type de {etAvant} à {et}&nbsp;ms. Un seul zéro de trop les avait faussés.</p>
+    <p data-cas="invite">Touchez une barre pour lire ses nombres.</p>
+    <p data-cas="lecture"><strong>{groupe}</strong>, M = {m}&nbsp;ms et ET = {et}&nbsp;ms. Le temps le plus long est de {max}&nbsp;ms.</p>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Erreur ou valeur atypique ?">
+      <p class="gq-intro">Une valeur isolée, loin des autres, peut venir d'une erreur de saisie, qui donne souvent une valeur impossible ou absurde. Elle peut aussi être une <strong>valeur atypique réelle</strong>, rare mais possible. Pour trancher, on revient à la source, comme la fiche du participant.</p>
+      <p class="gq-intro">Voici les données de 30&nbsp;participants à une étude sur l'attention (données inventées). Touchez les valeurs suspectes, puis décidez.</p>
+      <div data-widget="erreur-ou-atypique" data-config='{"id": "base", "titre": "Les 30&nbsp;participants, un point chacun, pour chaque variable", "choix": ["Erreur de saisie, à corriger", "Valeur possible, à garder et signaler"]}'>
+        <p data-cas="depart">Touchez un point qui vous paraît suspect.</p>
+        <p data-cas="ordinaire">Rien d'étonnant ici, cette valeur est proche des autres.</p>
+        <p data-cas="question">{valeur}, erreur de saisie ou valeur possible ?</p>
+        <p data-cas="faux-erreur">Pas tout à fait. Cette valeur est rare, mais rien ne la rend impossible.</p>
+        <p data-cas="faux-possible">Pas tout à fait. Regardez bien, cette valeur est impossible pour cette variable.</p>
+        <p data-cas="bravo">Bien vu.</p>
+        <p data-cas="P07-age">Un âge de 222&nbsp;ans est impossible. La fiche du participant indique 22&nbsp;ans, la saisie est corrigée.</p>
+        <p data-cas="P19-age">Reprendre ses études à 58&nbsp;ans est rare, mais possible, et la fiche le confirme. On garde cet âge, et on le signale.</p>
+        <p data-cas="P12-tr">Un temps de réaction ne peut pas être négatif. Le logiciel de la tâche a enregistré 430&nbsp;ms, la saisie est corrigée.</p>
+        <p data-cas="P25-tr">Ce participant a été très lent, peut-être distrait, mais ce temps est possible. On le garde, on le signale, et on se demande d'où il vient.</p>
+        <p data-cas="P03-rep">L'échelle va de 1 à 5, une réponse 7 est impossible. Le questionnaire papier porte un 4, la saisie est corrigée.</p>
+        <p data-cas="compte">{k} sur {n} valeurs suspectes traitées</p>
+        <p data-cas="fin">Les {erreurs} erreurs sont corrigées, et les {atypiques} autres valeurs suspectes, des valeurs atypiques réelles, sont gardées et signalées. Sans graphique, il aurait fallu relire les 90 nombres du tableau.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Avant les tests">
+      <p class="gq-intro">Pour comparer des groupes, beaucoup de tests, que vous verrez plus tard, demandent deux choses. Les valeurs doivent avoir à peu près une forme en cloche dans chaque groupe, et les groupes des dispersions comparables.</p>
+      <p class="gq-intro">Répondez pour les trois groupes de la musique, puis changez la dispersion du rock.</p>
+      <div data-widget="avant-tests" data-config='{"id": "avant-tests", "groupe": 2, "libelle": "Dispersion du groupe rock", "legende": "Sous chaque groupe, un trait de M − ET à M + ET", "reglages": [{"nom": "Resserrée", "facteur": 0.4}, {"nom": "D’origine", "facteur": 1}, {"nom": "Étalée", "facteur": 2.5}]}'>
+        <p data-cas="tel-quel">Les trois groupes, tels qu'ils ont été mesurés.</p>
+        <p data-cas="change">Pour l'exercice, les temps du rock s'écartent maintenant {k}&nbsp;fois {sens} de leur moyenne. Leur forme, elle, n'a pas changé.</p>
+        <p data-cas="fin">Bien vu. Étaler ou resserrer un groupe change sa dispersion, pas sa forme.</p>
+        <div class="cc-question" data-q="forme">
+          <p>Dans chaque groupe, les temps ont-ils à peu près une forme en cloche ?</p>
+          <p data-cas="juste">Oui. Chaque groupe forme une seule bosse, à peine étirée vers la droite.</p>
+          <p data-cas="faux">Regardez chaque groupe à part. Combien de bosses ses points forment-ils ?</p>
+        </div>
+        <div class="cc-question" data-q="dispersion">
+          <p>Les trois groupes sont-ils à peu près aussi dispersés ?</p>
+          <p data-cas="oui">Oui. Les nuages ont à peu près la même largeur, et les écarts-types sont proches.</p>
+          <p data-cas="non">Non, en effet. L'écart-type du rock vaut {et}&nbsp;ms, contre {autres}&nbsp;ms pour les autres groupes.</p>
+          <p data-cas="faux">Comparez la largeur des trois nuages, puis leurs écarts-types.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Ce titre circule sur les réseaux de votre fac (chiffres inventés pour l'exemple). Regardez ce qu'il y a derrière les deux moyennes.</p>
+  <div data-widget="petit-dejeuner" data-config='{"id": "petit-dejeuner", "titre": "Les étudiants qui prennent un petit-déjeuner ont de meilleures notes", "groupes": ["Avec petit-déjeuner", "Sans petit-déjeuner"], "courts": ["Avec", "Sans"], "axe": "Note au partiel (sur 20)", "legende": "Barres d’erreur : ± 1 écart-type", "ligne": "Tirets : la moyenne avec petit-déjeuner, {m}"}'>
+    <p data-etape="1" data-bouton="Ajouter les barres d'erreur">Avec un axe qui part de 0, les deux barres sont presque aussi hautes, {mA} contre {mB}.</p>
+    <p data-etape="2" data-bouton="Afficher tous les étudiants">Les écarts-types valent {etA} et {etB}&nbsp;points, bien plus que l'écart de {diff}&nbsp;point entre les moyennes.</p>
+    <p data-etape="3" data-bouton="Recommencer">Les deux groupes se chevauchent largement. {n}&nbsp;étudiants sans petit-déjeuner sur {N}, soit {pct}, ont plus que {mA}, la moyenne de ceux qui en prennent.</p>
+    <p data-cas="invite">Touchez une barre pour lire ses nombres.</p>
+    <p data-cas="regle">{n}&nbsp;étudiants sans petit-déjeuner sur {N}, soit {pct}, ont plus que {mA}, la moyenne de ceux qui en prennent. L'écart entre les moyennes vaut {taille} écart-type. Plus il est grand par rapport à la dispersion, moins les deux groupes se chevauchent.</p>
+    <p data-cas="lecture"><strong>{groupe}</strong>, M = {m} et ET = {et}. {dedans}&nbsp;étudiants sur {n} ont une note entre {bas} et {haut}.</p>
+  </div>
+  <p>Une différence de moyennes ne veut donc pas dire que chacun fait mieux. Savoir si un écart de 0,8&nbsp;point pourrait venir du seul hasard demande un test (voir <a href="#inference-test">Que fait un test ?</a>).</p>
+  <p>Enfin, un lien n'est pas une cause. Personne n'a imposé le petit-déjeuner, on a seulement observé qui en prend. C'est une VI invoquée, et ceux qui en prennent dorment peut-être davantage, ce qui pourrait aussi jouer sur leurs notes.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Pour comparer des conditions, on trace une barre par moyenne, sur un axe qui part de 0, avec une <strong>barre d'erreur</strong> pour la dispersion. Ici, elle va de M − ET à M + ET, mais lisez toujours la légende.</li>
+    <li>Une barre d'erreur ne contient en général qu'une partie des valeurs. Les groupes se chevauchent souvent beaucoup, et une différence de moyennes ne veut pas dire que chacun fait mieux.</li>
+    <li><strong>Représenter, c'est déjà analyser.</strong> Dès le début, un graphique de toutes les valeurs montre bien des erreurs, les valeurs isolées et les formes surprenantes.</li>
+    <li>On corrige une erreur de saisie quand on retrouve la bonne valeur. Sinon, on retire seulement cette valeur, et on le signale. Une <strong>valeur atypique</strong> réelle se garde, on la signale et on réfléchit à son origine.</li>
+    <li>Beaucoup de tests, vus plus tard, demandent des valeurs à peu près en cloche dans chaque groupe et des dispersions comparables. Des groupes côte à côte permettent de le vérifier.</li>
+  </ul>
+</section>

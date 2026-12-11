@@ -1,0 +1,122 @@
+<!-- Questions d'entraînement de la notion « Étendue, quartiles et écart interquartile » (etendue-quartiles). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel montré en cas d'erreur, avec un exemple de la vie de tous les jours. Les quartiles se calculent avec la règle de la notion : Q1 est la médiane de la moitié basse, Q3 celle de la moitié haute, et avec un nombre impair de valeurs la médiane n'entre dans aucune des deux moitiés. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     dispersion : même centre, dispersion différente
+     extreme : une valeur extrême déplace l'étendue ou l'écart-type, pas l'écart interquartile
+     sommeil : questions qui parlent de sommeil (pour varier les contextes) -->
+<div class="question" data-famille="sommeil">
+  <p class="enonce">Cinq étudiants ont dormi 6, 7, 7, 8 et 10&nbsp;heures la veille d'un partiel. Quelle est l'étendue de leurs heures de sommeil ?</p>
+  <ol class="choix" data-fixe>
+    <li data-correct>4&nbsp;heures</li>
+    <li>7&nbsp;heures</li>
+    <li>7,6&nbsp;heures</li>
+    <li>10&nbsp;heures</li>
+  </ol>
+  <p class="explication">L'étendue est la plus grande valeur moins la plus petite, 10 − 6 = 4&nbsp;heures. Le 7 est la médiane, et 7,6 la moyenne.</p>
+  <div class="rappel">
+    <p>L'étendue mesure l'écart entre la plus grande et la plus petite valeur. On l'obtient par une simple soustraction, le maximum moins le minimum.</p>
+    <p class="exemple">Si votre trajet jusqu'à la fac dure entre 18 et 30&nbsp;minutes selon les jours, l'étendue de vos temps de trajet est de 12&nbsp;minutes.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="extreme">
+  <p class="enonce">Cinq étudiants ont eu 12, 13, 14, 15 et 20 à un partiel, soit une étendue de 8&nbsp;points. Un sixième rend copie blanche et obtient 0. Que devient l'étendue ?</p>
+  <ol class="choix">
+    <li>Elle reste à 8&nbsp;points.</li>
+    <li>Elle passe à 12&nbsp;points.</li>
+    <li data-correct>Elle passe à 20&nbsp;points.</li>
+  </ol>
+  <p class="explication">La note la plus basse devient 0, et l'étendue vaut 20 − 0 = 20&nbsp;points. Une seule note a suffi à faire plus que doubler l'étendue, alors que les autres n'ont pas changé.</p>
+  <div class="rappel">
+    <p>L'étendue ne dépend que des deux valeurs extrêmes. Une seule valeur très haute ou très basse suffit à la changer beaucoup.</p>
+    <p class="exemple">Vos amis arrivent à une soirée entre 20&nbsp;h et 20&nbsp;h&nbsp;30. Si l'un d'eux arrive à 23&nbsp;h, l'étendue des heures d'arrivée passe d'une demi-heure à trois heures.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Pour les notes d'un amphi, le premier quartile vaut 11. Qu'est-ce que cela veut dire ?</p>
+  <ol class="choix">
+    <li>Environ la moitié des notes sont sous 11.</li>
+    <li data-correct>Environ un quart des notes sont sous 11.</li>
+    <li>Un quart des étudiants ont eu 11 pile.</li>
+    <li>La note la plus fréquente est 11.</li>
+  </ol>
+  <p class="explication">Le premier quartile laisse environ 25 % des valeurs en dessous de lui. La moitié des notes sous 11 décrirait la médiane, et la note la plus fréquente est le mode.</p>
+  <div class="rappel">
+    <p>Les quartiles coupent la série rangée en quatre parts à peu près égales. Environ un quart des valeurs est sous Q1, la moitié sous la médiane et trois quarts sous Q3.</p>
+    <p class="exemple">Si le premier quartile de votre temps d'écran quotidien vaut 2&nbsp;heures, environ un jour sur quatre, vous passez moins de 2&nbsp;heures sur votre téléphone.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="sommeil">
+  <p class="enonce">Huit étudiants ont dormi 5, 6, 6, 7, 7, 8, 9 et 10&nbsp;heures. Avec la règle de ce glossaire, que valent Q1 et Q3 ?</p>
+  <ol class="choix">
+    <li>Q1 = 6 et Q3 = 8</li>
+    <li>Q1 = 6,5 et Q3 = 8,5</li>
+    <li>Q1 = 5 et Q3 = 10</li>
+    <li data-correct>Q1 = 6 et Q3 = 8,5</li>
+  </ol>
+  <p class="explication">La moitié basse est 5, 6, 6 et 7, et sa médiane vaut (6 + 6) ÷ 2 = 6. La moitié haute est 7, 8, 9 et 10, et sa médiane vaut (8 + 9) ÷ 2 = 8,5.</p>
+  <div class="rappel">
+    <p>Pour trouver les quartiles, on range les valeurs, puis on coupe la série en deux moitiés. Q1 est la médiane de la moitié basse, et Q3 celle de la moitié haute.</p>
+    <p class="exemple">Vous notez quatre temps de trajet, 15, 20, 25 et 40&nbsp;minutes. La moitié basse est 15 et 20, et Q1 vaut donc 17,5&nbsp;minutes.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Sept participants ont des temps de réaction de 300, 320, 350, 380, 400, 450 et 700&nbsp;ms. Avec la règle de ce glossaire, que vaut le premier quartile ?</p>
+  <ol class="choix" data-fixe>
+    <li>310&nbsp;ms</li>
+    <li data-correct>320&nbsp;ms</li>
+    <li>335&nbsp;ms</li>
+    <li>350&nbsp;ms</li>
+  </ol>
+  <p class="explication">La médiane est la 4e valeur, 380&nbsp;ms. On la laisse de côté, et la moitié basse est 300, 320 et 350. Sa médiane, Q1, vaut 320&nbsp;ms. La fonction QUARTILE d'un tableur comme Excel, qui suit une autre règle, donnerait 335&nbsp;ms.</p>
+  <div class="rappel">
+    <p>Avec un nombre impair de valeurs, la médiane est la valeur du milieu, et elle n'entre dans aucune des deux moitiés. Q1 est ensuite la médiane de la moitié basse.</p>
+    <p class="exemple">Sur cinq soirs, vous lisez 10, 15, 20, 30 et 40&nbsp;pages. La médiane est 20, la moitié basse est 10 et 15, et Q1 vaut 12,5&nbsp;pages.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Pour les notes d'un amphi, Q1 = 10 et Q3 = 18. Que peut-on en conclure ?</p>
+  <ol class="choix">
+    <li data-correct>Environ la moitié des notes sont entre 10 et 18.</li>
+    <li>Tous les étudiants ont eu entre 10 et 18.</li>
+    <li>L'étendue des notes vaut 18 − 10 = 8&nbsp;points.</li>
+    <li>La moyenne des notes vaut sûrement 14&nbsp;points.</li>
+  </ol>
+  <p class="explication">L'écart interquartile vaut 18 − 10 = 8&nbsp;points, et il décrit la moitié centrale des notes. Les autres notes peuvent aller bien plus bas que 10 ou bien plus haut que 18.</p>
+  <div class="rappel">
+    <p>L'écart interquartile, Q3 − Q1, est l'étendue de la moitié centrale des valeurs. Entre Q1 et Q3, on trouve environ la moitié des observations.</p>
+    <p class="exemple">Si la moitié centrale de vos nuits dure entre 7 et 8&nbsp;heures, l'écart interquartile de votre sommeil vaut 1&nbsp;heure, même si vous avez déjà dormi 4&nbsp;heures une nuit.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="extreme">
+  <p class="enonce">Parmi 40&nbsp;participants, le plus lent, distrait, met 5&nbsp;000&nbsp;ms au lieu de 900&nbsp;ms. Quel indice ne change pas ?</p>
+  <ol class="choix" data-fixe>
+    <li>L'étendue</li>
+    <li data-correct>L'écart interquartile</li>
+    <li>Les deux restent identiques</li>
+    <li>Aucun, les deux changent</li>
+  </ol>
+  <p class="explication">Seul le temps le plus long change, donc l'étendue augmente de 4&nbsp;100&nbsp;ms. Q1 et Q3 dépendent des temps du milieu de la série, qui ne bougent pas.</p>
+  <div class="rappel">
+    <p>L'écart interquartile dépend du milieu de la série, pas de ses extrémités. Une valeur extrême peut s'éloigner sans le faire bouger, contrairement à l'étendue.</p>
+    <p class="exemple">Si votre trajet le plus long du mois passe de 40&nbsp;minutes à 2&nbsp;heures un jour de grève, l'étendue de vos trajets explose, mais leur écart interquartile ne bouge pas.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="dispersion">
+  <p class="enonce">Deux groupes de TD ont la même note médiane, 12. L'écart interquartile vaut 2&nbsp;points dans le groupe A et 7&nbsp;points dans le groupe B. Que peut-on dire ?</p>
+  <ol class="choix">
+    <li>Le groupe B a de meilleures notes que le groupe A.</li>
+    <li data-correct>Les notes du milieu sont plus serrées dans le groupe A.</li>
+    <li>Les deux groupes se ressemblent, puisque leur médiane est la même.</li>
+  </ol>
+  <p class="explication">Un petit écart interquartile veut dire que la moitié centrale des notes tient dans peu de points. La médiane, elle, ne dit rien de cet étalement.</p>
+  <div class="rappel">
+    <p>Deux séries peuvent avoir la même médiane et une dispersion très différente. L'écart interquartile dit si les valeurs du milieu sont serrées ou étalées.</p>
+    <p class="exemple">Deux lignes de bus mettent 25&nbsp;minutes en médiane. Si l'une a un écart interquartile de 2&nbsp;minutes et l'autre de 10, la première est bien plus prévisible.</p>
+  </div>
+</div>

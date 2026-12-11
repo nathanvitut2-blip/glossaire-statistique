@@ -1,0 +1,112 @@
+<!-- Questions d'entraînement de la notion « Population et échantillon » (population-echantillon). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel montré en cas d'erreur, avec un exemple de la vie de tous les jours. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     sommeil : questions qui parlent de sommeil (pour varier les contextes) -->
+<div class="question" data-famille="sommeil">
+  <p class="enonce">Une chercheuse étudie le sommeil des étudiants de son université. Elle interroge 200 d'entre eux. Quelle est la population de son étude ?</p>
+  <ol class="choix">
+    <li>Les 200 étudiants interrogés</li>
+    <li data-correct>Tous les étudiants de son université</li>
+    <li>Tous les étudiants de France</li>
+  </ol>
+  <p class="explication">La population est l'ensemble sur lequel elle veut tirer des conclusions, ici tous les étudiants de son université. Les 200 étudiants interrogés forment l'échantillon.</p>
+  <div class="rappel">
+    <p>La population regroupe toutes les personnes sur lesquelles on veut tirer des conclusions. L'échantillon est la partie de cette population que l'on interroge vraiment.</p>
+    <p class="exemple">Pour connaître l'avis des habitants d'un immeuble sur des travaux, le syndic en interroge 20. Ces 20 voisins forment l'échantillon, et l'ensemble des habitants de l'immeuble forme la population.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Un questionnaire sur le temps d'écran des adultes est diffusé uniquement sur un réseau social. 5&nbsp;000 personnes y répondent. Que peut-on en dire ?</p>
+  <ol class="choix">
+    <li>Avec 5&nbsp;000 réponses, l'échantillon est forcément représentatif de l'ensemble des adultes du pays.</li>
+    <li data-correct>L'échantillon risque d'être biaisé, car seuls les utilisateurs de ce réseau ont pu répondre.</li>
+    <li>Il aurait fallu interroger tous les adultes du pays, sans aucune exception.</li>
+  </ol>
+  <p class="explication">Un grand nombre de réponses ne corrige pas un recrutement biaisé. Les adultes qui ne vont pas sur ce réseau, souvent ceux qui passent moins de temps sur les écrans, n'avaient aucune chance de répondre.</p>
+  <div class="rappel">
+    <p>Un échantillon est représentatif quand il ressemble à la population, et cela dépend surtout de la façon de recruter. Si une partie de la population n'a aucune chance de répondre, augmenter le nombre de réponses n'y change rien.</p>
+    <p class="exemple">Un sondage sur la lecture fait à la sortie d'une librairie trouvera beaucoup de grands lecteurs. Interroger 2&nbsp;000 clients au lieu de 200 ne corrigera pas ce biais.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Dans une étude sur les personnes climatosceptiques, l'échantillon compte 85 participants qui ne le sont pas et 15 qui le sont. Quel est le problème principal ?</p>
+  <ol class="choix">
+    <li>Il n'y a pas de problème, puisque tout le monde a répondu au même questionnaire.</li>
+    <li data-correct>Avec 15 personnes seulement, le groupe des climatosceptiques est trop petit.</li>
+    <li>Il faudrait inverser les proportions, avec 85 climatosceptiques et 15 autres.</li>
+  </ol>
+  <p class="explication">Le groupe qui intéresse le chercheur ne compte que 15 personnes. Ce que l'étude en dira reposera sur très peu de monde, et la comparaison avec les 85 autres sera déséquilibrée. Recruter autant de personnes dans chaque groupe règle ce problème.</p>
+  <div class="rappel">
+    <p>Pour comparer deux groupes, chacun doit compter assez de personnes. Sinon, ce que l'on dit du plus petit groupe repose sur trop peu de monde.</p>
+    <p class="exemple">Si un restaurant a 200 avis sur ses pizzas et seulement 3 sur ses salades, la note des salades dépend surtout de l'humeur de ces trois clients.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Pour étudier l'anxiété avant une opération, un psychologue d'hôpital fait remplir un questionnaire à 80 patients. Quelle est l'unité statistique de cette étude ?</p>
+  <ol class="choix">
+    <li data-correct>Chaque patient qui remplit le questionnaire</li>
+    <li>Les 80 patients qui ont répondu</li>
+    <li>Tous les patients opérés dans cet hôpital</li>
+    <li>Le score d'anxiété obtenu au questionnaire</li>
+  </ol>
+  <p class="explication">L'unité statistique est chaque individu sur lequel on recueille des données, ici chaque patient. Les 80 patients forment l'échantillon, et tous les patients opérés dans l'hôpital la population. Le score d'anxiété est ce que l'on mesure sur chaque patient.</p>
+  <div class="rappel">
+    <p>L'unité statistique est chaque individu sur lequel on recueille des données, le plus souvent un participant. L'échantillon et la population sont des ensembles de ces unités.</p>
+    <p class="exemple">Dans un sondage sur la satisfaction des clients d'un supermarché, chaque client interrogé compte pour une unité. Ensemble, les clients qui ont répondu forment l'échantillon.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Une étude porte sur la mémoire des adultes d'une ville, où 30&nbsp;% des adultes ont plus de 60 ans. Dans l'échantillon de 200 adultes, 20 ont plus de 60 ans. Que peut-on dire de cet échantillon ?</p>
+  <ol class="choix">
+    <li>Il est représentatif, puisqu'il compte des personnes de plus de 60 ans.</li>
+    <li>Il est représentatif, puisqu'il compte 200 personnes au total.</li>
+    <li data-correct>Les plus de 60 ans y sont sous-représentés, 10&nbsp;% au lieu de 30&nbsp;%.</li>
+    <li>Il faudrait n'y garder que des personnes de plus de 60 ans.</li>
+  </ol>
+  <p class="explication">Avec 20 personnes sur 200, les plus de 60 ans font 10&nbsp;% de l'échantillon, trois fois moins que dans la ville. L'échantillon ne ressemble donc pas à la population sur l'âge. Comme la mémoire change avec l'âge, ses résultats risquent de mal refléter la mémoire de l'ensemble des adultes.</p>
+  <div class="rappel">
+    <p>Un échantillon représentatif retrouve les mêmes profils que la population, à peu près dans les mêmes proportions. Pour le vérifier, on compare la part de chaque groupe dans l'échantillon et dans la population.</p>
+    <p class="exemple">La moitié des clients d'une boulangerie viennent le matin. Si les clients du matin ne sont qu'un sur dix dans un sondage, celui-ci donnera surtout l'avis des clients de l'après-midi.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Une grande entreprise veut connaître le temps de trajet de ses 3&nbsp;000 salariés. Quelle façon de recruter donne le plus de chances d'avoir un échantillon représentatif ?</p>
+  <ol class="choix">
+    <li>Interroger les salariés qui arrivent au parking de l'entreprise entre 8 h et 9 h</li>
+    <li>Laisser des questionnaires à la cafétéria pour ceux qui veulent bien répondre</li>
+    <li>Interroger les 300 salariés qui travaillent au siège de l'entreprise, en centre-ville</li>
+    <li data-correct>Envoyer un questionnaire à 300 salariés tirés au sort dans le fichier du personnel</li>
+  </ol>
+  <p class="explication">Le tirage au sort dans le fichier complet donne à chaque salarié la même chance d'être choisi. Les autres façons de recruter oublient des salariés, comme ceux qui viennent en train, ceux qui ne vont jamais à la cafétéria ou ceux qui travaillent loin du centre.</p>
+  <div class="rappel">
+    <p>Pour qu'un échantillon ressemble à la population, le plus sûr est de tirer les participants au hasard dans toute la population. Chacun a alors la même chance d'être choisi.</p>
+    <p class="exemple">Pour tirer au sort le gagnant d'une tombola, on mélange bien tous les tickets avant d'en tirer un. Sinon, les derniers tickets déposés, restés sur le dessus, auraient plus de chances de sortir.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">À la fin d'un cours, un enseignant demande « Tout le monde a compris ? ». Seuls quelques étudiants du premier rang répondent, et ils disent oui. Que peut-il en conclure ?</p>
+  <ol class="choix">
+    <li data-correct>Pas grand-chose, car le premier rang ne ressemble pas forcément au reste de la promo.</li>
+    <li>Que toute la promo a compris, puisque personne dans l'amphi n'a dit le contraire.</li>
+    <li>Que la promo a compris, à condition qu'au moins trente étudiants aient répondu oui.</li>
+    <li>Que les étudiants assis au fond de l'amphi n'ont pas compris le cours.</li>
+  </ol>
+  <p class="explication">Les étudiants du premier rang forment un échantillon biaisé, car ils sont peut-être plus attentifs ou plus à l'aise pour répondre. Même s'ils étaient nombreux, leur avis ne dirait pas grand-chose du reste de l'amphi. Et le silence des autres ne prouve rien, dans un sens ou dans l'autre.</p>
+  <div class="rappel">
+    <p>Pour généraliser à toute la population, il faut un échantillon qui lui ressemble. Quand ce sont toujours les mêmes profils qui répondent, l'échantillon est biaisé, quel que soit le nombre de personnes.</p>
+    <p class="exemple">Les avis laissés en ligne viennent surtout de clients très contents ou très mécontents. La note moyenne d'un restaurant décrit ces clients-là, et pas forcément tous les autres.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Pourquoi les chercheurs travaillent-ils presque toujours sur un échantillon plutôt que sur toute la population ?</p>
+  <ol class="choix">
+    <li>Parce qu'un échantillon donne des résultats plus justes que la population entière.</li>
+    <li>Parce que les statistiques ne fonctionnent qu'avec un petit nombre de personnes.</li>
+    <li data-correct>Parce qu'étudier toute la population demanderait trop de temps, de moyens et d'accès.</li>
+    <li>Parce que la population ne les intéresse pas, seul l'échantillon compte vraiment.</li>
+  </ol>
+  <p class="explication">Interroger tous les utilisateurs d'une application, ou tous les étudiants de France, est rarement possible. On étudie donc une partie de la population, puis on cherche à étendre à toute la population ce que l'on y observe. C'est bien la population qui intéresse le chercheur.</p>
+  <div class="rappel">
+    <p>Étudier toute une population est rarement possible. On en étudie donc une partie, puis on cherche à étendre les résultats à toute la population, ce qui demande que cette partie lui ressemble.</p>
+    <p class="exemple">Un cuisinier ne mange pas toute la casserole pour savoir si son plat est réussi. Il en goûte une cuillère, après avoir bien remué.</p>
+  </div>
+</div>

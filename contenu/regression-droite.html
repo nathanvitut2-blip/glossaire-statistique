@@ -1,0 +1,77 @@
+<!--
+  Notion « Une droite qui prédit » (première notion du chapitre 6, « Le modèle de régression »)
+  Choix de fond :
+    - on part de « Un test compare deux modèles » : la moyenne de tous est une droite plate. Une droite inclinée tient
+      compte d'un nombre (les heures de sommeil), pas d'un groupe. Pas d'erreur totale, de R² ni de PRE : ils viennent
+      avec « Mesurer l'erreur » ;
+    - « droite » (src/widgets/droite.js) : 30 étudiants inventés (W.alea(5)), sommeil de 4,5 à 9,5 h et note sur 20 ;
+      moyenne des notes 9,7 ; droite au plus près : note = −1,03 + 1,48 × heures. La droite se règle en attrapant
+      ses deux poignées sur le graphique (4,5 h et 9,5 h), et l'on lit les notes prédites pour Tom (3 h), Léa (6 h),
+      Samir (7,5 h) et Inès (9 h) ;
+    - l'ordonnée à l'origine est négative exprès : elle montre qu'elle n'a pas toujours un sens, et prépare l'idée
+      d'extrapolation ;
+    - « regle-droite » (src/widgets/regle-droite.js) : quatre règles à poser à la main (lire pente et ordonnée à l'origine) ;
+    - « Peut-on se fier à la prédiction ? » est un « classer » (data-cat : l'indice de la bonne catégorie, data-expl : l'explication).
+  Les questions d'entraînement sont dans contenu/quiz/regression-droite.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Jusqu'ici, on a prédit le sommeil d'un étudiant avec une moyenne, la même pour tous ou celle de son groupe. Mais ce qui aide à prédire n'est pas toujours un groupe. Cela peut être un nombre. Prenons la note à l'examen d'un étudiant, que l'on veut prédire à partir du nombre d'heures qu'il a dormi la veille.</p>
+  <p>Voici 30 étudiants déjà notés (des données inventées). Chaque point noir est un étudiant. Sa position dit combien d'heures il a dormi la veille de l'examen (en bas) et quelle note il a eue sur 20 (sur le côté). Ceux qui dorment plus ont plutôt de meilleures notes, mais pas tous.</p>
+  <p>Quatre nouveaux étudiants, Tom, Léa, Samir et Inès, vont passer l'examen. On connaît leurs heures de sommeil, pas leur note. Pour la deviner, on pose une <strong>droite</strong> sur le nuage de points. Elle donne, pour chaque durée de sommeil, la note que l'on attend. Attrapez les deux points violets de la droite et déplacez-les, puis regardez la note prédite pour chaque nouvel étudiant.</p>
+  <div data-widget="droite" data-config='{"id": "droite-sommeil"}'></div>
+
+  <p>Une droite se décrit avec deux nombres.</p>
+  <div class="duo">
+    <div class="carte-def" data-couleur="mode">
+      <h3><span class="pastille"></span>La pente</h3>
+      <p>De combien la note prédite change quand on ajoute une heure de sommeil. Une pente de 1,5 veut dire 1,5 point de plus par heure.</p>
+    </div>
+    <div class="carte-def" data-couleur="moyenne">
+      <h3><span class="pastille"></span>L'ordonnée à l'origine</h3>
+      <p>La note prédite pour 0 heure de sommeil, là où la droite coupe l'axe des notes. Elle sert surtout de point de départ au calcul.</p>
+    </div>
+  </div>
+
+  <p>La droite devient alors une règle de calcul&nbsp;: <strong>note prédite = ordonnée à l'origine + pente × heures</strong>. Avec la droite qui passe au plus près des points, on trouve −1,03 + 1,48 × heures. Pour Léa, qui a dormi 6 h, −1,03 + 1,48 × 6 donne 7,85. Le graphique affiche 7,8, parce qu'il garde tous les chiffres de la pente et de l'ordonnée. Pour 0 h, elle donne −1,03, une note impossible. Personne ne dort 0 h avant un examen. Ce nombre n'a de sens que dans le calcul.</p>
+  <p>Une droite plate a une pente de 0 et prédit la même note pour tout le monde, la moyenne. C'est le modèle 1 de la notion précédente. La droite inclinée est un modèle qui tient compte d'une variable de plus.</p>
+  <p>Deux limites à garder en tête. La droite ne passe pas par tous les points, donc elle se trompe pour chaque étudiant. La notion suivante mesure cette erreur. Et elle ne vaut que pour des durées proches de celles qu'elle a vues. Pour Tom, qui n'a dormi que 3 h, moins que tous les étudiants de l'étude, elle prolonge seulement sa pente, c'est une <strong>extrapolation</strong>.</p>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+        <div class="variante" data-titre="Poser la droite d'une règle">
+      <p>Quatre enseignants ont chacun une règle pour prédire la note à partir des heures de sommeil. Choisissez un enseignant, puis posez sa droite en attrapant les deux points violets. Celui de gauche est à 0&nbsp;h, celui de droite à 10&nbsp;h.</p>
+      <div data-widget="regle-droite" data-config='{"id": "regle-heures", "mode": "heures", "regles": [
+        {"qui": "Mme Roux", "texte": "Pour Mme Roux, <strong>note prédite = 4 + 1 × heures</strong>.", "origine": 4, "pente": 1},
+        {"qui": "M. Petit", "texte": "Pour M. Petit, <strong>note prédite = 2 + 1,5 × heures</strong>.", "origine": 2, "pente": 1.5},
+        {"qui": "Mme Diallo", "texte": "Mme Diallo pense que les gros dormeurs révisent moins. Pour elle, <strong>note prédite = 16 − 0,8 × heures</strong>.", "origine": 16, "pente": -0.8},
+        {"qui": "M. Blanc", "texte": "M. Blanc pense que le sommeil ne change rien. Pour lui, <strong>note prédite = 10 + 0 × heures</strong>.", "origine": 10, "pente": 0}]}'></div>
+    </div>
+    <div class="variante" data-titre="Peut-on se fier à la prédiction ?">
+      <p>La droite a été construite sur des étudiants qui dorment d'environ 4,5 h à 9,5 h. Pour chaque prédiction demandée, dites si l'on peut s'y fier.</p>
+      <div data-widget="classer" data-config='{"id": "droite-extrapoler", "categories": ["Oui, plutôt", "Non, c’est une extrapolation"], "libelle": "Prédiction", "consigne": "Peut-on se fier à cette prédiction ?", "fin": {"parfait": "Parfait, vous savez où s’arrête ce que la droite a vu.", "bien": "Très bien. Relisez les explications des prédictions ratées. Demandez-vous si des étudiants de l’étude avaient des valeurs de ce genre.", "revoir": "Retenez que la droite n’a vu que des étudiants qui dorment de 4,5 h à 9,5 h. Hors de cet intervalle, elle prolonge seulement sa pente, puis retentez votre chance."}}'>
+        <p class="item" data-cat="0" data-expl="6 h est au milieu des durées observées, de 4,5 h à 9,5 h. La prédiction repose sur des étudiants qui dorment à peu près autant.">La droite prédit la note d'un étudiant qui a dormi 6 h.</p>
+        <p class="item" data-cat="1" data-expl="Aucun étudiant de l'étude ne dort 2 h. La droite prolonge sa pente et donne une note sans doute irréaliste.">La droite prédit la note d'un étudiant qui a dormi 2 h.</p>
+        <p class="item" data-cat="0" data-expl="8 h est dans l'intervalle observé, avec plusieurs étudiants autour.">La droite prédit la note d'un étudiant qui a dormi 8 h.</p>
+        <p class="item" data-cat="1" data-expl="Au-delà de 9,5 h, on n'a aucun étudiant. La droite donnerait 16,7, mais rien ne dit que la note continue de monter au même rythme. Prolongée jusqu'à 15 h, elle dépasserait même 20, ce qui est impossible.">La droite prédit la note d'un étudiant qui a dormi 12 h.</p>
+        <p class="item" data-cat="0" data-expl="5 h est dans l'intervalle observé. La prédiction est moins précise qu'au milieu, mais elle s'appuie sur de vrais étudiants.">La droite prédit la note d'un étudiant qui a dormi 5 h.</p>
+        <p class="item" data-cat="1" data-expl="La droite a été construite sur des étudiants. Un enseignant sort de la population étudiée, et rien ne dit que la même règle s'applique à lui.">On utilise la droite pour prédire la note d'un enseignant qui a dormi 7 h.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Un taxi demande 4&nbsp;€ de prise en charge, puis 2&nbsp;€ par kilomètre. Le prix suit la règle <strong>prix = 4 + 2 × kilomètres</strong>. Le 2 est la pente, et le 4 l'ordonnée à l'origine, le prix pour 0 km. Ici, il a un sens, c'est ce que l'on paie en montant dans la voiture.</p>
+  <p>Avec le sommeil et les notes, la règle ne colle pas aussi bien. Deux étudiants qui dorment 7 h n'ont pas la même note, alors que deux trajets de 7 km coûtent la même chose. La droite donne la note que l'on attend en moyenne pour 7 h, pas la note de chacun.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Une <strong>droite</strong> est un modèle qui prédit une variable à partir d'une autre : <strong>prédiction = ordonnée à l'origine + pente × valeur</strong>.</li>
+    <li>La <strong>pente</strong> est la variation de la prédiction quand on ajoute une unité. L'<strong>ordonnée à l'origine</strong> est la prédiction pour 0, qui n'a pas toujours de sens.</li>
+    <li>Une droite plate (pente de 0) prédit la moyenne pour tout le monde, le modèle le plus simple.</li>
+    <li>La droite se trompe pour chaque individu. Hors des valeurs observées, elle <strong>extrapole</strong> et il vaut mieux ne pas s'y fier.</li>
+  </ul>
+</section>

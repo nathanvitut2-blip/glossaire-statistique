@@ -1,0 +1,122 @@
+<!-- Questions d'entraînement de la notion « Pourquoi représenter les données » (pourquoi-representer). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel montré en cas d'erreur, avec un exemple de la vie de tous les jours. Comme dans la notion, on nomme les types de graphiques sans apprendre à les construire, et la règle « l'axe part de 0 » vaut pour les diagrammes en barres. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     sommeil : questions qui parlent de sommeil (pour varier les contextes) -->
+<div class="question">
+  <p class="enonce">Deux groupes ont la même moyenne et le même écart-type. Que peut-on dire de la répartition de leurs valeurs ?</p>
+  <ol class="choix">
+    <li>Elle est forcément la même dans les deux groupes.</li>
+    <li>Elle suit forcément une loi normale.</li>
+    <li data-correct>Elle peut être très différente d'un groupe à l'autre.</li>
+    <li>Elle ne diffère que par l'ordre des valeurs.</li>
+  </ol>
+  <p class="explication">La moyenne et l'écart-type résument une série en deux nombres. Une forme en cloche, deux paquets ou une série étirée peuvent donner exactement les mêmes.</p>
+  <div class="rappel">
+    <p>Les indices décrivent le centre et la dispersion d'une série, pas sa forme. Pour voir comment les valeurs se répartissent, il faut un graphique.</p>
+    <p class="exemple">Deux promos ont la même moyenne et le même écart-type au partiel. Dans l'une, les notes forment une cloche. Dans l'autre, il y a deux paquets, ceux qui ont révisé et les autres.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Quand vaut-il mieux présenter des résultats dans un tableau plutôt que dans un graphique ?</p>
+  <ol class="choix">
+    <li>Quand on veut montrer la forme d'une répartition</li>
+    <li data-correct>Quand le lecteur a besoin des valeurs exactes</li>
+    <li>Quand on veut voir d'un coup d'œil le groupe le plus lent</li>
+    <li>Quand il y a des centaines de valeurs à montrer</li>
+  </ol>
+  <p class="explication">Le tableau garde les valeurs précises, comme les moyennes, les écarts-types et les effectifs. Le graphique montre plus vite les différences, mais avec moins de précision.</p>
+  <div class="rappel">
+    <p>Un tableau sert à donner des valeurs précises, que l'on lit en détail. Un graphique sert à faire voir une forme, une tendance ou une différence.</p>
+    <p class="exemple">Pour savoir à quelle heure passe votre bus, une fiche horaire vaut mieux qu'un graphique. Pour voir à quelle heure il est le plus bondé, un graphique fait mieux.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Votre étude compte trois groupes de 30&nbsp;participants. Comment présenter la taille des groupes ?</p>
+  <ol class="choix">
+    <li>Avec un diagramme en barres, une barre par groupe</li>
+    <li>Avec un diagramme en secteurs, une part par groupe</li>
+    <li>Avec un tableau de trois lignes, une par groupe</li>
+    <li data-correct>Avec une phrase dans le texte, sans graphique</li>
+  </ol>
+  <p class="explication">Les trois groupes ont le même effectif. Une phrase comme « chaque groupe comptait 30&nbsp;participants » dit tout, et un graphique n'apporterait rien.</p>
+  <div class="rappel">
+    <p>Un graphique n'est pas obligatoire. S'il n'apporte rien de plus qu'une phrase, la phrase suffit.</p>
+    <p class="exemple">Pour dire à un ami que vous avez dormi 8&nbsp;heures, vous ne lui envoyez pas un graphique.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Sur un diagramme en barres, l'axe vertical commence à 80. Une barre vaut 90, l'autre 100. Combien de fois la seconde barre paraît-elle plus haute que la première ?</p>
+  <ol class="choix" data-fixe>
+    <li data-correct>2&nbsp;fois</li>
+    <li>Environ 1,11&nbsp;fois</li>
+    <li>1,25&nbsp;fois</li>
+    <li>10&nbsp;fois</li>
+  </ol>
+  <p class="explication">Les barres partent de 80, elles mesurent donc 10 et 20. La seconde paraît deux fois plus haute, alors que 100 ne vaut qu'environ 1,11&nbsp;fois 90.</p>
+  <div class="rappel">
+    <p>Dans un diagramme en barres, on compare les longueurs des barres. Si l'axe ne part pas de 0, ces longueurs ne sont plus dans le même rapport que les valeurs.</p>
+    <p class="exemple">Un sandwich passe de 4 à 4,20&nbsp;€. Avec un axe qui part de 3,90&nbsp;€, la seconde barre paraît trois fois plus haute, pour une hausse de 5&nbsp;%.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Un graphique n'indique ni le nom de son axe vertical, ni l'unité. Quel critère ne respecte-t-il pas ?</p>
+  <ol class="choix">
+    <li>Il n'est pas fidèle aux données.</li>
+    <li data-correct>Il n'est pas clair pour le lecteur.</li>
+    <li>Il n'est pas pertinent pour la question.</li>
+    <li>Il est redondant avec le texte.</li>
+  </ol>
+  <p class="explication">Un graphique clair dit ce que mesure chaque axe, et dans quelle unité. Sans cela, on ne sait pas si 500 veut dire des millisecondes, des points ou des euros.</p>
+  <div class="rappel">
+    <p>Un bon graphique est fidèle, clair, pertinent et sans redondance. Être clair, c'est nommer les axes, indiquer les unités et dire ce que représente chaque couleur.</p>
+    <p class="exemple">Une étiquette qui dit seulement « 500 » sur un paquet de pâtes ne vous apprend rien. S'agit-il de grammes ou de calories ?</p>
+  </div>
+</div>
+
+<div class="question" data-famille="sommeil">
+  <p class="enonce">Vous voulez voir si les heures de sommeil et les notes au partiel de 150&nbsp;étudiants varient ensemble. Quel graphique choisir ?</p>
+  <ol class="choix">
+    <li>Un diagramme en secteurs des notes</li>
+    <li>Un histogramme des heures de sommeil</li>
+    <li>Un diagramme en barres, une barre par heure de sommeil</li>
+    <li data-correct>Un nuage de points des deux variables</li>
+  </ol>
+  <p class="explication">Chaque étudiant devient un point, placé selon ses heures de sommeil et sa note. On voit alors si les points montent ensemble.</p>
+  <div class="rappel">
+    <p>Le choix du graphique dépend du type de variable et du message. Pour le lien entre deux variables quantitatives, chaque participant devient un point placé selon ses deux valeurs.</p>
+    <p class="exemple">Placez chaque jour de l'été selon la température et le nombre de glaces vendues. Les points montent ensemble.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Vous représentez la satisfaction des participants, de « faible » à « très élevée ». Dans quel ordre placer les barres ?</p>
+  <ol class="choix">
+    <li data-correct>Du niveau le plus faible au plus élevé</li>
+    <li>Dans l'ordre alphabétique des niveaux</li>
+    <li>De la barre la plus haute à la plus basse</li>
+    <li>Au hasard, pour ne rien suggérer</li>
+  </ol>
+  <p class="explication">La satisfaction est une variable ordinale. Garder l'ordre des niveaux permet de voir si les réponses penchent vers le haut ou vers le bas de l'échelle.</p>
+  <div class="rappel">
+    <p>Pour une variable ordinale, on garde l'ordre naturel des catégories. On parle de diagramme en barres ordonnées.</p>
+    <p class="exemple">Sur une appli de livraison, les avis de 1 à 5&nbsp;étoiles s'affichent dans l'ordre des étoiles, jamais en vrac.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Que veut dire « éviter la redondance » pour un graphique ?</p>
+  <ol class="choix">
+    <li>Ne jamais mettre deux graphiques dans un rapport</li>
+    <li>Ne pas utiliser deux fois la même couleur</li>
+    <li data-correct>Ne pas redire ce que dit le texte ou un tableau</li>
+    <li>Ne montrer qu'une seule variable par graphique</li>
+  </ol>
+  <p class="explication">Un graphique doit apporter quelque chose de plus. S'il ne fait que recopier les nombres d'un tableau voisin, il alourdit le rapport sans rien apprendre.</p>
+  <div class="rappel">
+    <p>Le texte, les tableaux et les graphiques se complètent. Chacun dit ce que les autres ne disent pas déjà.</p>
+    <p class="exemple">Sur un ticket de caisse, le total n'est écrit qu'une fois, pas en chiffres, en lettres et en camembert.</p>
+  </div>
+</div>

@@ -1,0 +1,114 @@
+<!-- Questions d'entraînement de la notion « Faire parler les données » (faire-parler-les-donnees). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel montré en cas d'erreur, avec un exemple de la vie de tous les jours. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     dispersion : même centre, dispersion différente -->
+<div class="question">
+  <p class="enonce">Une chercheuse veut savoir combien de participants de son étude sont gauchers. Quel usage des statistiques cela demande-t-il ?</p>
+  <ol class="choix">
+    <li data-correct>Décompter</li>
+    <li>Résumer</li>
+    <li>Décrire la dispersion</li>
+    <li>Tester une hypothèse</li>
+  </ol>
+  <p class="explication">Elle compte des personnes dans une catégorie, les gauchers. C'est un décompte.</p>
+  <div class="rappel">
+    <p>Décompter, c'est compter combien d'individus tombent dans chaque catégorie. C'est l'usage le plus simple des statistiques, et il ne demande aucun autre calcul.</p>
+    <p class="exemple">Quand un traiteur compte combien d'invités ont choisi le menu végétarien pour un mariage, il fait un décompte.</p>
+  </div>
+</div>
+<div class="question" data-famille="dispersion">
+  <p class="enonce">Deux classes ont la même moyenne de 20 mots à l'épreuve de fluence verbale. Que peut-on en dire ?</p>
+  <ol class="choix">
+    <li>Les élèves des deux classes ont tous à peu près le même score, autour de 20 mots.</li>
+    <li>Les deux classes sont identiques, puisque leur moyenne est la même.</li>
+    <li data-correct>On ne sait pas si les scores sont serrés ou étalés autour de 20.</li>
+  </ol>
+  <p class="explication">La moyenne résume le niveau typique d'un groupe, mais elle ne dit rien de l'étalement. Dans une classe, tous les scores peuvent être proches de 20, et dans l'autre aller de 5 à 35. L'écart-type permet de faire la différence.</p>
+  <div class="rappel">
+    <p>Une moyenne donne le niveau typique d'un groupe, sans dire si les valeurs sont serrées autour d'elle ou très étalées. Pour le savoir, on décrit la dispersion, par exemple avec l'écart-type.</p>
+    <p class="exemple">Deux lignes de bus mettent en moyenne 30 minutes. L'une met toujours entre 28 et 32 minutes, l'autre de 15 minutes à une heure selon les jours, et c'est avec elle que vous risquez d'arriver en retard.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">« Les élèves de l'école A réussissent-ils mieux que ceux de l'école B, au-delà des seuls élèves mesurés ? » Quel usage des statistiques faudra-t-il pour répondre ?</p>
+  <ol class="choix">
+    <li>Décompter</li>
+    <li>Décrire la dispersion</li>
+    <li data-correct>Tester une hypothèse</li>
+    <li>Modéliser</li>
+  </ol>
+  <p class="explication">Calculer les deux moyennes, c'est résumer. Savoir si l'écart entre elles s'explique facilement par le seul hasard, ou s'il a des chances de valoir au-delà de ces élèves, c'est le rôle d'un test d'hypothèse. Vous le découvrirez plus tard dans le cours.</p>
+  <div class="rappel">
+    <p>Juger si un écart observé chez les personnes mesurées s'explique facilement par le seul hasard, ou s'il vaut aussi au-delà d'elles, c'est mettre une hypothèse à l'épreuve. Cet usage plus élaboré des statistiques viendra plus tard dans le cours.</p>
+    <p class="exemple">Vous pensez que votre équipe marque plus de buts à domicile qu'à l'extérieur. Sur une saison, l'écart pourrait tenir à la chance de quelques matchs. Juger s'il reflète une vraie tendance relève du même usage.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Dans son article, une chercheuse écrit « Les 600 élèves ont cité en moyenne 19,4 noms d'animaux en une minute ». Quel usage des statistiques a-t-elle employé ?</p>
+  <ol class="choix">
+    <li>Décompter</li>
+    <li data-correct>Résumer</li>
+    <li>Décrire la dispersion</li>
+    <li>Tester une hypothèse</li>
+  </ol>
+  <p class="explication">Elle ramène les 600 scores à un seul nombre qui les représente, la moyenne. C'est résumer. Sa phrase ne dit rien de l'étalement des scores, ni d'une comparaison entre groupes.</p>
+  <div class="rappel">
+    <p>Résumer, c'est ramener toutes les valeurs à un seul nombre qui les représente, comme une moyenne. Ce nombre décrit le niveau typique du groupe.</p>
+    <p class="exemple">« Les clients attendent en moyenne 12 minutes au guichet » résume en une phrase des centaines de temps d'attente.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Une psychologue se demande comment le sentiment de solitude des personnes âgées évolue en fonction à la fois de leur âge et du nombre de visites qu'elles reçoivent chaque semaine. Quel usage des statistiques sa question demande-t-elle ?</p>
+  <ol class="choix">
+    <li>Décompter</li>
+    <li>Résumer</li>
+    <li>Décrire la dispersion</li>
+    <li data-correct>Modéliser</li>
+  </ol>
+  <p class="explication">La solitude dépend ici de deux variables à la fois, l'âge et le nombre de visites. Décrire une relation entre plusieurs variables, c'est modéliser, un usage que vous verrez plus tard dans le cours. Une moyenne ou un écart-type ne décrivent qu'une variable à la fois.</p>
+  <div class="rappel">
+    <p>Modéliser, c'est décrire comment une variable évolue en fonction de plusieurs autres en même temps. C'est l'usage le plus élaboré des statistiques, et il viendra plus tard dans le cours.</p>
+    <p class="exemple">Quand une appli de livraison annonce l'heure d'arrivée de votre repas, elle tient compte en même temps de la distance, de l'heure de la journée et du nombre de commandes en cours. Elle relie le délai à plusieurs variables à la fois.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Une chercheuse fait passer un test de mémoire à 50 étudiants de son université. Elle calcule leur score moyen et l'écart-type. Que lui permettent ces deux nombres ?</p>
+  <ol class="choix">
+    <li>Connaître le score moyen de l'ensemble des étudiants du pays</li>
+    <li data-correct>Décrire les scores des 50 étudiants qu'elle a testés</li>
+    <li>Prouver que son test mesure bien la mémoire</li>
+    <li>Expliquer pourquoi certains étudiants retiennent mieux que d'autres</li>
+  </ol>
+  <p class="explication">La moyenne et l'écart-type sont des statistiques descriptives. Ils décrivent les scores des 50 étudiants testés, leur niveau typique et leur étalement. Ils ne disent pas si ce résultat vaut pour d'autres étudiants, ni pourquoi certains retiennent mieux, ni si le test mesure bien la mémoire.</p>
+  <div class="rappel">
+    <p>Les statistiques descriptives décrivent les données que l'on a recueillies, auprès des personnes que l'on a mesurées. Aller au-delà de ces personnes, ou chercher des causes, demande d'autres outils et d'autres précautions.</p>
+    <p class="exemple">Votre relevé bancaire vous dit combien vous avez dépensé en moyenne par mois cette année. Il ne dit pas combien vous dépenserez l'an prochain, ni combien dépensent les autres étudiants.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Votre montre a enregistré votre rythme cardiaque toutes les minutes pendant un mois, soit plus de 40&nbsp;000 mesures. Qu'est-ce qui vous serait le plus utile pour savoir où vous en êtes ?</p>
+  <ol class="choix">
+    <li>La liste complète des mesures, dans l'ordre où elles ont été prises</li>
+    <li>La mesure la plus élevée du mois, puisque c'est la plus marquante</li>
+    <li>Une seule mesure prise au hasard dans le mois, pour gagner du temps</li>
+    <li data-correct>Quelques chiffres clairs, comme votre rythme moyen et ses variations</li>
+  </ol>
+  <p class="explication">Une longue liste de nombres ne dit presque rien. Quelques chiffres bien choisis, comme une moyenne et une idée de la dispersion, font « parler » ces mesures. Une seule mesure, même la plus élevée, ne représente pas le mois entier.</p>
+  <div class="rappel">
+    <p>Les statistiques servent à tirer de nombreuses valeurs quelques informations claires, que l'on peut retenir et partager. C'est ce qu'on appelle faire « parler » les données.</p>
+    <p class="exemple">Au retour d'un voyage, personne ne raconte ses dépenses une par une. On dit plutôt combien on a dépensé par jour en moyenne, et quel jour a coûté le plus cher.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Quels usages des statistiques forment les statistiques descriptives ?</p>
+  <ol class="choix">
+    <li>Résumer, tester des hypothèses et modéliser</li>
+    <li>Décompter, résumer et tester des hypothèses</li>
+    <li data-correct>Décompter, résumer et décrire la dispersion</li>
+    <li>Les cinq usages, de décompter à modéliser</li>
+  </ol>
+  <p class="explication">Les trois premiers usages décrivent les données que l'on a recueillies. Ce sont les statistiques descriptives, qui occupent les chapitres « Résumer les données » et « Représenter les données ». Tester des hypothèses et modéliser viendront plus tard dans le cours.</p>
+  <div class="rappel">
+    <p>Les statistiques descriptives décrivent les données recueillies, en comptant, en résumant et en regardant l'étalement des valeurs. Tester des hypothèses et modéliser vont plus loin. Vous découvrirez ces usages plus tard.</p>
+    <p class="exemple">Le bilan météo de la semaine passée est descriptif. Il dit combien de jours il a plu, quelle était la température moyenne et quel écart il y a eu entre le jour le plus froid et le plus chaud.</p>
+  </div>
+</div>

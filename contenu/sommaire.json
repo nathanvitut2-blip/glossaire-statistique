@@ -1,0 +1,556 @@
+{
+  "titre": "Glossaire statistique",
+  "titreCourt": "Glossaire",
+  "titreSuite": "statistique",
+  "titreOnglet": "Glossaire statistique interactif",
+  "public": "Licence de psychologie · Statistiques et méthodologie",
+  "accroche": "Sommaire",
+  "presentation": "Le glossaire en trois grandes rubriques : les notions de base, l'inférence statistique et l'espace pour s'entraîner. Choisissez-en une pour commencer.",
+  "credit": "D'après le Glossaire statistique pour l'analyse de données de Nathan Vital (Laboratoire CLLE)",
+  "auteur": {
+    "nom": "Nathan Vital",
+    "laboratoire": "Laboratoire CLLE",
+    "orcid": "https://orcid.org/0009-0007-4361-8504"
+  },
+  "licence": {
+    "contenu": "CC BY-NC-SA 4.0",
+    "contenuLien": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr",
+    "code": "MIT",
+    "codeLien": "https://opensource.org/license/mit"
+  },
+  "contact": {
+    "courriel": [
+      "nathan.vitut2",
+      "gmail.com"
+    ],
+    "formulaire": ""
+  },
+  "version": "0.38.1 alpha",
+  "entrainement": {
+    "titre": "Testez vos connaissances",
+    "court": "S'entraîner",
+    "description": "Des questions sur les notions de votre choix, une note sur 20, et un petit rappel à chaque erreur."
+  },
+  "pages": [
+    {
+      "id": "index",
+      "titre": "Index des termes",
+      "court": "Index",
+      "resume": "Les termes du glossaire de A à Z, avec une courte définition, l'équivalent anglais et un lien vers la notion qui les explique.",
+      "motsCles": []
+    },
+    {
+      "id": "a-propos",
+      "titre": "À propos",
+      "resume": "Le projet, son auteur, et ce que vous avez le droit de faire de ce glossaire.",
+      "motsCles": [
+        "auteur",
+        "licence",
+        "Creative Commons",
+        "MIT",
+        "ORCID",
+        "citer",
+        "réutiliser"
+      ]
+    },
+    {
+      "id": "mentions-legales",
+      "titre": "Mentions légales et confidentialité",
+      "court": "Mentions légales",
+      "resume": "Qui publie ce site, ce qu'il enregistre sur votre appareil, et les conditions d'utilisation.",
+      "motsCles": [
+        "mentions légales",
+        "confidentialité",
+        "données personnelles",
+        "RGPD",
+        "CNIL",
+        "conditions d'utilisation",
+        "CGU",
+        "cookies"
+      ]
+    },
+    {
+      "id": "contact",
+      "titre": "Contact",
+      "resume": "Une erreur repérée, une question sur une notion, une idée ? Écrivez à l'auteur.",
+      "motsCles": [
+        "écrire",
+        "message",
+        "e-mail",
+        "signaler une erreur",
+        "question",
+        "suggestion"
+      ]
+    }
+  ],
+  "chapitres": [
+    {
+      "id": "demarche",
+      "couleur": "bleu",
+      "titre": "La démarche scientifique",
+      "description": "Pourquoi on a besoin des statistiques, et à quel moment d'une recherche elles interviennent.",
+      "notions": [
+        {
+          "id": "demarche-scientifique",
+          "titre": "Les cinq étapes d'une recherche",
+          "resume": "Observer, formuler une hypothèse, recueillir des données, les analyser, conclure.",
+          "motsCles": [
+            "hypothèse",
+            "question de recherche",
+            "protocole",
+            "données"
+          ]
+        },
+        {
+          "id": "faire-parler-les-donnees",
+          "titre": "Faire parler les données",
+          "resume": "Décompter, résumer, décrire la dispersion, puis tester des hypothèses et modéliser.",
+          "motsCles": [
+            "statistiques descriptives",
+            "pourquoi les statistiques"
+          ]
+        }
+      ],
+      "partie": "bases"
+    },
+    {
+      "id": "donnees",
+      "couleur": "rose",
+      "titre": "Les données et les variables",
+      "description": "Qui l'on étudie, ce que l'on mesure, et de quel type sont les mesures.",
+      "notions": [
+        {
+          "id": "population-echantillon",
+          "titre": "Population et échantillon",
+          "resume": "Sur qui porte l'étude, et pourquoi l'échantillon doit être représentatif.",
+          "motsCles": [
+            "représentativité",
+            "biais",
+            "participants",
+            "unité statistique",
+            "biaisé",
+            "tirage au sort",
+            "hasard",
+            "quotas",
+            "unités statistiques"
+          ]
+        },
+        {
+          "id": "qualite-mesure",
+          "titre": "La qualité d'une mesure",
+          "resume": "Validité, fidélité et opérationnalisation.",
+          "motsCles": [
+            "validité",
+            "fidélité",
+            "opérationnalisation",
+            "questionnaire",
+            "bruit",
+            "valide",
+            "fidèle",
+            "fiable",
+            "opérationnaliser"
+          ]
+        },
+        {
+          "id": "vd-vi",
+          "titre": "Variables dépendantes et indépendantes",
+          "resume": "Ce que l'on cherche à expliquer, et ce qui pourrait l'influencer.",
+          "motsCles": [
+            "VD",
+            "VI",
+            "invoquée",
+            "provoquée",
+            "manipulation"
+          ]
+        },
+        {
+          "id": "echelles",
+          "titre": "Types de variables et échelles de mesure",
+          "resume": "Qualitative ou quantitative ; nominale, ordinale, d'intervalle ou de rapport.",
+          "motsCles": [
+            "nominale",
+            "ordinale",
+            "intervalle",
+            "rapport",
+            "ratio",
+            "discrète",
+            "continue",
+            "qualitative",
+            "quantitative",
+            "modalité",
+            "zéro absolu",
+            "Celsius",
+            "kelvin"
+          ]
+        },
+        {
+          "id": "codage",
+          "titre": "Coder une variable qualitative",
+          "resume": "Traduire des catégories en chiffres sans leur inventer de valeur.",
+          "motsCles": [
+            "codage",
+            "catégories",
+            "indicatrices",
+            "rang",
+            "numéro"
+          ]
+        }
+      ],
+      "partie": "bases"
+    },
+    {
+      "id": "resumer",
+      "couleur": "orange",
+      "titre": "Résumer les données",
+      "description": "Décrire en quelques nombres où se situent les valeurs et à quel point elles varient.",
+      "notions": [
+        {
+          "id": "moyenne-mediane-mode",
+          "titre": "Moyenne, médiane et mode",
+          "resume": "Trois façons de décrire la valeur typique d'une série.",
+          "motsCles": [
+            "tendance centrale",
+            "moyenne",
+            "médiane",
+            "mode",
+            "valeur typique",
+            "unimodale",
+            "multimodale"
+          ]
+        },
+        {
+          "id": "etendue-quartiles",
+          "titre": "Étendue, quartiles et écart interquartile",
+          "resume": "Mesurer l'étalement des valeurs, avec ou sans sensibilité aux extrêmes.",
+          "motsCles": [
+            "dispersion",
+            "étendue",
+            "quartile",
+            "IQR",
+            "écart interquartile",
+            "valeurs extrêmes",
+            "Q1",
+            "Q3",
+            "premier quartile",
+            "troisième quartile",
+            "robuste",
+            "variabilité",
+            "Excel",
+            "jamovi",
+            "QUARTILE"
+          ]
+        },
+        {
+          "id": "variance-ecart-type",
+          "titre": "Variance et écart-type",
+          "resume": "La dispersion autour de la moyenne. L'écart-type la donne dans l'unité de la variable.",
+          "motsCles": [
+            "dispersion",
+            "variance",
+            "écart-type",
+            "variabilité",
+            "ET",
+            "racine carrée",
+            "n − 1",
+            "n-1",
+            "Excel",
+            "jamovi",
+            "ECARTYPE",
+            "écart type"
+          ]
+        },
+        {
+          "id": "loi-normale",
+          "titre": "La loi normale",
+          "resume": "La courbe en cloche, et pourquoi elle revient si souvent.",
+          "motsCles": [
+            "distribution",
+            "courbe en cloche",
+            "gaussienne",
+            "symétrie",
+            "assomptions",
+            "QI",
+            "68 %"
+          ]
+        }
+      ],
+      "partie": "bases"
+    },
+    {
+      "id": "representer",
+      "couleur": "violet",
+      "titre": "Représenter les données",
+      "description": "Choisir le bon tableau ou le bon graphique selon la variable et le message.",
+      "notions": [
+        {
+          "id": "pourquoi-representer",
+          "titre": "Pourquoi représenter les données",
+          "resume": "Ce qu'un graphique montre et que les indices cachent. Tableau ou graphique ?",
+          "motsCles": [
+            "graphique",
+            "tableau",
+            "APA",
+            "axe",
+            "légende",
+            "redondance"
+          ]
+        },
+        {
+          "id": "graphiques-qualitatives",
+          "titre": "Graphiques pour les variables qualitatives",
+          "resume": "Diagramme en barres, diagramme en secteurs, barres ordonnées.",
+          "motsCles": [
+            "diagramme en barres",
+            "camembert",
+            "secteurs",
+            "fréquence",
+            "proportion",
+            "effectif",
+            "pourcentage",
+            "modalité"
+          ]
+        },
+        {
+          "id": "graphiques-quantitatives",
+          "titre": "Graphiques pour les variables quantitatives",
+          "resume": "Histogramme, polygone de fréquences, boîte à moustaches, nuage de points.",
+          "motsCles": [
+            "histogramme",
+            "polygone",
+            "boxplot",
+            "boîte à moustaches",
+            "nuage de points",
+            "scatterplot",
+            "classes",
+            "corrélation",
+            "valeur atypique"
+          ]
+        },
+        {
+          "id": "comparer-conditions",
+          "titre": "Comparer plusieurs conditions",
+          "resume": "Barres d'erreur, et pourquoi représenter, c'est déjà analyser.",
+          "motsCles": [
+            "barres d'erreur",
+            "conditions",
+            "valeurs aberrantes",
+            "outliers",
+            "valeur atypique",
+            "atypique",
+            "erreur de saisie",
+            "chevauchement"
+          ]
+        }
+      ],
+      "partie": "bases"
+    },
+    {
+      "id": "inference-comprendre",
+      "couleur": "sarcelle",
+      "partie": "inference",
+      "titre": "Comprendre l'inférence",
+      "description": "À quoi sert l'inférence, ce que fait un test, et pourquoi un test compare deux modèles.",
+      "notions": [
+        {
+          "id": "inference-pourquoi",
+          "titre": "À quoi sert l'inférence ?",
+          "resume": "De l'échantillon à la population : pourquoi la moyenne varie d'un tirage à l'autre, et ce que l'inférence en fait.",
+          "motsCles": [
+            "inférence",
+            "statistiques inférentielles",
+            "variabilité d'échantillonnage",
+            "marge d'erreur",
+            "sondage",
+            "estimer",
+            "comparer",
+            "relier",
+            "prédire",
+            "intervalle de confiance",
+            "IC",
+            "confiance",
+            "IC 95 %"
+          ]
+        },
+        {
+          "id": "inference-test",
+          "titre": "Que fait un test ?",
+          "resume": "Le hasard seul pourrait-il produire l'écart observé ? La p-valeur, le seuil α et les erreurs de type I et II.",
+          "motsCles": [
+            "test",
+            "hypothèse nulle",
+            "H0",
+            "p-valeur",
+            "seuil α",
+            "alpha",
+            "significatif",
+            "erreur de type I",
+            "erreur de type II",
+            "puissance",
+            "t de Student",
+            "type 1",
+            "type 2",
+            "risque alpha",
+            "bêta",
+            "significativité",
+            "seuil de signification",
+            "p-value"
+          ]
+        },
+        {
+          "id": "test-deux-modeles",
+          "titre": "Un test compare deux modèles",
+          "resume": "Prédire chaque étudiant par la moyenne de tous, ou par celle de son groupe. Le test se demande si l'erreur baisse plus que le hasard ne le ferait.",
+          "motsCles": [
+            "modèle",
+            "comparer deux modèles",
+            "erreur de prédiction",
+            "erreur totale",
+            "somme des carrés des erreurs",
+            "prédiction",
+            "baisse d'erreur",
+            "moyenne du groupe",
+            "modèle compact",
+            "modèle augmenté",
+            "test et modèle",
+            "données = modèle + erreur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regression",
+      "couleur": "ambre",
+      "partie": "inference",
+      "titre": "Le modèle de régression",
+      "description": "Une droite qui prédit, l'erreur qu'elle laisse, et un groupe codé en 0 et 1.",
+      "notions": [
+        {
+          "id": "regression-droite",
+          "titre": "Une droite qui prédit",
+          "resume": "Poser une droite sur un nuage de points et lire ce qu'elle prédit.",
+          "motsCles": [
+            "régression",
+            "droite",
+            "prédire",
+            "prédiction",
+            "équation",
+            "pente",
+            "ordonnée à l'origine",
+            "extrapolation",
+            "régression linéaire"
+          ]
+        },
+        {
+          "id": "regression-erreur",
+          "titre": "Mesurer l'erreur",
+          "resume": "La somme des carrés des erreurs, et ce que veut dire « expliquer une partie de la variabilité ».",
+          "motsCles": [
+            "R²",
+            "R2",
+            "erreur totale",
+            "somme des carrés",
+            "moindres carrés",
+            "variance expliquée",
+            "expliquer",
+            "résidu",
+            "résidus"
+          ]
+        },
+        {
+          "id": "coder-groupe",
+          "titre": "Coder un groupe en 0 et 1",
+          "resume": "Avec une indicatrice, la droite de régression passe par les moyennes des deux groupes.",
+          "motsCles": [
+            "indicatrice",
+            "variable muette",
+            "dummy",
+            "codage 0 1",
+            "groupe",
+            "régression",
+            "t de Student"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-modele",
+      "couleur": "bleu",
+      "partie": "inference",
+      "titre": "Tous ces tests sont des régressions",
+      "description": "Le t de Student et l'ANOVA sont des régressions. Les mêmes chiffres reviennent, jusque dans la sortie de jamovi.",
+      "notions": [
+        {
+          "id": "memes-chiffres",
+          "titre": "Les mêmes chiffres partout",
+          "resume": "Un t de Student, une ANOVA et une régression sur les mêmes données donnent les mêmes indicateurs, jusque dans la sortie de jamovi."
+        },
+        {
+          "id": "plus-de-deux",
+          "titre": "Plus de deux groupes, plus d'une variable",
+          "resume": "L'ANOVA à plusieurs groupes et la corrélation comme régressions."
+        }
+      ]
+    },
+    {
+      "id": "comparer-modeles",
+      "couleur": "orange",
+      "partie": "inference",
+      "titre": "Comparer des modèles",
+      "description": "Le cadre général, puis la taille de l'effet et les conditions du modèle.",
+      "notions": [
+        {
+          "id": "comparer-deux",
+          "titre": "Comparer deux modèles",
+          "resume": "Modèle compact contre modèle augmenté, réduction proportionnelle de l'erreur (PRE) et F. Pourquoi les logiciels divisent par n − 1.",
+          "motsCles": [
+            "PRE",
+            "F",
+            "degrés de liberté",
+            "n − 1",
+            "n-1",
+            "modèle compact",
+            "modèle augmenté"
+          ]
+        },
+        {
+          "id": "taille-effet",
+          "titre": "La taille de l'effet",
+          "resume": "Un écart significatif est-il important ? Taille d'effet (d de Cohen, R², η²), intervalle de confiance et puissance à prévoir avant l'étude.",
+          "motsCles": [
+            "taille d'effet",
+            "d de Cohen",
+            "êta carré",
+            "η²",
+            "intervalle de confiance",
+            "importance"
+          ]
+        },
+        {
+          "id": "conditions",
+          "titre": "Les conditions du modèle",
+          "resume": "Ce que le modèle suppose : des erreurs à peu près normales, une variabilité semblable dans les groupes, des observations indépendantes.",
+          "motsCles": [
+            "conditions d'application",
+            "normalité",
+            "homogénéité des variances",
+            "indépendance",
+            "résidus",
+            "postulats"
+          ]
+        }
+      ]
+    }
+  ],
+  "parties": [
+    {
+      "id": "bases",
+      "titre": "Les notions de base",
+      "description": "Le début du glossaire : la démarche, les données, les indices et les graphiques."
+    },
+    {
+      "id": "inference",
+      "titre": "L'inférence statistique",
+      "description": "De l'échantillon à la population : à quoi sert l'inférence, et comment les tests reposent sur des modèles. Les notions arrivent une à une."
+    }
+  ]
+}

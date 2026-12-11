@@ -1,0 +1,75 @@
+<!--
+  Notion « Coder un groupe en 0 et 1 » (troisième notion du chapitre « Le modèle de régression »)
+  Choix de fond :
+    - retour à l'étude des écrans au lit (W.infEtude(0.9), 7,3 h contre 6,4 h). Le groupe devient un nombre, l'indicatrice
+      (déjà vue dans « Coder une variable qualitative »), et le modèle 2 de « Un test compare deux modèles » devient une
+      droite : pente = écart entre les moyennes, ordonnée à l'origine = moyenne du groupe codé 0 ;
+    - « indicatrice » (src/widgets/indicatrice.js) : mêmes poignées que « Une droite qui prédit ». Erreur totale de la
+      meilleure droite 51,5 h² (modèle 2), droite plate 59,6 h² (modèle 1). Codages 0/1, 1/0 et 1/2 : seuls la pente et
+      l'ordonnée à l'origine changent ;
+    - pas de sortie de logiciel ici : elle vient au chapitre « Tous ces tests sont des régressions » ;
+    - « regle-droite » en mode « groupes » : quatre agences et leur règle de loyer, à poser à la main ;
+    - « Juste ou fausse ? » est un « classer » (data-cat : l'indice de la bonne catégorie, data-expl : l'explication).
+  Les questions d'entraînement sont dans contenu/quiz/coder-groupe.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Revenons à l'étude des écrans au lit, avec 20 étudiants sans écran (7,3&nbsp;h de sommeil en moyenne) et 20 qui regardent un écran (6,4&nbsp;h). Dans « Un test compare deux modèles », le modèle 2 prédisait pour chaque étudiant la moyenne de son groupe. Peut-on l'écrire comme une droite, comme pour les heures de sommeil et la note&nbsp;?</p>
+  <p>Une droite a besoin de nombres en abscisse. Or « écran au lit » est une variable qualitative. On lui donne donc un code, 0 pour les étudiants sans écran et 1 pour les autres, comme dans « Coder une variable qualitative ». Ce code s'appelle une <strong>indicatrice</strong>.</p>
+  <p>Chaque point est un étudiant, placé au-dessus du code de son groupe. Attrapez les deux points violets et posez la droite qui se trompe le moins. Essayez ensuite les autres codages.</p>
+  <div data-widget="indicatrice" data-config='{"id": "indicatrice-ecrans"}'></div>
+
+  <p>La meilleure droite passe par les deux moyennes. Ses deux nombres prennent alors un sens très simple.</p>
+  <div class="duo">
+    <div class="carte-def" data-couleur="mode">
+      <h3><span class="pastille"></span>La pente</h3>
+      <p>L'écart entre les moyennes des deux groupes. Quand le code passe de 0 à 1, la prédiction passe de 7,3 à 6,4&nbsp;h, donc la pente vaut −0,9.</p>
+    </div>
+    <div class="carte-def" data-couleur="mode">
+      <h3><span class="pastille"></span>L'ordonnée à l'origine</h3>
+      <p>La moyenne du groupe codé 0. Avec sans écran à 0, elle vaut 7,3&nbsp;h.</p>
+    </div>
+  </div>
+
+  <p>Son erreur totale, 51,5, est celle du modèle 2. Le modèle avec les groupes était donc déjà une droite. Et la droite plate, qui prédit 6,85&nbsp;h pour tous, est le modèle 1. Se demander si les deux groupes diffèrent revient à se demander si la pente est différente de 0. C'est pour cela que le t de Student, celui qui suppose des variances égales dans les deux groupes, est une régression, comme le montrera le chapitre suivant.</p>
+  <p>Le choix du code change les nombres de l'équation, pas les prédictions. Avec les codes inversés, la pente devient +0,9. Avec 1 et 2, l'ordonnée à l'origine vaut 8,2, une valeur qui ne correspond à aucun groupe. Dans tous les cas, la droite passe par les deux moyennes et l'erreur totale reste 51,5. Le codage 0 et 1 est le plus utilisé parce qu'il rend les deux nombres faciles à lire.</p>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+        <div class="variante" data-titre="Poser la droite d'une agence">
+      <p>Quatre agences immobilières résument leurs loyers par une droite avec une indicatrice. Choisissez une agence, lisez sa règle, puis posez sa droite en attrapant les deux points violets, un par groupe. Regardez bien quel groupe est codé 0.</p>
+      <div data-widget="regle-droite" data-config='{"id": "regle-loyers", "mode": "groupes", "regles": [
+        {"qui": "Soleil", "texte": "L’agence Soleil code 1 les appartements avec balcon et 0 les autres. Sa règle est <strong>loyer = 650 + 80 × balcon</strong>.", "origine": 650, "pente": 80, "codes": ["Sans balcon", "Avec balcon"]},
+        {"qui": "Lune", "texte": "L’agence Lune a les mêmes appartements, mais code l’inverse, 0 avec balcon et 1 sans. Sa règle est <strong>loyer = 730 − 80 × code</strong>.", "origine": 730, "pente": -80, "codes": ["Avec balcon", "Sans balcon"]},
+        {"qui": "Nuage", "texte": "L’agence Nuage code 1 les appartements meublés. Sa règle est <strong>loyer = 600 + 150 × meublé</strong>.", "origine": 600, "pente": 150, "codes": ["Vide", "Meublé"]},
+        {"qui": "Étoile", "texte": "Pour ses studios, l’agence Étoile trouve <strong>loyer = 520 + 0 × balcon</strong>.", "origine": 520, "pente": 0, "codes": ["Sans balcon", "Avec balcon"]}]}'></div>
+    </div>
+    <div class="variante" data-titre="Juste ou fausse ?">
+      <p>Pour chaque phrase sur l'indicatrice et le choix du codage, dites si elle est juste ou fausse.</p>
+      <div data-widget="classer" data-config='{"id": "indicatrice-phrases", "categories": ["Juste", "Fausse"], "libelle": "Phrase", "consigne": "Cette phrase est-elle juste ?", "fin": {"parfait": "Parfait, vous savez ce que change le codage, et ce qu’il ne change pas.", "bien": "Très bien. Relisez les explications des phrases ratées. Le codage change les nombres de l’équation, pas les prédictions.", "revoir": "Relisez la fin de « L’essentiel », puis retentez votre chance. Changer de codage déplace les groupes sur l’axe, mais la droite passe toujours par les deux moyennes."}}'>
+        <p class="item" data-cat="1" data-expl="Les prédictions restent les moyennes des groupes, quel que soit le codage. Les erreurs, et donc l'erreur totale, ne changent pas.">Passer de 0 et 1 à 1 et 0 change l'erreur totale de la meilleure droite.</p>
+        <p class="item" data-cat="0" data-expl="Le groupe codé 0 change. La droite va maintenant de 6,4 à 7,3 au lieu de 7,3 à 6,4, et la pente passe de −0,9 à +0,9.">Passer de 0 et 1 à 1 et 0 change le signe de la pente.</p>
+        <p class="item" data-cat="0" data-expl="Une pente de 0 veut dire que la droite prédit la même valeur pour les deux groupes. Leurs moyennes sont donc égales.">Si la pente de la meilleure droite vaut 0, les deux groupes ont la même moyenne.</p>
+        <p class="item" data-cat="1" data-expl="Avec les codes 1 et 2, aucun groupe n'est à 0. L'ordonnée à l'origine prolonge la droite jusqu'à 0 et ne correspond à aucun groupe.">Avec les codes 1 et 2, l'ordonnée à l'origine est la moyenne d'un des deux groupes.</p>
+        <p class="item" data-cat="0" data-expl="La meilleure droite passe par la moyenne de chaque groupe. Elle prédit donc exactement ce que prédisait le modèle avec les groupes.">Avec une indicatrice, la meilleure droite fait les mêmes prédictions que la moyenne de chaque groupe.</p>
+        <p class="item" data-cat="1" data-expl="Avec une seule indicatrice, chaque étudiant vaut 0 ou 1, donc on ne peut distinguer que deux groupes. Pour trois groupes, il faut une indicatrice de plus. Le chapitre suivant le montre.">Avec une seule indicatrice, une droite peut passer par les moyennes de trois groupes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Une agence immobilière résume ses loyers par la règle <strong>loyer = 650 + 80 × balcon</strong>, où balcon vaut 1 si l'appartement en a un, et 0 sinon. Le 650 est le loyer moyen des appartements sans balcon. Le 80 est l'écart moyen de loyer entre les appartements avec balcon et ceux sans balcon. Il ne dit pas qu'ajouter un balcon fait monter le loyer de 80&nbsp;€, car ces appartements diffèrent peut-être aussi par leur taille ou leur quartier.</p>
+  <p>C'est une droite avec une indicatrice. Elle ne dit pas que tous les appartements avec balcon coûtent 730&nbsp;€, seulement que c'est leur loyer moyen.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Pour mettre un groupe dans une droite, on le code par une <strong>indicatrice</strong>, 0 pour un groupe et 1 pour l'autre.</li>
+    <li>La meilleure droite passe alors par les deux moyennes. Sa <strong>pente</strong> est l'écart entre les groupes, son <strong>ordonnée à l'origine</strong> la moyenne du groupe codé 0.</li>
+    <li>Cette droite fait les mêmes prédictions que le modèle avec les groupes, et la droite plate est le modèle sans les groupes.</li>
+    <li>Tester une différence entre deux groupes revient à tester si la pente est différente de 0.</li>
+    <li>Changer le codage change la pente ou l'ordonnée à l'origine, jamais les prédictions ni l'erreur totale.</li>
+  </ul>
+</section>

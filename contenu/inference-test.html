@@ -1,0 +1,144 @@
+<!--
+  Notion « Que fait un test ? » (deuxième notion du chapitre 5, partie « L'inférence statistique »)
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte peut être modifié, mais pas
+  les attributs data-widget et data-config.
+  Choix de fond :
+    - on présente le test par simulation, sans formule : supposer l'hypothèse nulle, voir les écarts que le
+      hasard produit, situer l'écart observé. Le t de Student n'est cité qu'à la fin, comme le calcul qui fait
+      ce raisonnement sans simulation. La régression viendra dans les notions suivantes ;
+    - « hasard » (src/widgets/hasard.js) : étude inventée, 20 étudiants sans écran au lit (7,3 h) et 20 avec
+      (6,4 h), écart 0,9 h. Écart-type des écarts sous H₀ : 0,36 h, donc 95 % des écarts sous 0,7 h environ.
+      p simulée ≈ 0,013 ; t de Student sur les deux groupes : p = 0,019. Avec 0,3 h : p ≈ 0,41 ; avec 1,2 h : p ≈ 0,001 ;
+    - les groupes ne sont pas tirés au hasard (VI invoquée) : un écart significatif ne prouve pas que l'écran
+      cause la perte de sommeil ;
+    - « cent-etudes » (src/widgets/cent-etudes.js) : grille de 100 cases (une par étude), 20, 50 ou 100 étudiants par groupe, taux à 20 par groupe :
+      écart-type 1,14 h. Aucune différence : α. Différence de 0,5 h : 11, 27, 39 % (α = 1, 5, 10 %).
+      Différence de 1 h : 53, 77, 86 % ;
+    - les deux jeux de tri sont des « classer » (data-cat : l'indice de la bonne catégorie, data-expl : l'explication).
+  Les questions d'entraînement sont dans contenu/quiz/inference-test.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Dans <a href="#inference-pourquoi">À quoi sert l'inférence ?</a>, la moyenne d'un échantillon changeait d'un tirage à l'autre. Quand on compare deux groupes, l'écart entre leurs moyennes change donc lui aussi. Un écart observé peut venir d'une vraie différence dans la population, ou du seul hasard du tirage. Un test sert à juger si le hasard seul l'explique facilement.</p>
+  <p>Prenons une étude, aux données inventées. On mesure le sommeil de 20 étudiants qui ne regardent pas d'écran au lit et de 20 étudiants qui en regardent un. Les premiers dorment 7,3&nbsp;h en moyenne, les seconds 6,4&nbsp;h, soit un écart de 0,9&nbsp;h. Pour juger cet écart, un test suit toujours les trois mêmes étapes.</p>
+
+  <div class="trio inf-etapes">
+    <div class="carte-def" data-couleur="mediane">
+      <h3><span class="inf-num">1</span>Supposer que le hasard seul joue</h3>
+      <p>On part de l'idée qu'il n'y a aucune différence dans la population. C'est l'<strong>hypothèse nulle</strong>, notée H₀.</p>
+      <p class="exemple">Avec ou sans écran, les étudiants dorment autant en moyenne.</p>
+    </div>
+    <div class="carte-def" data-couleur="mode">
+      <h3><span class="inf-num">2</span>Voir ce que le hasard produit</h3>
+      <p>On regarde quels écarts apparaissent entre deux groupes de 20 quand H₀ est vraie.</p>
+      <p class="exemple">Dans 95&nbsp;% des cas, l'écart reste sous 0,7&nbsp;h, dans un sens ou dans l'autre.</p>
+    </div>
+    <div class="carte-def" data-couleur="moyenne">
+      <h3><span class="inf-num">3</span>Situer l'écart observé</h3>
+      <p>Si un écart comme celui de l'étude est rare quand H₀ est vraie, on doute de H₀.</p>
+      <p class="exemple">Un écart d'au moins 0,9&nbsp;h n'apparaît qu'une ou deux fois sur cent.</p>
+    </div>
+  </div>
+
+  <p>Ici, on connaît les 5&nbsp;000 étudiants de la notion précédente. On peut donc simuler des études où H₀ est vraie, en tirant les deux groupes de 20 parmi les mêmes étudiants. Chaque point du second graphique est l'écart obtenu dans une de ces études. Comparez-les à l'écart observé.</p>
+  <div data-widget="hasard" data-config='{"id": "hasard-ecrans"}'></div>
+
+  <p>La part des études simulées qui donnent un écart au moins aussi grand que celui de l'étude, dans un sens ou dans l'autre, donne une estimation de la <strong>p-valeur</strong>. Pour un écart de 0,9&nbsp;h, elle vaut environ 0,01 à 0,02. Quand le hasard seul joue, un écart au moins aussi grand n'apparaît qu'une ou deux fois sur cent.</p>
+
+  <div class="duo">
+    <div class="carte-def" data-couleur="ok">
+      <h3><svg class="etat-icone ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.3 3.3L17 9"/></svg>Ce que dit la p-valeur</h3>
+      <p>La probabilité d'obtenir un écart au moins aussi grand que celui observé, si H₀ est vraie et si les conditions du test sont respectées (tirage au hasard, mesures indépendantes). Plus elle est petite, plus l'écart observé serait surprenant sous H₀.</p>
+      <p class="exemple">Avec p = 0,02, sans aucune différence dans la population, 2&nbsp;études sur 100 trouveraient un écart d'au moins 0,9&nbsp;h, dans un sens ou dans l'autre.</p>
+    </div>
+    <div class="carte-def" data-couleur="ko">
+      <h3><svg class="etat-icone ko" viewBox="0 0 24 24" aria-hidden="true"><path class="fond" d="M12 2.8 22.6 20.8H1.4Z"/><path d="M12 9.2v5.2"/><circle cx="12" cy="17.6" r="1.25"/></svg>Ce qu'elle ne dit pas</h3>
+      <p>Ce n'est pas la probabilité que H₀ soit vraie. Elle ne dit pas non plus si l'écart est grand ou important, ni ce qui le cause.</p>
+      <p class="exemple">Ici, les étudiants n'ont pas été répartis au hasard entre les deux groupes. Ceux qui regardent un écran au lit diffèrent peut-être aussi par leur stress ou leurs horaires.</p>
+    </div>
+  </div>
+
+  <p>Pour décider, on fixe avant l'étude un <strong>seuil α</strong>, le plus souvent 5&nbsp;%. Si la p-valeur est inférieure ou égale à α, on rejette H₀ et l'on dit que l'écart est <strong>significatif</strong>. Sinon, on ne rejette pas H₀. Ce n'est pas une preuve qu'il n'y a aucune différence. L'étude n'a simplement pas assez d'éléments pour conclure.</p>
+  <p>Cette façon de faire mélange deux traditions : la p-valeur vient de Fisher, le seuil α fixé d'avance vient de Neyman et Pearson. Les statisticiens discutent encore de ce mélange, mais c'est celui que vous rencontrerez dans les articles.</p>
+  <p>Comme on ne voit jamais la population, une décision peut être fausse, de deux façons.</p>
+
+  <table class="inf-decisions">
+    <caption>Les quatre cas possibles</caption>
+    <thead>
+      <tr><td></td><th scope="col">En réalité, aucune différence<small>H₀ vraie</small></th><th scope="col">En réalité, une vraie différence<small>H₀ fausse</small></th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">On rejette H₀<small>résultat significatif</small></th><td class="ko"><b>Erreur de type I</b><span>On voit une différence qui n'existe pas. Probabilité α.</span></td><td class="ok"><b>Bonne décision</b><span>On détecte la différence.</span></td></tr>
+      <tr><th scope="row">On ne rejette pas H₀<small>résultat non significatif</small></th><td class="ok"><b>Bonne décision</b><span>On ne conclut rien à tort.</span></td><td class="ko"><b>Erreur de type II</b><span>On passe à côté d'une vraie différence. Probabilité β.</span></td></tr>
+    </tbody>
+  </table>
+
+  <p>Avec α = 5&nbsp;%, quand il n'y a aucune différence, une étude sur vingt conclut quand même à une différence. Baisser α réduit ces erreurs de type I, mais rend les vraies différences plus difficiles à détecter, et augmente donc les erreurs de type II. La part des études qui détectent une vraie différence s'appelle la <strong>puissance</strong> du test, et vaut 1&nbsp;−&nbsp;β. Pour l'augmenter sans toucher à α, il faut surtout plus de participants. On vise souvent une puissance d'au moins 80&nbsp;%, une convention, comme les 5&nbsp;% de α.</p>
+  <p>En pratique, on ne simule pas. Un calcul fait ce raisonnement à partir des deux groupes seuls. Pour comparer deux moyennes, c'est le <strong>t de Student</strong>. Sur les données de l'étude, il donne p = 0,02, du même ordre que la simulation. La notion suivante montrera que ce test, comme l'ANOVA, revient à comparer deux façons de prédire les données.</p>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Cent études">
+      <p>Ici, on sait ce qui est vrai dans la population, et l'on lance 100 études d'un coup. Chaque case de la grille est une étude, orange quand elle conclut à une différence, cerclée de rouge quand elle se trompe. On commence dans un monde sans aucune différence. Une fois 500 études lancées, vous pourrez changer le seuil α, la taille de la vraie différence et le nombre d'étudiants par groupe.</p>
+      <div data-widget="cent-etudes" data-config='{"id": "cent-etudes"}'></div>
+    </div>
+    <div class="variante" data-titre="Quelle erreur ?">
+      <p>Dans chaque situation, on sait ce qui est vrai dans la population. Dites si la décision prise est bonne, ou de quelle erreur il s'agit.</p>
+      <div data-widget="classer" data-config='{"id": "test-erreurs", "categories": ["Bonne décision", "Erreur de type I", "Erreur de type II"], "libelle": "Situation", "consigne": "La décision est-elle bonne ?", "fin": {"parfait": "Parfait, vous distinguez les deux sortes d’erreurs.", "bien": "Très bien. Relisez les explications des situations ratées. Demandez-vous d’abord ce qui est vrai, puis ce que l’étude a conclu.", "revoir": "Relisez le tableau des quatre cas, puis retentez votre chance. L’erreur de type I conclut à une différence qui n’existe pas, l’erreur de type II passe à côté d’une différence qui existe."}}'>
+        <p class="item" data-cat="1" data-expl="L'étude a conclu à un effet, alors que le médicament n'en a aucun. Conclure à une différence qui n'existe pas, c'est une erreur de type I.">Un médicament n'a en réalité aucun effet sur l'anxiété. Une étude conclut pourtant qu'il la réduit.</p>
+        <p class="item" data-cat="2" data-expl="L'effet existe, mais l'étude ne l'a pas détecté. Avec 12 personnes, une différence modeste passe facilement inaperçue. C'est une erreur de type II.">Une étude sur 12 personnes ne trouve pas d'effet significatif de la méditation sur le stress. Des études plus grandes montrent ensuite un vrai effet.</p>
+        <p class="item" data-cat="0" data-expl="L'effet existe, et l'étude l'a détecté. La décision est bonne.">Une étude conclut que le café améliore la vigilance, ce que de nombreuses études confirment ensuite.</p>
+        <p class="item" data-cat="0" data-expl="Il n'y a pas de différence, et l'étude ne rejette pas H₀. La décision est bonne.">Deux méthodes de révision donnent en réalité les mêmes résultats, et une étude ne trouve pas de différence entre elles.</p>
+        <p class="item" data-cat="1" data-expl="L'effet publié n'existe pas. Quand un effet n'existe pas, une étude sur vingt conclut quand même à un effet avec α = 5 %, et ce sont souvent celles-là qui se font remarquer. C'est une erreur de type I.">La couleur de la copie ne change en réalité rien aux notes. Une étude publiée annonce pourtant un effet.</p>
+        <p class="item" data-cat="2" data-expl="La différence existe, mais l'étude ne la détecte pas. C'est une erreur de type II. L'auteur ajoute une seconde faute en concluant à l'absence d'effet, car un résultat non significatif ne prouve pas qu'il n'y a aucune différence.">Le sport réduit vraiment la fatigue, mais une petite étude ne trouve pas d'écart significatif. Son auteur conclut qu'il n'y a aucun effet.</p>
+        <p class="item" data-cat="0" data-expl="Les deux groupes viennent de la même population, et p = 0,40 est au-dessus de 5 %, donc on ne rejette pas H₀. La décision est bonne.">Dans une simulation où les deux groupes viennent de la même population, le test donne p = 0,40, avec α = 5&nbsp;%.</p>
+        <p class="item" data-cat="2" data-expl="La différence existe, mais p = 0,30 ne permet pas de rejeter H₀. On passe à côté d'une vraie différence, c'est une erreur de type II.">Dans une simulation où il existe une vraie différence de 0,5&nbsp;h, le test donne p = 0,30, avec α = 5&nbsp;%.</p>
+        <p class="item" data-cat="1" data-expl="Il n'y a aucune différence, mais p = 0,03 est sous 5 %, et l'on rejette H₀ à tort. C'est une erreur de type I, qui arrive dans 5 % des études quand H₀ est vraie.">Dans une simulation où les deux groupes viennent de la même population, le test donne p = 0,03, avec α = 5&nbsp;%.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Que dit la p-valeur ?">
+      <p>Une étude compare deux groupes et trouve p = 0,03. Pour chaque phrase, dites si elle est juste ou fausse.</p>
+      <div data-widget="classer" data-config='{"id": "test-pvaleur", "categories": ["Juste", "Fausse"], "libelle": "Phrase", "consigne": "Cette phrase est-elle juste ?", "fin": {"parfait": "Parfait, vous savez ce que dit une p-valeur, et ce qu’elle ne dit pas.", "bien": "Très bien. Relisez les explications des phrases ratées. La p-valeur se calcule en supposant H₀ vraie, elle ne peut donc pas dire si H₀ est vraie.", "revoir": "Relisez les deux cartes sur la p-valeur, puis retentez votre chance. La p-valeur est la probabilité d’un écart au moins aussi grand, si H₀ est vraie."}}'>
+        <p class="item" data-cat="0" data-expl="C'est la définition. La p-valeur se calcule en supposant qu'il n'y a aucune différence dans la population.">S'il n'y avait aucune différence dans la population, un écart au moins aussi grand apparaîtrait dans environ 3&nbsp;% des études.</p>
+        <p class="item" data-cat="1" data-expl="La p-valeur se calcule en supposant H₀ vraie. Elle ne peut donc pas donner la probabilité que H₀ soit vraie.">Il y a 3&nbsp;% de chances que l'hypothèse nulle soit vraie.</p>
+        <p class="item" data-cat="1" data-expl="C'est la même erreur, dite autrement. La p-valeur ne donne pas la probabilité que l'effet soit réel.">Il y a 97&nbsp;% de chances que la différence soit réelle.</p>
+        <p class="item" data-cat="0" data-expl="0,03 est inférieur à 0,05. On rejette H₀ au seuil de 5 %.">Avec un seuil α de 5&nbsp;%, le résultat est significatif.</p>
+        <p class="item" data-cat="0" data-expl="0,03 est supérieur à 0,01. Au seuil de 1 %, on ne rejette pas H₀.">Avec un seuil α de 1&nbsp;%, on ne rejette pas l'hypothèse nulle.</p>
+        <p class="item" data-cat="1" data-expl="Une petite p-valeur dit que l'écart serait rare sous H₀, pas qu'il est grand. Avec beaucoup de participants, un écart minuscule peut donner une très petite p-valeur.">La différence entre les deux groupes est forcément grande.</p>
+        <p class="item" data-cat="1" data-expl="Une autre étude tirerait d'autres participants. Son écart serait différent, et sa p-valeur aussi, parfois de beaucoup.">Si l'on refait l'étude, on retrouvera p = 0,03.</p>
+        <p class="item" data-cat="1" data-expl="Le hasard seul produit un écart au moins aussi grand dans environ 3 % des études. C'est rare, pas impossible.">L'écart ne peut pas venir du hasard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Un procès suit le même raisonnement qu'un test. L'accusé est présumé innocent, c'est l'hypothèse nulle. Le tribunal ne le condamne que lorsque les preuves sont trop surprenantes pour un innocent, au-delà du doute raisonnable.</p>
+  <table class="es-recap inf-proces">
+    <caption>Du tribunal au test</caption>
+    <thead>
+      <tr><th scope="col">Au tribunal</th><th scope="col">Dans un test</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row" data-lib="Au tribunal">L'accusé est présumé innocent</th><td data-lib="Dans un test">On suppose H₀ vraie, aucune différence</td></tr>
+      <tr><th scope="row" data-lib="Au tribunal">Les preuves rassemblées</th><td data-lib="Dans un test">L'écart observé dans l'étude</td></tr>
+      <tr><th scope="row" data-lib="Au tribunal">Au-delà du doute raisonnable</th><td data-lib="Dans un test">p inférieure ou égale au seuil α</td></tr>
+      <tr><th scope="row" data-lib="Au tribunal">Condamner un innocent</th><td data-lib="Dans un test">Erreur de type I</td></tr>
+      <tr><th scope="row" data-lib="Au tribunal">Acquitter un coupable</th><td data-lib="Dans un test">Erreur de type II</td></tr>
+    </tbody>
+  </table>
+  <p>Exiger des preuves plus solides protège les innocents, mais laisse partir plus de coupables. C'est ce qui se passe quand on baisse α, avec moins d'erreurs de type I et plus d'erreurs de type II.</p>
+  <p>Un acquittement ne prouve pas l'innocence. Il dit seulement que les preuves ne suffisaient pas. De la même façon, un résultat non significatif ne prouve pas qu'il n'y a aucune différence.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Un test part de l'<strong>hypothèse nulle</strong> H₀, selon laquelle il n'y a aucune différence dans la population. Il regarde si l'écart observé serait rare dans ce cas.</li>
+    <li>La <strong>p-valeur</strong> est la probabilité d'obtenir un écart au moins aussi grand que celui observé, si H₀ est vraie et si les conditions du test sont respectées. Ce n'est pas la probabilité que H₀ soit vraie.</li>
+    <li>Si p est inférieure ou égale au seuil α, souvent 5&nbsp;%, le résultat est <strong>significatif</strong> et l'on rejette H₀. Sinon, on ne la rejette pas, ce qui ne prouve pas qu'il n'y a aucune différence.</li>
+    <li>Conclure à une différence qui n'existe pas est une <strong>erreur de type I</strong>. Quand il n'y a aucune différence, elle arrive avec une probabilité α. Passer à côté d'une vraie différence est une <strong>erreur de type II</strong>. Plus de participants la rendent plus rare.</li>
+    <li>Significatif ne veut dire ni important, ni causal. La p-valeur ne dit pas la taille de l'écart. Pour pouvoir parler de cause, il faut au moins avoir manipulé la VI et réparti les participants au hasard entre les groupes. Cela ne suffit pas à lui seul : l'étude doit aussi être bien menée.</li>
+  </ul>
+</section>

@@ -1,0 +1,91 @@
+<!-- Questions d'entraînement de la notion « Mesurer l'erreur » (regression-erreur). Même format que les autres fichiers de quiz. Familles (data-famille) : signe : le signe de l'erreur ; calcul : calculer l'erreur totale ; r2 : lire la part d'erreur supprimée. -->
+<div class="question" data-famille="signe">
+  <p class="enonce">Léa a eu 9 à l'examen et la droite prédisait 7,8. Quelle est son erreur ?</p>
+  <ol class="choix">
+    <li data-correct>+1,2</li>
+    <li>−1,2</li>
+    <li>16,8</li>
+    <li>1,44</li>
+  </ol>
+  <p class="explication">L'erreur est la note réelle moins la note prédite : 9 − 7,8 = +1,2. Elle est positive parce que Léa a fait mieux que prévu.</p>
+  <div class="rappel">
+    <p>L'erreur d'un individu est sa valeur réelle moins la valeur prédite.</p>
+    <p class="exemple">Un étudiant qui a eu 6 alors que la droite prédisait 8 a une erreur de −2.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="calcul">
+  <p class="enonce">Trois étudiants ont des erreurs de 1, 2 et −3. Quelle est l'erreur totale ?</p>
+  <ol class="choix">
+    <li data-correct>14</li>
+    <li>0</li>
+    <li>6</li>
+    <li>36</li>
+  </ol>
+  <p class="explication">On élève chaque erreur au carré puis on additionne : 1 + 4 + 9 = 14. La somme simple des erreurs vaudrait 0, ce qui cacherait leur taille.</p>
+  <div class="rappel">
+    <p>L'erreur totale additionne les carrés des erreurs.</p>
+    <p class="exemple">Avec des erreurs de 2 et −2, l'erreur totale est 4 + 4 = 8, pas 0.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="calcul">
+  <p class="enonce">Pour quatre étudiants, la droite A se trompe de 1 point pour chacun. La droite B est exacte pour trois d'entre eux, mais se trompe de 4 points pour le dernier. Laquelle a la plus petite erreur totale ?</p>
+  <ol class="choix">
+    <li data-correct>La droite A, avec 4 contre 16</li>
+    <li>La droite B, car elle est exacte pour trois étudiants sur quatre</li>
+    <li>Les deux, car chacune se trompe de 4 points en tout</li>
+    <li>On ne peut pas le savoir sans connaître la pente</li>
+  </ol>
+  <p class="explication">On additionne les carrés. Pour A, 1 + 1 + 1 + 1 = 4. Pour B, 0 + 0 + 0 + 16 = 16. Une seule grosse erreur coûte plus que plusieurs petites.</p>
+  <div class="rappel">
+    <p>Le carré rend toutes les erreurs positives et accentue les grosses.</p>
+    <p class="exemple">Une erreur de 6 compte 36, soit 9 fois plus qu'une erreur de 2 qui compte 4.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="r2">
+  <p class="enonce">La droite plate a une erreur totale de 100 et votre droite de 60. Quelle part de l'erreur supprimez-vous ?</p>
+  <ol class="choix">
+    <li data-correct>40 %</li>
+    <li>60 %</li>
+    <li>160 %</li>
+    <li>6 %</li>
+  </ol>
+  <p class="explication">On supprime 100 − 60 = 40, soit 40 % des 100 de la droite plate. C'est le R².</p>
+  <div class="rappel">
+    <p>Le R² est la part de l'erreur de la droite plate que la droite supprime.</p>
+    <p class="exemple">Si l'erreur tombait à 25, on supprimerait 75 % de l'erreur.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="r2">
+  <p class="enonce">Un R² de 0,44 pour le sommeil et la note à l'examen veut dire que…</p>
+  <ol class="choix">
+    <li data-correct>44 % de la variabilité des notes est liée au sommeil</li>
+    <li>44 % des étudiants sont bien prédits</li>
+    <li>Chaque heure de sommeil rapporte 0,44 point</li>
+    <li>La droite se trompe de 44 % en moyenne</li>
+  </ol>
+  <p class="explication">Le R² est la part de la variabilité des notes que la droite supprime. Les 56 % restants viennent d'autres facteurs, du hasard et des erreurs de mesure. Cela ne dit pas que le sommeil est la cause des notes.</p>
+  <div class="rappel">
+    <p>Le R² se lit comme la part de la variabilité liée à la variable, pas comme un taux de bonnes prédictions.</p>
+    <p class="exemple">Un R² de 0,44 signifie que l'erreur de la droite plate baisse de 44 % quand on tient compte du sommeil.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="r2">
+  <p class="enonce">L'erreur totale de votre droite est de 120, celle de la droite plate de 100. Que conclure ?</p>
+  <ol class="choix">
+    <li data-correct>Votre droite fait pire que de prédire la moyenne</li>
+    <li>Votre droite explique 20 % de la variabilité</li>
+    <li>Les deux droites sont aussi bonnes l'une que l'autre</li>
+    <li>Il y a une erreur de calcul, c'est impossible</li>
+  </ol>
+  <p class="explication">Une droite posée à la main peut avoir une pente mal choisie et se tromper plus que la moyenne. La droite au plus près, elle, ne fait jamais pire.</p>
+  <div class="rappel">
+    <p>Une droite est bonne si son erreur totale est plus petite que celle de la droite plate.</p>
+    <p class="exemple">Une droite très inclinée dans le mauvais sens peut avoir une erreur totale deux fois plus grande que la moyenne.</p>
+  </div>
+</div>
+

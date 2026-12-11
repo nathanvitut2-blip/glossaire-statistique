@@ -1,0 +1,79 @@
+<!--
+  Notion « Moyenne, médiane et mode »
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte peut être modifié, mais pas
+  les attributs data-widget et data-config.
+  « serie-points » (activité « Quelques notes », dans « L'essentiel ») : les notes de départ (valeurs) et les séries d'exemple
+  (exemples, avec leur nom lib) se règlent dans data-config. Ses messages et ses défis se modifient dans
+  src/widgets/serie-points.js.
+  « distribution » (activité « Une grande série de temps de réaction ») : temps simulés réglés par mu,
+  sigma et asymetrie (en ms), bornes de l'axe min et max, tailles proposées, valeurLente. Les temps plus
+  longs que max ne sont pas dessinés, mais comptent dans la moyenne et la médiane. Ses messages se
+  modifient dans src/widgets/distribution.js.
+  « classer » (activité « Quel indice choisir ? ») : six situations, data-cat 0 moyenne, 1 médiane, 2 mode.
+  « salaires » (Dans la vie de tous les jours) : les neuf salaires et la plage du curseur sont dans
+  src/widgets/salaires.js.
+  Les questions d'entraînement de la notion sont dans contenu/quiz/moyenne-mediane-mode.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Dans <a href="#echelles">Types de variables et échelles de mesure</a>, on a vu que le type d'une variable décide de ce que l'on peut calculer. Pour décrire une série de valeurs, on cherche d'abord la valeur « typique » autour de laquelle elles se regroupent. C'est ce qu'on appelle la <strong>tendance centrale</strong>. Il existe trois façons courantes de la décrire.</p>
+  <div class="trio">
+    <div class="carte-def" data-couleur="moyenne">
+      <h3><span class="pastille"></span>La moyenne</h3>
+      <p>La somme des valeurs divisée par le nombre de valeurs.</p>
+      <p class="exemple">Pour les notes 10, 12, 13, 15 et 20, on obtient<br>(10 + 12 + 13 + 15 + 20) ÷ 5 = <strong>14</strong>.</p>
+    </div>
+    <div class="carte-def" data-couleur="mediane">
+      <h3><span class="pastille"></span>La médiane</h3>
+      <p>La valeur du milieu quand on range les valeurs dans l'ordre croissant. La moitié des valeurs est en dessous, l'autre moitié au-dessus.</p>
+      <p class="exemple">Dans 10, 12, <strong>13</strong>, 15, 20, la médiane est 13.<br>Avec un nombre pair de valeurs, on fait la moyenne des deux valeurs centrales. Pour 10, 12, 13, 15, on obtient (12 + 13) ÷ 2 = <strong>12,5</strong>.</p>
+    </div>
+    <div class="carte-def" data-couleur="mode">
+      <h3><span class="pastille"></span>Le mode</h3>
+      <p>La valeur qui revient le plus souvent.</p>
+      <p class="exemple">Dans 10, <strong>12, 12</strong>, 15, 20, le mode est 12.<br>Une série peut avoir un seul mode (unimodale), deux modes (bimodale) ou davantage (multimodale). Elle n'a pas de mode si toutes ses valeurs sont différentes, puisqu'aucune ne revient plus souvent qu'une autre.</p>
+    </div>
+  </div>
+
+  <p>Chaque point représente la note d'un étudiant sur 20. Déplacez les points, ajoutez-en, retirez-en, et regardez comment réagissent les trois indices. Essayez par exemple d'ajouter une seule note très basse.</p>
+  <div data-widget="serie-points" data-config='{"id": "tendance-centrale", "min": 0, "max": 20, "pas": 1, "nom": "note", "nomPluriel": "notes", "titre": "Notes sur 20", "valeurs": [10, 12, 13, 15, 20], "exemples": [{"lib": "Notes du glossaire", "valeurs": [10, 12, 13, 15, 20]}, {"lib": "Nombre pair de notes", "valeurs": [10, 12, 13, 15]}, {"lib": "Une note très basse", "valeurs": [0, 12, 13, 14, 15, 20]}, {"lib": "Deux modes", "valeurs": [8, 10, 10, 12, 14, 14, 17]}], "hasard": true}'></div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Quel indice choisir ?">
+      <p>Pour chaque situation, choisissez l'indice qui répond à la question posée.</p>
+      <div data-widget="classer" data-config='{"id": "quel-indice", "categories": ["La moyenne", "La médiane", "Le mode"], "libelle": "Situation", "consigne": "Quel indice faut-il choisir ?", "fin": {"parfait": "Parfait, vous choisissez à chaque fois l’indice qui répond à la question posée.", "bien": "Très bien. Relisez les explications des situations ratées. Demandez-vous d’abord si la variable est nominale, ordinale ou quantitative, puis s’il y a des valeurs extrêmes.", "revoir": "Relisez la partie « L’essentiel », puis retentez votre chance. Une variable nominale n’accepte que le mode, une variable ordinale accepte aussi la médiane, et les valeurs extrêmes faussent la moyenne."}}'>
+        <p class="item" data-cat="1" data-expl="Quelques valeurs extrêmes tirent la moyenne vers le haut. La médiane, elle, ne dépend que du salaire du milieu et décrit mieux le salaire typique.">Les salaires d'un pays, où quelques personnes gagnent des millions.</p>
+        <p class="item" data-cat="0" data-expl="Aucune valeur extrême ne fausse la série. La médiane donnerait presque la même valeur, mais la moyenne utilise toutes les notes.">Le niveau de 40 notes de partiel réparties régulièrement, sans valeur extrême, avec un indice qui tient compte de chaque note.</p>
+        <p class="item" data-cat="2" data-expl="La couleur des yeux est une variable nominale. On ne peut ni la ranger ni en faire une moyenne, il reste le mode.">La couleur des yeux la plus fréquente dans une promo.</p>
+        <p class="item" data-cat="0" data-expl="Le total se retrouve en multipliant la moyenne par le nombre d'étudiants, 120 dans cet exemple. La médiane ne permet pas ce calcul.">Une enseignante veut un indice qui lui permette de retrouver le total des heures d'étude par semaine de ses 120 étudiants.</p>
+        <p class="item" data-cat="1" data-expl="La satisfaction est une variable ordinale. La médiane tient compte de l'ordre des niveaux, le mode non, et une moyenne de « faible », « moyen » et « élevé » n'aurait pas de sens.">La satisfaction (faible, moyen, élevé) d'un groupe, avec un indice qui tienne compte de l'ordre des niveaux.</p>
+        <p class="item" data-cat="2" data-expl="Le magasin cherche la pointure qui se vend le plus souvent, c'est-à-dire la valeur la plus fréquente. C'est le mode.">La pointure qu'un magasin doit commander en plus grand nombre.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Une grande série de temps de réaction">
+      <p>Voici les temps de réaction de participants à une tâche d'attention, comme dans l'étude sur la musique du glossaire. Ces temps sont presque toujours étalés vers la droite, parce qu'on ne peut pas répondre beaucoup plus vite que la plupart des gens, alors qu'on peut être beaucoup plus lent. Faites varier l'asymétrie et regardez où se place la moyenne par rapport à la médiane.</p>
+      <p>Avec des temps en millisecondes, presque toutes les valeurs sont différentes. On repère alors le mode grâce à la barre la plus haute, qui correspond à la tranche de temps la plus fréquente.</p>
+      <div data-widget="distribution" data-config='{"id": "temps-reaction", "min": 200, "max": 1500, "classe": 20, "mu": 420, "sigma": 45, "asymetrie": 120, "asymetrieMax": 300, "tailles": [50, 500, 5000], "n": 500, "valeurLente": 1450}'></div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Imaginez une petite entreprise de dix personnes. Neuf salariés gagnent entre 1 700 € et 2 500 € par mois. La dixième personne, la dirigeante, gagne beaucoup plus. Faites varier son salaire.</p>
+  <div data-widget="salaires"></div>
+  <p>Une seule valeur très élevée suffit à tirer la moyenne vers le haut, alors que la médiane ne bouge pas. C'est pour cette raison qu'on parle souvent de salaire <strong>médian</strong> quand on décrit les revenus d'une population.</p>
+  <p>Le mode sert souvent sans qu'on y pense. Un magasin de chaussures commande davantage la pointure qui se vend le plus.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>La <strong>moyenne</strong> utilise toutes les valeurs, mais une seule valeur extrême peut la déplacer beaucoup.</li>
+    <li>La <strong>médiane</strong> résiste aux valeurs extrêmes. Elle ne dépend que de la valeur du milieu, et une valeur extrême n'y compte que par sa place, pas par sa grandeur.</li>
+    <li>Quand une série s'étire vers la droite, comme des temps de réaction, les valeurs les plus grandes tirent la moyenne vers elles. La moyenne passe alors en général au-dessus de la médiane.</li>
+    <li>Le <strong>mode</strong> indique la valeur la plus fréquente. C'est le seul indice possible pour une variable nominale. Pour une variable ordinale, on peut aussi prendre la médiane.</li>
+    <li>Deux séries peuvent avoir la même moyenne et être très différentes. Il faut donc aussi regarder comment les valeurs se dispersent.</li>
+  </ul>
+</section>

@@ -1,0 +1,127 @@
+<!--
+  Notion « Graphiques pour les variables qualitatives » (deuxième notion du chapitre 4)
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte peut être modifié, de même
+  que les catégories et les effectifs écrits dans data-config (entre crochets, dans le même ordre).
+  Dans data-config, n'utilisez jamais d'apostrophe droite ' : écrivez ’ à la place.
+  Choix de fond, les mêmes partout (graphiques, activités, questions d'entraînement) :
+    - « effectif » désigne un nombre de personnes, « proportion » (ou fréquence) l'effectif divisé par le
+      total ; un pourcentage est une proportion multipliée par 100 ;
+    - les pourcentages ont une décimale au plus (26,7 %) ; si, arrondis, ils ne font pas exactement
+      100 %, le graphique le dit au lieu de corriger un nombre ;
+    - l'angle d'une part de camembert vaut sa proportion × 360° ; un camembert suppose que chaque
+      personne soit dans une seule catégorie ;
+    - les barres sont séparées, et l'axe d'un diagramme en barres part de 0 ;
+    - pas de test ni d'inférence : on décrit les données, on ne conclut rien sur une population.
+  Couleurs : une couleur par catégorie, la même dans toute la page (src/widgets/06-qualitatives.js) ;
+  les niveaux de concentration vont du violet pâle au violet soutenu.
+  Tous les chiffres sont inventés pour l'exemple (le glossaire ne donne pas d'effectifs par catégorie).
+  Dans « L'essentiel », deux éléments à toucher :
+    - « jetons-barres » : les réponses d'un groupe de TD de 30 étudiants (categories, effectifs, et courts,
+      le nom écrit sur un jeton trop étroit). Un paragraphe data-cas par étape ; dans « pourcentages »,
+      {n}, {total} et {pct} sont remplacés par l'effectif, le total et le pourcentage de la plus grande
+      catégorie ;
+    - « barres-secteurs » : les réponses de la promo, 200 étudiants. La dernière catégorie (« Autre »)
+      regroupe les plus rares quand on réduit le nombre de parts ; "parts" est le nombre de parts à
+      l'ouverture. {k} est le nombre de parts ; dans « lecture » et « angle », {nom}, {n}, {total},
+      {pct} et {angle} décrivent la part touchée.
+  Dans « À vous de manipuler », trois activités :
+    - « Remettez les barres dans l'ordre » : "niveaux" dans le bon ordre, du plus bas au plus haut, et
+      les effectifs de chaque groupe dans ce même ordre ; les deux groupes font 30 participants ;
+    - « Effectifs ou pourcentages ? » : deux filières de 300 et 80 étudiants. "cible" est le numéro (à
+      partir de 0) de la catégorie sur laquelle porte la question. Les mots entre accolades sont
+      remplacés par les valeurs (voir src/widgets/effectifs-pourcentages.js) ;
+    - « À l'œil » : quatre séries de pourcentages qui font chacune 100, avec une seule plus grande part.
+  Dans « Dans la vie de tous les jours », un sondage à plusieurs réponses possibles sur 200 étudiants.
+  Le dernier paragraphe cite des nombres calculés à partir de ces effectifs (454 réponses en tout, et
+  156 ÷ 454 ≈ 34 % pour Instagram) : si vous changez les effectifs, recalculez-les.
+  Les questions d'entraînement de la notion sont dans contenu/quiz/graphiques-qualitatives.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Une variable qualitative range chaque personne dans une catégorie. Pour la représenter, on compte les personnes de chaque catégorie, ce qu'on appelle l'<strong>effectif</strong>.</p>
+  <p>Un groupe de TD de 30&nbsp;étudiants a répondu à la question « Comment venez-vous à la fac ? » (réponses inventées pour l'exemple). Rangez leurs réponses.</p>
+
+  <div data-widget="jetons-barres" data-config='{"id": "transport-td", "question": "Comment venez-vous à la fac ?", "unite": "étudiants", "categories": ["À pied", "Tram", "Vélo", "Bus", "Voiture"], "courts": ["Pied", "Tram", "Vélo", "Bus", "Auto"], "effectifs": [7, 9, 4, 8, 2]}'>
+    <p data-cas="depart">Chaque jeton est la réponse d'un étudiant. En vrac, impossible de voir quel moyen de transport l'emporte.</p>
+    <p data-cas="ranges">Chaque pile réunit les étudiants d'une même catégorie. Sa hauteur est l'effectif, que l'on lit sur l'axe.</p>
+    <p data-cas="barres">Chaque pile est devenue une barre. Les barres restent séparées, car les catégories sont distinctes les unes des autres.</p>
+    <p data-cas="pourcentages">Les barres n'ont pas bougé, seuls l'axe et les nombres au-dessus des barres ont changé. Pour la plus haute, {n}&nbsp;étudiants sur {total}, c'est {pct}.</p>
+    <p data-cas="effectifs">Chaque barre compte de nouveau des étudiants.</p>
+    <p data-cas="tri">Pour une variable nominale, l'ordre des catégories est libre. Triées, les barres se comparent plus facilement.</p>
+    <p data-cas="questionnaire">Les barres reprennent l'ordre du questionnaire, tout aussi permis.</p>
+    <p data-cas="total">Avec {total}&nbsp;réponses, {categorie} est en tête avec {n}&nbsp;réponses, soit {pct}. Un pourcentage dépend du total : ajouter des étudiants dans une autre catégorie le fait baisser, même si son effectif ne change pas.</p>
+  </div>
+
+  <p>Divisé par le total, un effectif devient une <strong>proportion</strong>, aussi appelée fréquence. Ensemble, les proportions de toutes les catégories font 100&nbsp;%. Une fois arrondies, elles peuvent faire un peu plus ou un peu moins, comme 33 + 33 + 33 = 99&nbsp;% pour trois tiers. On signale alors l'arrondi, sans changer aucune valeur.</p>
+  <p>Le diagramme en secteurs, ou « camembert », partage un cercle entre les catégories. Voici les réponses de toute la promo, 200&nbsp;étudiants (chiffres inventés).</p>
+
+  <div data-widget="barres-secteurs" data-config='{"id": "transport-promo", "unite": "étudiants", "categories": ["À pied", "Tram", "Vélo", "Bus", "Voiture", "Train", "Trottinette", "Covoiturage", "Autre"], "effectifs": [34, 52, 24, 46, 18, 12, 8, 4, 2], "parts": 5}'>
+    <p data-cas="depart">Le tram et le bus font presque jeu égal. Voyez lequel l'emporte sur les barres, puis sur les secteurs.</p>
+    <p data-cas="barres">Sur les barres, alignées sur un même axe, on voit tout de suite que le tram dépasse le bus, même de peu.</p>
+    <p data-cas="secteurs">Le cercle entier vaut 100&nbsp;%, et chaque catégorie en reçoit sa part. Départager le tram et le bus demande maintenant de comparer deux angles, ce qui est bien plus difficile.</p>
+    <p data-cas="parts-barres">Avec {k}&nbsp;catégories, chacune garde sa ligne et se lit sans peine.</p>
+    <p data-cas="parts-secteurs">Avec {k}&nbsp;parts, le camembert reste lisible.</p>
+    <p data-cas="trop-secteurs">Avec {k}&nbsp;parts, les plus petites deviennent de fines lamelles et les noms se bousculent. Les barres, elles, restent lisibles.</p>
+    <p data-cas="lecture"><strong>{nom}</strong>, {n}&nbsp;étudiants sur {total}, soit {pct}.</p>
+    <p data-cas="angle">Sur le cercle, {pct} × 360° = {angle}.</p>
+  </div>
+
+  <p>Les secteurs conviennent quand il y a peu de catégories et que l'on veut montrer la part de chacune dans le tout. Sinon, préférez les barres, car l'œil compare mieux des longueurs alignées que des angles.</p>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Remettez les barres dans l'ordre">
+      <p class="gq-intro">Trente participants ont écouté de la musique classique pendant la tâche d'attention, puis ont évalué leur concentration (effectifs inventés pour l'exemple). Le logiciel a rangé les niveaux par ordre alphabétique.</p>
+      <div data-widget="barres-ordre" data-config='{"id": "concentration", "niveaux": ["faible", "assez faible", "moyenne", "élevée", "très élevée"], "groupe": "Musique classique", "effectifs": [1, 3, 6, 9, 11], "unite": "participants", "comparaison": {"groupe": "Musique rock", "bouton": "Comparer avec le rock", "effectifs": [8, 10, 7, 4, 1]}}'>
+        <p data-cas="depart">Faites glisser chaque barre à sa place. Au clavier, choisissez une barre avec Tab, puis déplacez-la avec les flèches.</p>
+        <p data-cas="ordre">Dans l'ordre, les barres forment un escalier qui monte vers « très élevée ». L'ordre alphabétique cachait cette progression.</p>
+        <p data-cas="inverse">C'est bien l'ordre des niveaux, de « très élevée » à « faible ». On le lit plus souvent dans l'autre sens, du plus bas au plus haut.</p>
+        <p data-cas="comparer">Avec le rock, la tendance s'inverse, et les réponses se regroupent du côté de « faible » et « assez faible ». Les deux groupes comptent 30&nbsp;participants, leurs effectifs se comparent donc directement.</p>
+        <p data-cas="deplace">« {niveau} » en position {position} sur {k}.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Effectifs ou pourcentages ?">
+      <p class="gq-intro">Deux filières ont répondu à la même question, 300&nbsp;étudiants en psychologie et 80 en sociologie (chiffres inventés pour l'exemple).</p>
+      <div data-widget="effectifs-pourcentages" data-config='{"id": "jobs", "question": "Avez-vous un job étudiant ?", "categories": ["Non", "Moins de 10&nbsp;h par semaine", "10&nbsp;h ou plus par semaine"], "groupes": ["Psychologie", "Sociologie"], "courts": ["Psycho", "Socio"], "effectifs": [[180, 75, 45], [36, 24, 20]], "cible": 2}'>
+        <p data-cas="question">Dans quelle filière les étudiants ont-ils le plus souvent un job de 10&nbsp;h ou plus par semaine ?</p>
+        <p data-cas="juste">Un job de 10&nbsp;h ou plus concerne {pPetit} des étudiants en {petit}, contre {pGrand} en {grand}. En effectifs, la {petit} paraissait pourtant en retrait.</p>
+        <p data-cas="faux">En nombre, oui, {nGrand} contre {nPetit}, mais la {grand} compte {rapport} plus d'étudiants. Passez en pourcentages pour comparer.</p>
+        <p data-cas="effectifs">En effectifs, la {grand} domine partout, simplement parce qu'elle compte plus d'étudiants.</p>
+        <p data-cas="pourcentages">Chaque filière est ramenée à 100. Un job de 10&nbsp;h ou plus concerne {pPetit} des étudiants en {petit}, contre {pGrand} en {grand}.</p>
+        <p data-cas="taille">La filière {grand} compte maintenant {tGrand}&nbsp;étudiants et la filière {petit} {tPetit}. Un job de 10&nbsp;h ou plus concerne {nPetit} étudiants en {petit} et {nGrand} en {grand}, soit {pPetit} et {pGrand}. La taille du groupe a changé, pas la comparaison en pourcentages.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="À l'œil">
+      <p class="gq-intro">Huit graphiques vont s'afficher, tantôt en secteurs, tantôt en barres. Les séries sont inventées, et chacune passe une fois sous chaque forme.</p>
+      <div data-widget="a-l-oeil" data-config='{"id": "a-l-oeil", "series": [[27, 24, 20, 17, 12], [25, 22, 21, 18, 14], [30, 27, 19, 14, 10], [24, 22, 20, 19, 15]]}'>
+        <p data-cas="consigne">Touchez la plus grande part, le plus vite possible.</p>
+        <p data-cas="juste">Bien vu. {lettre} fait {v}, contre {v2} pour {lettre2}.</p>
+        <p data-cas="faux">Raté, la plus grande était {lettre}, avec {v} contre {v2} pour {lettre2}.</p>
+        <p data-cas="fin-secteurs">Vous avez fait plus d'erreurs sur les secteurs. Comparer des angles est plus difficile que comparer des longueurs alignées sur un même axe.</p>
+        <p data-cas="fin-lent">Même score, mais il vous a fallu plus de temps sur les secteurs. Comparer des angles demande plus d'effort que comparer des longueurs alignées.</p>
+        <p data-cas="fin-oeil">Vous avez l'œil ! En général, on compare pourtant moins bien des angles que des longueurs alignées sur un même axe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Le BDE de votre fac demande « Quels réseaux sociaux utilisez-vous ? », avec plusieurs réponses possibles (chiffres inventés pour l'exemple). Mettez les résultats en secteurs.</p>
+  <div data-widget="plusieurs-reponses" data-config='{"id": "reseaux", "question": "Quels réseaux sociaux utilisez-vous ?", "unite": "étudiants", "total": 200, "categories": ["Instagram", "Snapchat", "TikTok", "Facebook", "LinkedIn"], "effectifs": [156, 128, 110, 42, 18]}'>
+    <p data-cas="barres">Chaque barre se lit sur les {total}&nbsp;étudiants. Ensemble, elles font {somme}, car chacun pouvait cocher plusieurs réseaux.</p>
+    <p data-cas="secteurs">Il faudrait {tours} de cercle pour placer {somme}. Un camembert ne marche que si chaque étudiant tombe dans une seule part.</p>
+  </div>
+  <p>Un tableur dessinera pourtant ce camembert sans broncher. Il partagera le cercle entre les 454&nbsp;réponses, et Instagram n'y fera plus qu'environ 34&nbsp;%, alors que 78&nbsp;% des étudiants l'utilisent.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Pour une variable qualitative, on représente l'<strong>effectif</strong> de chaque catégorie ou sa <strong>proportion</strong>, l'effectif divisé par le total.</li>
+    <li>Dans un <strong>diagramme en barres</strong>, les barres sont séparées. Leur ordre est libre pour une variable nominale, et suit l'ordre des catégories pour une variable ordinale (barres ordonnées).</li>
+    <li>Pour comparer des groupes de tailles différentes, on compare des proportions, pas des effectifs.</li>
+    <li>Dans un <strong>diagramme en secteurs</strong>, les parts font 100&nbsp;% et chacune a pour angle sa proportion × 360°. Chaque personne doit donc être dans une seule catégorie.</li>
+    <li>Les secteurs conviennent pour montrer la part de quelques catégories dans le tout. Pour comparer des catégories entre elles, les barres sont plus sûres.</li>
+  </ul>
+</section>

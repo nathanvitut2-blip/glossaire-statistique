@@ -1,0 +1,84 @@
+<!--
+  Notion « Variance et écart-type »
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte peut être modifié, mais pas
+  les attributs data-widget et data-config.
+  Règle de calcul, la même partout (graphiques, activités, questions d'entraînement) : on divise par le
+  nombre de valeurs n, comme dans le glossaire. Une phrase de « L'essentiel » prévient qu'Excel et jamovi
+  divisent par n − 1 (expliqué dans le chapitre « Comparer des modèles »).
+  Couleurs : la moyenne en orange (comme dans « Moyenne, médiane et mode »), l'écart-type et la variance
+  en violet, l'écart interquartile en bleu (comme dans « Étendue, quartiles et écart interquartile »).
+  Dans « L'essentiel », deux éléments à toucher :
+    - « carres » : les heures de sommeil de 6 étudiants, en cinq étapes (moyenne, écarts, carrés,
+      variance, écart-type). Chaque <p data-etape> est le texte d'une étape. Son data-titre est le nom de
+      l'étape, son data-bouton le texte du bouton qui mène à l'étape suivante. Les mots entre accolades
+      ({n}, {moyenne}, {variance}, {ecartType}, {bas}, {haut}, {dedans}, {ecartMax}, {carreMax}) sont
+      remplacés par les valeurs de la série : gardez-les tels quels. Si vous changez les valeurs,
+      gardez une moyenne entière ;
+    - « ecart-iqr » : les notes de « Étendue, quartiles et écart interquartile », à faire glisser. Les paragraphes data-cas sont
+      les messages montrés après chaque geste, selon l'indice qui a changé ({etAvant}, {et}, {iqrAvant},
+      {iqr} sont remplacés par les valeurs).
+  Dans « À vous de manipuler », l'activité « Calculez vous-même » tire ses séries au hasard ; ses
+  situations et ses messages se modifient dans src/widgets/calcul-variance.js. Les séries de « Estimez
+  l'écart-type » se modifient dans src/widgets/estime-ecart.js, ses trois messages ici ({vrai} et
+  {estime} sont remplacés par les valeurs).
+  Dans « Dans la vie de tous les jours », les notes des deux amphis sont inventées. Elles sont dans
+  src/widgets/amphis.js, calculées pour donner une moyenne de 11 et un écart-type de 1,5 et de 4.
+  Les questions d'entraînement de la notion sont dans contenu/quiz/variance-ecart-type.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>L'écart interquartile ne mesure que l'étalement de la moitié centrale des valeurs. La <strong>variance</strong> et l'<strong>écart-type</strong> tiennent compte de toutes, en mesurant à quel point elles s'éloignent de la moyenne.</p>
+
+  <div data-widget="carres" data-config='{"id": "carres", "valeurs": [4, 6, 6, 7, 9, 10], "unite": "h"}'>
+    <p data-etape="1" data-titre="La moyenne" data-bouton="Mesurer les écarts">La veille d'un partiel, {n}&nbsp;étudiants ont noté leurs heures de sommeil. Ils ont dormi {moyenne}&nbsp;heures en moyenne.</p>
+    <p data-etape="2" data-titre="Les écarts" data-bouton="Mettre au carré">Chaque nuit s'écarte de la moyenne, vers le haut ou vers le bas. Ces écarts s'annulent toujours, et leur moyenne vaut 0. Elle ne dit donc rien de la dispersion.</p>
+    <p data-etape="3" data-titre="Les carrés" data-bouton="Faire la moyenne des carrés">Mis au carré, un écart perd son signe. Chaque écart devient le côté d'un carré, et l'écart de {ecartMax}&nbsp;heures donne un carré d'aire {carreMax}.</p>
+    <p data-etape="4" data-titre="La variance" data-bouton="Prendre le côté">La <strong>variance</strong> est la moyenne de ces carrés, ici {variance}. Elle se compte en heures au carré, une unité qui ne parle à personne.</p>
+    <p data-etape="5" data-titre="L'écart-type" data-bouton="Recommencer">L'<strong>écart-type</strong> est le côté de ce carré moyen, {ecartType}&nbsp;heures. On retrouve l'unité de départ, et on peut le lire sur l'axe. Ici, {dedans}&nbsp;nuits sur {n} sont entre {bas} et {haut}&nbsp;heures.</p>
+  </div>
+
+  <p>Attention, Excel (fonctions ECARTYPE et VAR) et jamovi divisent par le nombre de valeurs moins un, n&nbsp;−&nbsp;1. Leur variance et leur écart-type sont donc un peu plus grands que ceux de cette page, surtout quand il y a peu de valeurs. Pour retrouver le calcul d'ici dans Excel, il faut la fonction ECARTYPE.PEARSON. Vous verrez pourquoi les logiciels retirent ce 1 dans le chapitre « Comparer des modèles ».</p>
+  <p>Reprenez les notes de la notion <a href="#etendue-quartiles">Étendue, quartiles et écart interquartile</a>. Faites glisser la plus basse jusqu'à 0, puis une note du milieu.</p>
+
+  <div data-widget="ecart-iqr" data-config='{"id": "ecart-iqr", "valeurs": [14, 9, 19, 6, 12, 20, 11, 17, 8, 15, 12, 19]}'>
+    <p data-cas="monte">L'écart-type grimpe de {etAvant} à {et}&nbsp;points, mais l'écart interquartile ne bouge pas.</p>
+    <p data-cas="baisse">L'écart-type baisse de {etAvant} à {et}&nbsp;points, mais l'écart interquartile ne bouge pas.</p>
+    <p data-cas="iqr">L'écart interquartile passe de {iqrAvant} à {iqr}&nbsp;points, mais l'écart-type ne bouge pas.</p>
+    <p data-cas="deux">L'écart-type passe de {etAvant} à {et}&nbsp;points, et l'écart interquartile de {iqrAvant} à {iqr}.</p>
+    <p data-cas="aucun">Ni l'écart-type ni l'écart interquartile ne bougent.</p>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Calculez vous-même">
+      <p>Calculez la variance et l'écart-type de cette petite série, en divisant par le nombre de valeurs. Une calculatrice suffit pour la racine carrée.</p>
+      <div data-widget="calcul-variance" data-config='{"id": "calcul-variance"}'></div>
+    </div>
+    <div class="variante" data-titre="Estimez l'écart-type">
+      <p>Réglez la bande à l'œil, pour qu'elle aille d'un écart-type sous la moyenne à un écart-type au-dessus. Puis révélez la vraie valeur. Les séries sont inventées.</p>
+      <div data-widget="estime-ecart" data-config='{"id": "estime"}'>
+        <p data-cas="proche">Bien vu. L'écart-type vaut {vrai}, et vous aviez proposé {estime}.</p>
+        <p data-cas="large">L'écart-type vaut {vrai}, moins que vos {estime}. La bande ne contient pas tous les points, seulement une bonne partie.</p>
+        <p data-cas="etroite">L'écart-type vaut {vrai}, plus que vos {estime}. Les points éloignés de la moyenne pèsent lourd, car leurs écarts sont mis au carré.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Vous avez eu 14 au partiel de statistiques, et la moyenne de l'amphi est de 11. Est-ce une bonne note ? Voici deux amphis de 30&nbsp;étudiants qui ont cette même moyenne (notes inventées pour l'exemple).</p>
+  <div data-widget="amphis" data-config='{"id": "amphis", "note": 14}'></div>
+  <p>Dans l'amphi A, les notes sont serrées et 14 dépasse presque tout le monde. Dans l'amphi B, elles sont étalées et près d'un quart des étudiants ont fait mieux. Pour situer une note, il faut connaître la moyenne et l'écart-type.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>La <strong>variance</strong> est la moyenne des carrés des écarts à la moyenne. Elle se compte dans l'unité de la variable au carré.</li>
+    <li>L'<strong>écart-type</strong> est la racine carrée de la variance. Il revient à l'unité de la variable, des ms pour des temps de réaction.</li>
+    <li>Plus l'écart-type est grand, plus les valeurs sont dispersées autour de la moyenne.</li>
+    <li>L'écart-type tient compte de toutes les valeurs. Une seule valeur extrême peut le faire grimper, alors que l'écart interquartile reste stable.</li>
+    <li>Excel et jamovi divisent par n&nbsp;−&nbsp;1 au lieu de n. Ils trouvent donc une variance et un écart-type un peu plus grands qu'ici.</li>
+  </ul>
+</section>

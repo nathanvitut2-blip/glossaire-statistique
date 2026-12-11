@@ -1,0 +1,122 @@
+<!-- Questions d'entraînement de la notion « Comparer plusieurs conditions » (comparer-conditions). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel montré en cas d'erreur, avec un exemple de la vie de tous les jours. Comme dans la notion, les barres d'erreur représentent l'écart-type (de M − ET à M + ET), l'écart-type divise par n, et on ne tire aucune conclusion du chevauchement des barres. Tous les calculs ont été vérifiés. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     dispersion : même centre, dispersion différente -->
+<div class="question">
+  <p class="enonce">Dans un groupe, M = 490&nbsp;ms et ET = 75&nbsp;ms. Une barre d'erreur de ± 1 écart-type est tracée. De combien à combien va-t-elle ?</p>
+  <ol class="choix">
+    <li>De 490 à 565&nbsp;ms</li>
+    <li>De 340 à 640&nbsp;ms</li>
+    <li data-correct>De 415 à 565&nbsp;ms</li>
+    <li>De 452,5 à 527,5&nbsp;ms</li>
+  </ol>
+  <p class="explication">Elle descend d'un écart-type sous la moyenne, 490 − 75 = 415&nbsp;ms, et monte d'un écart-type au-dessus, 490 + 75 = 565&nbsp;ms.</p>
+  <div class="rappel">
+    <p>Une barre d'erreur de ± 1 écart-type va de M − ET à M + ET. Elle montre la dispersion des valeurs autour de la moyenne.</p>
+    <p class="exemple">Si votre trajet dure en moyenne 25&nbsp;minutes, avec un écart-type de 5&nbsp;minutes, la barre irait de 20 à 30&nbsp;minutes.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Dans un article, chaque barre d'un graphique porte une barre d'erreur. Que faites-vous avant de l'interpréter ?</p>
+  <ol class="choix">
+    <li data-correct>Je lis la légende du graphique</li>
+    <li>Je regarde si elles se chevauchent</li>
+    <li>Je suppose qu'il s'agit de l'écart-type</li>
+    <li>Je compare d'abord leurs longueurs</li>
+  </ol>
+  <p class="explication">Les barres d'erreur ne représentent pas toujours l'écart-type. D'autres graphiques y mettent autre chose, que vous verrez plus tard, et seule la légende le dit.</p>
+  <div class="rappel">
+    <p>Dans ce glossaire, une barre d'erreur va de M − ET à M + ET. Ailleurs, elle peut représenter autre chose, d'où l'importance de la légende.</p>
+    <p class="exemple">Sur une carte, vous lisez l'échelle avant d'estimer une distance. Sur un graphique, vous lisez la légende avant d'interpréter un trait.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une barre d'erreur va de M − ET à M + ET. Quelles valeurs du groupe contient-elle ?</p>
+  <ol class="choix">
+    <li>Toutes les valeurs du groupe, sans exception</li>
+    <li>Exactement la moitié des valeurs du groupe</li>
+    <li>Seulement les valeurs au-dessus de la moyenne</li>
+    <li data-correct>Une partie des valeurs, pas forcément toutes</li>
+  </ol>
+  <p class="explication">L'écart-type décrit un éloignement typique à la moyenne, pas le plus grand. Dans le groupe sans musique de l'étude, 20&nbsp;participants sur 30 tombaient entre 440 et 600&nbsp;ms.</p>
+  <div class="rappel">
+    <p>La barre d'erreur va d'un écart-type sous la moyenne à un écart-type au-dessus. Des valeurs tombent souvent en dehors, parfois loin.</p>
+    <p class="exemple">Si vous dormez en moyenne 7&nbsp;h, avec un écart-type d'une heure, certaines de vos nuits durent sans doute moins de 6&nbsp;h ou plus de 8&nbsp;h.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Les étudiants qui révisent en groupe ont 12,4 de moyenne, ceux qui révisent seuls 11,6. Que pouvez-vous en dire ?</p>
+  <ol class="choix">
+    <li>Chaque étudiant en groupe a fait mieux</li>
+    <li data-correct>Les deux groupes peuvent se chevaucher</li>
+    <li>Réviser en groupe fait gagner 0,8&nbsp;point</li>
+    <li>L'écart de 0,8&nbsp;point est forcément solide</li>
+  </ol>
+  <p class="explication">Une moyenne résume un groupe, pas chacun de ses membres, et bien des étudiants seuls peuvent faire mieux que des étudiants en groupe. Rien ne dit non plus que réviser en groupe en soit la cause.</p>
+  <div class="rappel">
+    <p>Une différence de moyennes ne veut pas dire que chaque personne d'un groupe fait mieux que chaque personne de l'autre. Les groupes se chevauchent souvent beaucoup.</p>
+    <p class="exemple">En moyenne, les hommes sont plus grands que les femmes. Vous connaissez pourtant sûrement des femmes plus grandes que bien des hommes.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Dans un fichier de données, un participant a 222&nbsp;ans. Sa fiche papier indique 22&nbsp;ans. Que faites-vous ?</p>
+  <ol class="choix">
+    <li>Je supprime ce participant</li>
+    <li>Je garde 222 et je le signale</li>
+    <li data-correct>Je corrige la valeur en 22</li>
+    <li>Je le remplace par l'âge moyen</li>
+  </ol>
+  <p class="explication">Un âge de 222&nbsp;ans est impossible, c'est une erreur de saisie. Comme la fiche donne la bonne valeur, on la corrige, sans rien supprimer.</p>
+  <div class="rappel">
+    <p>Une erreur de saisie donne souvent une valeur impossible ou absurde. On la corrige quand on peut retrouver la bonne valeur, sur la fiche ou dans le fichier d'origine. Sinon, on retire seulement cette valeur, et on le signale.</p>
+    <p class="exemple">Si votre relevé bancaire affiche un café à 250&nbsp;€, vous vérifiez le ticket, qui dit sans doute 2,50&nbsp;€.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Dans une étude sur des étudiants de licence, une participante a 58&nbsp;ans, et sa fiche le confirme. Que faites-vous ?</p>
+  <ol class="choix">
+    <li data-correct>Je garde cet âge et je le signale</li>
+    <li>Je la retire, car elle fausse la moyenne</li>
+    <li>Je corrige son âge en 18&nbsp;ans</li>
+    <li>Je remplace son âge par la médiane</li>
+  </ol>
+  <p class="explication">Reprendre ses études à 58&nbsp;ans est rare, mais possible. Une valeur atypique réelle se garde, on la signale et on réfléchit à son origine.</p>
+  <div class="rappel">
+    <p>Une valeur atypique réelle est rare, mais possible. On ne la supprime pas juste parce qu'elle gêne, on la signale et on cherche d'où elle vient.</p>
+    <p class="exemple">Dans votre club de course, un coureur de 70&nbsp;ans fait monter l'âge moyen. Il fait pourtant bien partie du club.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Trente temps de réaction ont une moyenne de 520&nbsp;ms. Puis l'un d'eux, 520&nbsp;ms, est retapé 5&nbsp;200&nbsp;ms par erreur. Quelle moyenne obtenez-vous ?</p>
+  <ol class="choix" data-fixe>
+    <li>520&nbsp;ms</li>
+    <li data-correct>676&nbsp;ms</li>
+    <li>693&nbsp;ms</li>
+    <li>2&nbsp;860&nbsp;ms</li>
+  </ol>
+  <p class="explication">La somme des temps augmente de 5&nbsp;200 − 520 = 4&nbsp;680&nbsp;ms, donc la moyenne de 4&nbsp;680 ÷ 30 = 156&nbsp;ms. Elle passe de 520 à 676&nbsp;ms, à cause d'un seul zéro de trop.</p>
+  <div class="rappel">
+    <p>Une seule erreur de saisie peut fausser la moyenne, et plus encore l'écart-type. Un graphique avec tous les points la montre aussitôt, isolée loin des autres.</p>
+    <p class="exemple">Si vous notez 1&nbsp;200&nbsp;€ au lieu de 12&nbsp;€ pour un repas dans votre budget du mois, votre dépense moyenne par repas s'envole.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="dispersion">
+  <p class="enonce">Trois groupes ont chacun une forme à peu près en cloche. Leurs écarts-types valent 75, 80 et 210&nbsp;ms. Que constatez-vous ?</p>
+  <ol class="choix">
+    <li>Les trois groupes sont aussi dispersés</li>
+    <li>Aucun groupe n'a une forme en cloche</li>
+    <li>Le troisième groupe a la plus grande moyenne</li>
+    <li data-correct>Le troisième groupe est bien plus dispersé</li>
+  </ol>
+  <p class="explication">Un écart-type de 210&nbsp;ms est plus de deux fois et demie plus grand que 75 ou 80&nbsp;ms. Or beaucoup de tests, vus plus tard, demandent des groupes aux dispersions comparables.</p>
+  <div class="rappel">
+    <p>Beaucoup de tests, vus plus tard, demandent des valeurs à peu près en cloche dans chaque groupe et des dispersions comparables. Un graphique des groupes côte à côte permet de le vérifier rapidement.</p>
+    <p class="exemple">Avant de comparer deux lignes de bus sur leur temps de trajet moyen, regardez si l'une est aussi régulière que l'autre.</p>
+  </div>
+</div>

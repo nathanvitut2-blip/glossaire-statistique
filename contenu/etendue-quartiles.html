@@ -1,0 +1,95 @@
+<!--
+  Notion « Étendue, quartiles et écart interquartile »
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte peut être modifié, mais pas
+  les attributs data-widget et data-config.
+  Règle de calcul des quartiles, la même partout (graphiques, activité, questions d'entraînement) :
+  on range les valeurs, la médiane coupe la série en deux moitiés (avec un nombre impair de valeurs,
+  la médiane n'entre dans aucune des deux), Q1 est la médiane de la moitié basse et Q3 celle de la
+  moitié haute.
+  Dans « L'essentiel », deux éléments à toucher :
+    - « decoupe » : les notes de 12 étudiants, rangées puis coupées en cinq étapes. Chaque <p data-etape>
+      est le texte d'une étape. Son data-titre est le nom de l'étape, son data-bouton le texte du bouton
+      qui mène à l'étape suivante. Les paragraphes data-cas="absent" remplacent le texte de l'étape quand
+      on passe à 11 étudiants. Les mots entre accolades ({min}, {max}, {etendue}, {mediane}, {moitie},
+      {q1}, {q3}, {iqr}, {n}) sont remplacés par les valeurs de la série : gardez-les tels quels ;
+    - « etalement » : les mêmes notes sur un axe, à faire glisser. Les quatre paragraphes data-cas sont
+      les messages montrés après chaque geste, selon l'indice qui a changé ({etendueAvant}, {etendue},
+      {iqrAvant}, {iqr} sont remplacés par les valeurs).
+  Dans « À vous de manipuler », l'activité « Calculez vous-même » tire ses séries au hasard ; ses
+  situations et ses messages se modifient dans src/widgets/calcul-quartiles.js. Les situations du jeu
+  « Quel indice bouge ? » se modifient ici (data-cat : 0 étendue seulement, 1 écart interquartile
+  seulement, 2 les deux, 3 aucun des deux).
+  Dans « Dans la vie de tous les jours », les paragraphes data-cas du trajet sont les messages montrés
+  selon le moment du départ ({retards}, {jours} et {ecart} sont remplacés par les valeurs).
+  Les questions d'entraînement de la notion sont dans contenu/quiz/etendue-quartiles.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Deux séries peuvent avoir la même médiane sans se ressembler du tout. Pour les distinguer, on mesure leur <strong>dispersion</strong>, c'est-à-dire à quel point leurs valeurs s'étalent.</p>
+  <p>Voici les notes de 12&nbsp;étudiants à un partiel. Suivez les cinq étapes pour mesurer leur étalement.</p>
+
+  <div data-widget="decoupe" data-config='{"id": "decoupe", "valeurs": [14, 9, 19, 6, 12, 20, 11, 17, 8, 15, 12, 19], "absent": 1}'>
+    <p data-etape="1" data-titre="Les notes" data-bouton="Ranger les notes">Les {n} copies sont dans l'ordre où elles ont été corrigées. Pour mesurer l'étalement des notes, on commence toujours par les ranger.</p>
+    <p data-etape="2" data-titre="L'étendue" data-bouton="Couper en deux">Rangées, les notes vont de {min} à {max}. L'<strong>étendue</strong> est l'écart entre la plus haute et la plus basse, ici {max}&nbsp;−&nbsp;{min}&nbsp;=&nbsp;{etendue}&nbsp;points.</p>
+    <p data-etape="3" data-titre="La médiane" data-bouton="Couper chaque moitié">La <strong>médiane</strong>, {mediane}, coupe la série en deux moitiés de {moitie} notes.</p>
+    <p data-etape="3" data-cas="absent">Avec {n} notes, la <strong>médiane</strong> est la note du milieu, {mediane}. On la laisse de côté, et il reste deux moitiés de {moitie} notes.</p>
+    <p data-etape="4" data-titre="Les quartiles" data-bouton="Mesurer la moitié centrale">On coupe ensuite chaque moitié par sa propre médiane. Un quart des notes est sous le <strong>premier quartile</strong>, Q1&nbsp;=&nbsp;{q1}, et trois quarts sous le <strong>troisième quartile</strong>, Q3&nbsp;=&nbsp;{q3}.</p>
+    <p data-etape="4" data-cas="absent">On coupe ensuite chaque moitié par sa propre médiane. On obtient le <strong>premier quartile</strong>, Q1&nbsp;=&nbsp;{q1}, et le <strong>troisième quartile</strong>, Q3&nbsp;=&nbsp;{q3}.</p>
+    <p data-etape="5" data-titre="L'écart interquartile" data-bouton="Recommencer">L'<strong>écart interquartile</strong> vaut Q3&nbsp;−&nbsp;Q1&nbsp;=&nbsp;{q3}&nbsp;−&nbsp;{q1}&nbsp;=&nbsp;{iqr}&nbsp;points. C'est l'étendue de la moitié centrale des notes.</p>
+  </div>
+
+  <p>Au lycée, vous avez peut-être appris une autre règle. Q1 y est la plus petite note telle qu'au moins un quart des notes lui sont inférieures ou égales, et Q3 la plus petite telle qu'au moins trois quarts le sont. Sur ces 12&nbsp;notes, elle donne Q1&nbsp;=&nbsp;9 et Q3&nbsp;=&nbsp;17, au lieu de 10 et 18. Les tableurs et les logiciels ont aussi leurs règles. La fonction QUARTILE d'Excel, par exemple, donnerait 10,5 et 17,5. Les valeurs changent un peu, mais l'idée reste la même, et ce glossaire suit partout la règle des deux moitiés. Si Excel ou jamovi ne donnent pas tout à fait vos quartiles, ce n'est donc pas une erreur de votre part.</p>
+  <p>L'étendue et l'écart interquartile ne réagissent pas de la même façon aux valeurs extrêmes. Faites glisser la note la plus basse jusqu'à 0, puis essayez avec d'autres notes.</p>
+
+  <div data-widget="etalement" data-config='{"id": "etalement", "valeurs": [14, 9, 19, 6, 12, 20, 11, 17, 8, 15, 12, 19]}'>
+    <p data-cas="etendue">L'étendue passe de {etendueAvant} à {etendue}&nbsp;points. L'écart interquartile, lui, ne bouge pas.</p>
+    <p data-cas="iqr">L'écart interquartile passe de {iqrAvant} à {iqr}&nbsp;points. L'étendue, elle, ne bouge pas.</p>
+    <p data-cas="deux">L'étendue passe de {etendueAvant} à {etendue}&nbsp;points, et l'écart interquartile de {iqrAvant} à {iqr}.</p>
+    <p data-cas="aucun">Ni l'étendue ni l'écart interquartile ne bougent.</p>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Calculez vous-même">
+      <p>Calculez l'étendue, les quartiles et l'écart interquartile de cette petite série, puis vérifiez. Une autre série vous attend ensuite.</p>
+      <div data-widget="calcul-quartiles" data-config='{"id": "calcul"}'></div>
+    </div>
+    <div class="variante" data-titre="Quel indice bouge ?">
+      <p>Pour chaque changement, dites lequel des deux indices de dispersion bouge.</p>
+      <div data-widget="classer" data-config='{"id": "dispersion-tri", "categories": ["L’étendue seulement", "L’écart interquartile seulement", "Les deux", "Aucun des deux"], "libelle": "Situation", "consigne": "Quel indice change ?", "fin": {"parfait": "Parfait. Vous savez déjà de quelles valeurs dépend chaque indice.", "bien": "Très bien. Relisez les explications ratées. Demandez-vous d’abord si le changement touche une valeur extrême, puis s’il touche le milieu de la série.", "revoir": "Revoyez la partie « L’essentiel », puis retentez votre chance. Faites glisser une note extrême, puis une note du milieu, et comparez."}}'>
+        <p class="item" data-cat="0" data-expl="Seul le trajet le plus long change, et il reste le plus long. L'étendue grimpe de 45&nbsp;minutes, alors que Q1 et Q3 dépendent des trajets du milieu de la série.">Sur 40&nbsp;jours, votre trajet le plus long passe de 45 à 90&nbsp;minutes, un jour de grève.</p>
+        <p class="item" data-cat="0" data-expl="La note la plus basse descend encore, et l'étendue augmente de 3&nbsp;points. Les notes autour de Q1 et de Q3 n'ont pas bougé.">Dans un amphi de 300&nbsp;étudiants, la note la plus basse passe de 3 à 0, pour une copie blanche.</p>
+        <p class="item" data-cat="1" data-expl="La note la plus basse et la plus haute ne bougent pas, donc l'étendue non plus. Les notes du milieu se resserrent, alors Q1 et Q3 se rapprochent.">Dans un groupe de 30&nbsp;étudiants, les notes du milieu du classement se resserrent autour de 12. La plus basse et la plus haute ne changent pas.</p>
+        <p class="item" data-cat="1" data-expl="La nuit la plus courte et la plus longue ne changent pas, donc l'étendue reste à 7&nbsp;heures. Les nuits du milieu s'étalent davantage, et l'écart interquartile grandit.">Sur 40&nbsp;nuits, vos nuits ordinaires deviennent plus irrégulières. La plus courte (4&nbsp;h) et la plus longue (11&nbsp;h) restent les mêmes.</p>
+        <p class="item" data-cat="2" data-expl="Toutes les notes sont multipliées par 5, et tous les écarts entre elles aussi. L'étendue et l'écart interquartile deviennent cinq fois plus grands.">On convertit toutes les notes d'un amphi, sur 20, en notes sur 100.</p>
+        <p class="item" data-cat="2" data-expl="La note la plus haute devient 19, et l'étendue passe de 14 à 13. Le 12 rejoint le milieu de la série, ce qui fait descendre Q3 de 18 à 16.">Dans les 12&nbsp;notes de « L'essentiel », le 20 était une erreur de saisie. On le corrige en 12.</p>
+        <p class="item" data-cat="3" data-expl="Tous les temps baissent de 50&nbsp;ms ensemble. Les écarts entre eux restent les mêmes, donc l'étendue et l'écart interquartile aussi.">Le chronomètre ajoutait 50&nbsp;ms à chaque temps de réaction. On retire ces 50&nbsp;ms à tous les participants.</p>
+        <p class="item" data-cat="3" data-expl="Le plus rapide et le plus lent ne changent pas, donc l'étendue non plus. Q1 est la médiane des 25 temps les plus courts, c'est-à-dire le 13e temps, et celui-ci ne bouge pas.">Parmi 50&nbsp;participants, le deuxième plus rapide gagne 10&nbsp;ms, sans devenir le plus rapide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Vous avez chronométré votre trajet jusqu'à la fac pendant 20&nbsp;jours en bus, puis 20&nbsp;jours à vélo (durées imaginées pour l'exemple). Demain, le partiel commence à 8&nbsp;h. Combien de minutes avant faut-il partir ?</p>
+  <div data-widget="trajet" data-config='{"id": "trajet", "depart": 25}'>
+    <p data-cas="tous">Vous auriez été en retard tous les jours.</p>
+    <p data-cas="mediane">C'est le temps médian. Vous auriez été en retard un jour sur deux.</p>
+    <p data-cas="q3">C'est le troisième quartile. Vous auriez été à l'heure trois jours sur quatre.</p>
+    <p data-cas="max">C'est le trajet le plus long. Jamais de retard, mais vous partez {ecart} minutes plus tôt qu'au temps médian.</p>
+    <p data-cas="jamais">Jamais de retard sur ces {jours} jours.</p>
+  </div>
+  <p>Le bus et le vélo ont la même médiane. C'est leur dispersion qui décide de la marge à prendre.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>La <strong>dispersion</strong> dit à quel point les valeurs s'étalent. Deux séries de même médiane peuvent avoir des dispersions très différentes.</li>
+    <li>L'<strong>étendue</strong> est l'écart entre la plus grande et la plus petite valeur. Une seule valeur extrême suffit à la faire grimper.</li>
+    <li>Les <strong>quartiles</strong> coupent la série rangée en quatre parts à peu près égales. Environ un quart des valeurs est sous Q1, trois quarts sous Q3, et la médiane est au milieu.</li>
+    <li>Q1 est la médiane de la moitié basse, et Q3 celle de la moitié haute. Avec un nombre impair de valeurs, la médiane n'entre dans aucune des deux moitiés.</li>
+    <li>L'<strong>écart interquartile</strong>, Q3 − Q1, est l'étendue de la moitié centrale des valeurs. Il est peu sensible aux valeurs extrêmes.</li>
+  </ul>
+</section>

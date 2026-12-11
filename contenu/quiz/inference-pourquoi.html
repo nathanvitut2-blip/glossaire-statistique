@@ -1,0 +1,133 @@
+<!-- Questions d'entraînement de la notion « À quoi sert l'inférence ? » (inference-pourquoi). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel avec un exemple, montré seulement en cas d'erreur. <ol class="choix" data-fixe> garde l'ordre des choix. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     taille : questions sur l'effet de la taille de l'échantillon -->
+<div class="question">
+  <p class="enonce">Une chercheuse interroge 60 étudiants et calcule leur durée moyenne de sommeil. À quoi sert ici l'inférence ?</p>
+  <ol class="choix">
+    <li>À résumer les 60 réponses avec une moyenne et un graphique clair</li>
+    <li data-correct>À conclure sur tous les étudiants, en chiffrant l'incertitude</li>
+    <li>À vérifier que les 60 étudiants ont répondu honnêtement à toutes les questions</li>
+  </ol>
+  <p class="explication">Résumer les 60 réponses, c'est décrire l'échantillon. L'inférence va plus loin. Elle utilise l'échantillon pour parler de la population, ici tous les étudiants, en disant à quel point la conclusion est incertaine.</p>
+  <div class="rappel">
+    <p>Décrire, c'est résumer les données que l'on a. Inférer, c'est conclure sur la population à partir de l'échantillon, en chiffrant l'incertitude.</p>
+    <p class="exemple">« Les 40 étudiants interrogés dorment 6,9&nbsp;heures en moyenne » décrit l'échantillon. « Les étudiants de l'université dorment sans doute près de 6,9&nbsp;heures » est une conclusion sur la population.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Deux échantillons de 50 étudiants, tirés au hasard dans la même université, donnent 6,8&nbsp;h et 7,1&nbsp;h de sommeil moyen. Que peut-on en dire ?</p>
+  <ol class="choix">
+    <li>L'un des deux échantillons contient forcément une erreur de mesure ou de saisie</li>
+    <li>Les deux échantillons viennent forcément de deux populations différentes</li>
+    <li data-correct>Cet écart peut venir du seul hasard du tirage des deux échantillons</li>
+  </ol>
+  <p class="explication">Deux échantillons tirés dans la même population ont rarement la même moyenne. C'est la variabilité d'échantillonnage. Un écart de 0,3&nbsp;h entre deux échantillons de 50 n'a rien d'étonnant.</p>
+  <div class="rappel">
+    <p>Un échantillon ne reproduit jamais exactement la population. Sa moyenne varie d'un tirage à l'autre, à cause du seul hasard.</p>
+    <p class="exemple">Si vous tirez deux fois 10 prénoms au hasard dans une classe, la moyenne des âges ne sera presque jamais la même.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="taille">
+  <p class="enonce">Quel changement réduit le plus l'écart entre les moyennes d'un tirage à l'autre ?</p>
+  <ol class="choix">
+    <li>Tirer plus souvent des échantillons de 40 personnes</li>
+    <li data-correct>Interroger 160 personnes par échantillon au lieu de 40</li>
+    <li>Interroger 20 personnes par échantillon au lieu de 40</li>
+    <li>Interroger les 40 personnes le soir plutôt que le matin</li>
+  </ol>
+  <p class="explication">Avec plus de personnes, la moyenne d'un échantillon varie moins d'un tirage à l'autre. Refaire plus souvent le tirage n'y change rien, la moyenne de chaque échantillon varie toujours autant. Avec 20 personnes, elle varierait même davantage.</p>
+  <div class="rappel">
+    <p>Plus l'échantillon est grand, moins sa moyenne varie d'un tirage à l'autre.</p>
+    <p class="exemple">Dans l'activité, les moyennes des échantillons de 160 étudiants sont serrées autour de celle de la population, celles des échantillons de 10 étudiants sont bien plus éparpillées.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="taille">
+  <p class="enonce">Pour diviser par deux la variation de la moyenne d'un échantillon à l'autre, il faut environ…</p>
+  <ol class="choix" data-fixe>
+    <li>deux fois plus de personnes</li>
+    <li data-correct>quatre fois plus de personnes</li>
+    <li>dix fois plus de personnes</li>
+    <li>le même nombre de personnes, mieux choisies</li>
+  </ol>
+  <p class="explication">La variation de la moyenne dépend de la racine carrée du nombre de personnes. Multiplier l'effectif par quatre la divise donc par √4, c'est-à-dire par deux. De 10 à 40, puis de 40 à 160 étudiants, la zone où tombent 95&nbsp;% des moyennes est à chaque fois divisée par deux.</p>
+  <div class="rappel">
+    <p>Doubler l'échantillon ne suffit pas à diviser la variation par deux. Il faut le multiplier par quatre.</p>
+    <p class="exemple">Un sondage de 1&nbsp;000 personnes a une marge d'erreur d'environ 3&nbsp;points. Avec 4&nbsp;000 personnes, elle tombe à environ 1,5&nbsp;point.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Un sondage annonce 52&nbsp;% d'intentions de vote, avec une marge d'erreur de 3&nbsp;points. Que signifie cette marge ?</p>
+  <ol class="choix">
+    <li>Que les organisateurs du sondage ont fait une erreur de calcul d'environ 3&nbsp;points</li>
+    <li>Que 3&nbsp;% des personnes contactées ont refusé de répondre ou ont répondu au hasard</li>
+    <li data-correct>Que, 95 fois sur 100, le résultat tombe à moins de 3&nbsp;points de la vraie part</li>
+  </ol>
+  <p class="explication">La marge d'erreur chiffre la variabilité d'échantillonnage. Avec 1&nbsp;000 personnes tirées au hasard, 95&nbsp;% des sondages tombent à moins de 3&nbsp;points environ de la vraie part dans la population. Ce n'est ni une faute de calcul ni un taux de refus.</p>
+  <div class="rappel">
+    <p>La marge d'erreur d'un sondage dit de combien, dans 95&nbsp;% des cas, le résultat peut s'écarter de la vraie part, à cause du seul hasard du tirage.</p>
+    <p class="exemple">Avec 1&nbsp;000 personnes, la marge est d'environ 3&nbsp;points. Avec 100 personnes, elle monte à environ 10&nbsp;points.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Un échantillon est recruté uniquement dans un amphi de première année. Que peut faire l'inférence pour ce biais ?</p>
+  <ol class="choix">
+    <li>Elle le corrige, à condition que l'échantillon soit assez grand</li>
+    <li data-correct>Rien, car elle chiffre seulement le hasard du tirage, pas le biais de recrutement</li>
+    <li>Elle le remplace par un tirage au sort réalisé après la collecte des données</li>
+  </ol>
+  <p class="explication">Le biais vient de la façon de recruter. Un grand échantillon recruté au même endroit reste biaisé. L'inférence ne chiffre que l'incertitude due au hasard du tirage.</p>
+  <div class="rappel">
+    <p>L'inférence suppose un échantillon bien recruté. Elle ne corrige ni un biais d'échantillonnage ni une mesure peu valide.</p>
+    <p class="exemple">Un sondage fait uniquement auprès des visiteurs d'un site garde son biais, même avec 100&nbsp;000 réponses.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Laquelle de ces questions est une question de comparaison ?</p>
+  <ol class="choix">
+    <li>Quelle est la moyenne des 30 notes de ce groupe d'étudiants de première année ?</li>
+    <li>Les notes de ce groupe sont-elles réparties à peu près en cloche autour de leur moyenne ?</li>
+    <li data-correct>Les étudiants qui révisent en groupe ont-ils de meilleures notes que les autres ?</li>
+    <li>Quel est l'âge médian des étudiants de cet échantillon, une fois rangés par âge ?</li>
+  </ol>
+  <p class="explication">Seule la question sur les révisions en groupe met deux groupes en regard et se demande si leurs moyennes diffèrent dans la population. Les autres décrivent les données d'un seul échantillon.</p>
+  <div class="rappel">
+    <p>Comparer, c'est se demander si des groupes ont des moyennes différentes dans la population. Estimer, relier et prédire sont les trois autres grandes questions.</p>
+    <p class="exemple">« Le temps de réaction est-il plus long avec de la musique rock qu'avec la musique classique ? » compare deux groupes.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Laquelle de ces phrases est une conclusion inférentielle ?</p>
+  <ol class="choix">
+    <li>Les 40 étudiants interrogés dorment 6,9&nbsp;h en moyenne, avec un écart-type de 1,2&nbsp;h.</li>
+    <li>L'écart-type des 40 réponses est de 1,2&nbsp;h, soit un peu plus d'une heure.</li>
+    <li data-correct>Les étudiants de l'université dorment sans doute près de 7&nbsp;h en moyenne.</li>
+    <li>Le sommeil le plus court observé chez ces 40 étudiants est de 4&nbsp;h.</li>
+  </ol>
+  <p class="explication">Les trois autres phrases décrivent les 40 étudiants interrogés. Seule la phrase sur les étudiants de l'université parle de toute la population, avec un « sans doute » qui reconnaît l'incertitude.</p>
+  <div class="rappel">
+    <p>Une conclusion inférentielle porte sur la population, au-delà de l'échantillon, et laisse une place à l'incertitude.</p>
+    <p class="exemple">« Ces 40 étudiants dorment 6,9&nbsp;h » est une description. « Les étudiants de l'université dorment environ 6,9&nbsp;h, à une marge près » est une inférence.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une étude sur 40 étudiants donne un intervalle de confiance à 95&nbsp;% qui va de 6,6 à 7,2&nbsp;h de sommeil. Quelle phrase est juste ?</p>
+  <ol class="choix">
+    <li data-correct>La méthode qui construit cette zone contient la vraie moyenne dans environ 95&nbsp;% des études.</li>
+    <li>La vraie moyenne a 95&nbsp;% de chances d'être entre 6,6 et 7,2&nbsp;h.</li>
+    <li>95&nbsp;% des étudiants dorment entre 6,6 et 7,2&nbsp;h.</li>
+    <li>Si l'on refait l'étude, sa moyenne tombera entre 6,6 et 7,2&nbsp;h 95 fois sur 100.</li>
+  </ol>
+  <p class="explication">Le « 95&nbsp;% » parle de la méthode. Une fois la zone calculée, la vraie moyenne y est ou n'y est pas. La zone parle de la moyenne, pas des étudiants un par un, qui dorment bien plus ou bien moins.</p>
+  <div class="rappel">
+    <p>Un intervalle de confiance à 95&nbsp;% est construit par une méthode qui réussit environ 19 fois sur 20.</p>
+    <p class="exemple">Un archer qui touche la cible 19 fois sur 20 a peut-être raté sa dernière flèche. Ses 95&nbsp;% parlent de son adresse, pas d'une flèche déjà tirée.</p>
+  </div>
+</div>

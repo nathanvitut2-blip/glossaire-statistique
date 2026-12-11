@@ -1,0 +1,90 @@
+<!-- Questions d'entraînement de la notion « Un test compare deux modèles » (test-deux-modeles). Même format que les autres fichiers de quiz. Familles (data-famille) : erreur : calculer ou comprendre l'erreur ; baisse : lire la baisse d'erreur. -->
+<div class="question">
+  <p class="enonce">Dans l'étude des écrans au lit, le modèle 1 prédit le même sommeil pour tous les étudiants. Quelle est cette prédiction ?</p>
+  <ol class="choix">
+    <li>La moyenne du groupe sans écran au lit</li>
+    <li>La médiane des étudiants qui regardent un écran</li>
+    <li data-correct>La moyenne des 40 étudiants</li>
+    <li>Le sommeil du premier étudiant de l'étude</li>
+  </ol>
+  <p class="explication">Le modèle 1 ignore le groupe. Le meilleur pari, quand on ne sait rien de plus, est la moyenne de tous les étudiants.</p>
+  <div class="rappel">
+    <p>Le modèle 1 prédit pour chacun la moyenne de tous, sans tenir compte du groupe.</p>
+    <p class="exemple">Avec un écart de 0,9 h, la prédiction du modèle 1 est de 6,85 h pour les 40 étudiants.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="erreur">
+  <p class="enonce">Un étudiant sans écran au lit dort 8,0 h. Le modèle 2 prédit 7,3 h pour son groupe. Quelle est son erreur ?</p>
+  <ol class="choix">
+    <li data-correct>0,7 h</li>
+    <li>7,3 h</li>
+    <li>8,0 h</li>
+    <li>15,3 h</li>
+  </ol>
+  <p class="explication">L'erreur est l'écart entre le sommeil réel et la prédiction : 8,0 − 7,3 = 0,7 h. Pour l'erreur totale, on élève ensuite chaque erreur au carré (ici 0,49) avant d'additionner.</p>
+  <div class="rappel">
+    <p>L'erreur d'un individu est l'écart entre sa valeur réelle et la valeur prédite par le modèle.</p>
+    <p class="exemple">Un étudiant qui dort 6,0 h alors que le modèle prédit 7,3 h a une erreur de −1,3 h.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="erreur">
+  <p class="enonce">Pourquoi élève-t-on les erreurs au carré avant de les additionner ?</p>
+  <ol class="choix">
+    <li>Pour obtenir un nombre entier</li>
+    <li>Pour donner moins de poids aux grosses erreurs</li>
+    <li>Pour retrouver l'unité de mesure de départ</li>
+    <li data-correct>Pour éviter que les erreurs ne s'annulent</li>
+  </ol>
+  <p class="explication">Autour d'une moyenne, les erreurs positives et négatives se compensent exactement, et leur somme vaut 0. Les carrés sont tous positifs. Ils donnent aussi plus de poids aux grosses erreurs, et non moins.</p>
+  <div class="rappel">
+    <p>Les erreurs sont élevées au carré pour que les écarts au-dessus et au-dessous de la prédiction ne se compensent pas.</p>
+    <p class="exemple">Deux erreurs de +1 h et de −1 h s'annuleraient, alors que leurs carrés donnent 1 + 1 = 2 h².</p>
+  </div>
+</div>
+
+<div class="question" data-famille="baisse">
+  <p class="enonce">On compare les deux modèles sur deux groupes tirés au hasard dans la même population. Que peut-on dire de l'erreur totale du modèle 2 ?</p>
+  <ol class="choix">
+    <li>Elle est égale à celle du modèle 1</li>
+    <li data-correct>Elle est inférieure ou égale à celle du modèle 1</li>
+    <li>Elle est plus grande que celle du modèle 1</li>
+    <li>Elle est nulle</li>
+  </ol>
+  <p class="explication">Les moyennes de groupe s'ajustent aux données de l'échantillon, donc l'erreur ne peut pas augmenter. Elle baisse presque toujours un peu, même sans aucune différence dans la population.</p>
+  <div class="rappel">
+    <p>Le modèle avec les groupes ne fait jamais pire que celui sans groupes, même quand les groupes sont identiques dans la population.</p>
+    <p class="exemple">Dans les études simulées où seul le hasard joue, chaque point montre une petite baisse d'erreur.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="baisse">
+  <p class="enonce">Une étude donne une baisse d'erreur de 5 h². Sur 1 000 études où seul le hasard joue, 400 donnent une baisse au moins aussi grande. Que conclure avec α = 5 % ?</p>
+  <ol class="choix">
+    <li>On rejette le modèle 1</li>
+    <li>La différence entre les groupes est prouvée</li>
+    <li data-correct>On n'a aucune raison de préférer le modèle 2</li>
+    <li>Les groupes sont identiques à 40 %</li>
+  </ol>
+  <p class="explication">400 sur 1 000 donnent p = 0,40, bien au-dessus de 0,05. Le hasard seul produit souvent une telle baisse, donc on garde le modèle simple. La dernière réponse confond p-valeur et probabilité de H₀.</p>
+  <div class="rappel">
+    <p>On préfère le modèle avec les groupes quand la part des baisses simulées au moins aussi grandes est inférieure ou égale à α.</p>
+    <p class="exemple">Avec 12 études sur 1 000, p = 0,012 : le modèle avec les groupes est retenu au seuil de 5 %.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="baisse">
+  <p class="enonce">Avec deux groupes de même taille, on passe du test des écarts entre moyennes à la comparaison des deux modèles. Que devient la p-valeur ?</p>
+  <ol class="choix">
+    <li data-correct>Elle est la même dans les deux cas</li>
+    <li>Elle est deux fois plus petite</li>
+    <li>Elle dépend du modèle choisi en premier</li>
+    <li>Elle ne peut plus être calculée</li>
+  </ol>
+  <p class="explication">Une baisse d'erreur au moins aussi grande que celle observée correspond à un écart au moins aussi grand. Les deux démarches comptent donc les mêmes études simulées.</p>
+  <div class="rappel">
+    <p>Tester un écart entre deux moyennes ou comparer deux modèles revient au même test.</p>
+    <p class="exemple">Avec 20 étudiants par groupe, la baisse d'erreur vaut 10 fois le carré de l'écart : 0,9 h donne 8,1 h².</p>
+  </div>
+</div>

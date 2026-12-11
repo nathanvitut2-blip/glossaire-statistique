@@ -1,0 +1,152 @@
+<!-- Questions d'entraînement de la notion « Que fait un test ? » (inference-test). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel avec un exemple, montré seulement en cas d'erreur. <ol class="choix" data-fixe> garde l'ordre des choix. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     erreurs : reconnaître une erreur de type I ou de type II
+     p-valeur : calculer ou lire une p-valeur
+     non-rejet : ce que veut dire un résultat non significatif -->
+<div class="question">
+  <p class="enonce">Une étude compare l'anxiété d'étudiants de première et de troisième année. Que dit l'hypothèse nulle ?</p>
+  <ol class="choix">
+    <li>Les deux groupes interrogés ont exactement la même moyenne d'anxiété</li>
+    <li data-correct>Dans la population, l'anxiété moyenne est la même dans les deux années</li>
+    <li>L'écart observé entre les deux groupes vient d'une erreur de mesure</li>
+    <li>L'étude ne trouvera aucun résultat significatif entre les deux années</li>
+  </ol>
+  <p class="explication">L'hypothèse nulle porte sur la population, pas sur les groupes interrogés. Elle dit qu'il n'y a aucune différence entre les deux années. Le test regarde ensuite si l'écart observé serait rare dans ce cas.</p>
+  <div class="rappel">
+    <p>Un test part de l'hypothèse nulle H₀, selon laquelle il n'y a aucune différence entre les groupes dans la population.</p>
+    <p class="exemple">Pour l'étude sur les écrans au lit, H₀ dit qu'avec ou sans écran, les étudiants dorment autant en moyenne.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="p-valeur">
+  <p class="enonce">On simule 1&nbsp;000 études où l'hypothèse nulle est vraie. 30 d'entre elles donnent un écart au moins aussi grand que celui de l'étude réalisée. Que vaut environ la p-valeur ?</p>
+  <ol class="choix" data-fixe>
+    <li>0,003</li>
+    <li data-correct>0,03</li>
+    <li>0,30</li>
+    <li>0,97</li>
+  </ol>
+  <p class="explication">La p-valeur est la part des études, sous H₀, qui donnent un écart au moins aussi grand que celui observé. Ici, 30 sur 1&nbsp;000, soit 0,03.</p>
+  <div class="rappel">
+    <p>La p-valeur est la probabilité d'obtenir un écart au moins aussi grand que celui observé, si H₀ est vraie.</p>
+    <p class="exemple">Si 15 études simulées sur 1&nbsp;000 donnent un écart au moins aussi grand que l'écart observé, la p-valeur vaut environ 15 ÷ 1&nbsp;000 = 0,015.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="p-valeur">
+  <p class="enonce">Une étude compare deux groupes et trouve p = 0,04. Quelle phrase est juste ?</p>
+  <ol class="choix">
+    <li>Il y a 4&nbsp;% de chances que l'hypothèse nulle soit vraie dans la population</li>
+    <li>Il y a 96&nbsp;% de chances que la différence observée existe aussi dans la population</li>
+    <li data-correct>Sans aucune différence, 4&nbsp;% des études trouveraient un écart au moins aussi grand</li>
+    <li>La différence entre les deux groupes vaut 4&nbsp;% de la moyenne des participants</li>
+  </ol>
+  <p class="explication">La p-valeur se calcule en supposant H₀ vraie. Elle dit qu'un écart au moins aussi grand n'apparaîtrait que dans 4&nbsp;% des études s'il n'y avait aucune différence. Elle ne peut donc pas donner la probabilité que H₀ soit vraie, ni celle que l'effet soit réel.</p>
+  <div class="rappel">
+    <p>La p-valeur dit à quel point l'écart observé serait surprenant si H₀ était vraie. Ce n'est pas la probabilité que H₀ soit vraie.</p>
+    <p class="exemple">Avec p = 0,02, sans aucune différence dans la population, 2&nbsp;études sur 100 trouveraient un écart au moins aussi grand.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="non-rejet">
+  <p class="enonce">Avec un seuil α de 5&nbsp;%, une étude trouve p = 0,12. Que conclut-on ?</p>
+  <ol class="choix">
+    <li>On rejette H₀, et la différence est significative</li>
+    <li data-correct>On ne rejette pas H₀, le résultat n'est pas significatif</li>
+    <li>On accepte H₀, il n'y a aucune différence entre les groupes</li>
+    <li>On refait l'étude jusqu'à obtenir une p-valeur sous 0,05</li>
+  </ol>
+  <p class="explication">0,12 est supérieur à 0,05, donc on ne rejette pas H₀. On ne dit pas pour autant qu'on l'accepte. L'étude n'a simplement pas assez d'éléments pour conclure. Refaire l'étude jusqu'à tomber sous 0,05 multiplierait les erreurs de type I.</p>
+  <div class="rappel">
+    <p>Si p est inférieure ou égale à α, on rejette H₀ et le résultat est significatif. Sinon, on ne rejette pas H₀, ce qui ne prouve pas qu'elle est vraie.</p>
+    <p class="exemple">Avec α = 5&nbsp;%, p = 0,03 est significatif, p = 0,08 ne l'est pas.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="erreurs">
+  <p class="enonce">Il n'y a en réalité aucune différence entre deux méthodes de révision, mais une étude conclut à une différence significative. De quoi s'agit-il ?</p>
+  <ol class="choix" data-fixe>
+    <li>D'une bonne décision</li>
+    <li data-correct>D'une erreur de type I</li>
+    <li>D'une erreur de type II</li>
+  </ol>
+  <p class="explication">L'étude voit une différence qui n'existe pas. C'est une erreur de type I. Quand H₀ est vraie, elle arrive avec une probabilité égale à α, une étude sur vingt avec α = 5&nbsp;%.</p>
+  <div class="rappel">
+    <p>Rejeter H₀ alors qu'elle est vraie, c'est une erreur de type I. Ne pas la rejeter alors qu'une vraie différence existe, c'est une erreur de type II.</p>
+    <p class="exemple">Au tribunal, condamner un innocent est une erreur de type I, acquitter un coupable une erreur de type II.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="erreurs">
+  <p class="enonce">Un entraînement améliore vraiment la mémoire, mais une étude sur 12 personnes ne trouve pas d'effet significatif. De quoi s'agit-il ?</p>
+  <ol class="choix" data-fixe>
+    <li>D'une bonne décision</li>
+    <li>D'une erreur de type I</li>
+    <li data-correct>D'une erreur de type II</li>
+  </ol>
+  <p class="explication">L'étude passe à côté d'une différence qui existe. C'est une erreur de type II. Avec seulement 12 personnes, elle est fréquente.</p>
+  <div class="rappel">
+    <p>Rejeter H₀ alors qu'elle est vraie, c'est une erreur de type I. Ne pas la rejeter alors qu'une vraie différence existe, c'est une erreur de type II.</p>
+    <p class="exemple">Au tribunal, condamner un innocent est une erreur de type I, acquitter un coupable une erreur de type II.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une équipe passe son seuil α de 5&nbsp;% à 1&nbsp;%, sans changer le nombre de participants. Qu'est-ce qui change ?</p>
+  <ol class="choix">
+    <li data-correct>Moins d'erreurs de type I, mais plus d'erreurs de type II</li>
+    <li>Moins d'erreurs de type I, et moins d'erreurs de type II</li>
+    <li>Plus d'erreurs de type I, mais moins d'erreurs de type II</li>
+    <li>Rien, puisque les données et la p-valeur restent les mêmes</li>
+  </ol>
+  <p class="explication">Avec α = 1&nbsp;%, il faut un écart plus rare sous H₀ pour conclure. On se trompe moins souvent quand il n'y a aucune différence, mais on passe plus souvent à côté des vraies différences.</p>
+  <div class="rappel">
+    <p>Quand H₀ est vraie, la probabilité d'une erreur de type I vaut α. Baisser α la réduit, mais augmente le risque d'erreur de type II, sauf si l'on ajoute des participants.</p>
+    <p class="exemple">Avec 20 étudiants par groupe et une vraie différence de 1&nbsp;h, environ 77&nbsp;% des études la détectent avec α = 5&nbsp;%, et 53&nbsp;% avec α = 1&nbsp;%.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="non-rejet">
+  <p class="enonce">Une étude sur 15 personnes ne trouve pas d'effet significatif de la musique sur la concentration (p = 0,25). Que peut-on en dire ?</p>
+  <ol class="choix">
+    <li>La musique n'a aucun effet sur la concentration des étudiants</li>
+    <li data-correct>L'étude ne permet pas de conclure, un effet reste possible</li>
+    <li>La musique a un effet, mais il touche moins de 25&nbsp;% des gens</li>
+    <li>Il y a 25&nbsp;% de chances que la musique change la concentration</li>
+  </ol>
+  <p class="explication">Un résultat non significatif ne prouve pas l'absence d'effet. Avec 15 personnes, un effet modeste passe facilement inaperçu. L'étude dit seulement qu'elle n'a pas assez d'éléments pour rejeter H₀.</p>
+  <div class="rappel">
+    <p>Ne pas rejeter H₀ ne veut pas dire qu'elle est vraie, comme un acquittement ne prouve pas l'innocence.</p>
+    <p class="exemple">Une petite étude sur un vrai effet donne souvent un résultat non significatif. C'est une erreur de type II.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une enquête sur 50&nbsp;000 étudiants trouve que ceux qui boivent du café le soir dorment 3 minutes de moins (p &lt; 0,001). Que retenir ?</p>
+  <ol class="choix">
+    <li>L'écart est significatif, donc le café a un effet important sur le sommeil</li>
+    <li data-correct>L'écart est significatif, mais minuscule, et sa cause reste incertaine</li>
+    <li>L'écart n'est pas significatif, car 3 minutes de sommeil, c'est très peu</li>
+    <li>Avec une p-valeur aussi petite, l'écart ne peut pas être dû au hasard</li>
+  </ol>
+  <p class="explication">Avec 50&nbsp;000 étudiants, même un écart minuscule devient significatif. La p-valeur ne dit pas la taille de l'écart. Et comme les étudiants ont choisi de boire du café ou non, d'autres différences entre eux peuvent expliquer l'écart.</p>
+  <div class="rappel">
+    <p>Significatif ne veut dire ni important, ni causal. Pour juger de l'importance, on regarde la taille de l'écart. Pour parler de cause, il faut manipuler la VI, puis répartir les participants au hasard entre les groupes.</p>
+    <p class="exemple">Dans l'étude sur les écrans au lit, les étudiants n'ont pas été répartis au hasard. Ceux qui regardent un écran diffèrent peut-être aussi par leur stress ou leurs horaires.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Avec 20 étudiants par groupe et une vraie différence de 0,5&nbsp;h, 27 études sur 100 détectent cette différence au seuil de 5&nbsp;%. Que vaut la puissance du test ?</p>
+  <ol class="choix" data-fixe>
+    <li>0,05</li>
+    <li data-correct>0,27</li>
+    <li>0,73</li>
+    <li>0,95</li>
+  </ol>
+  <p class="explication">La puissance est la part des études qui détectent une différence qui existe vraiment, ici 27 sur 100. Les 73 autres font une erreur de type II, donc β vaut 0,73 et la puissance 1 − β = 0,27.</p>
+  <div class="rappel">
+    <p>La puissance d'un test est la probabilité de détecter une différence qui existe vraiment. Elle vaut 1 − β, et augmente surtout avec le nombre de participants.</p>
+    <p class="exemple">Avec une vraie différence de 1&nbsp;h au lieu de 0,5&nbsp;h, environ 77 études sur 100 la détectent avec les mêmes 20 étudiants par groupe.</p>
+  </div>
+</div>

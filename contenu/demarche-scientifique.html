@@ -1,0 +1,99 @@
+<!--
+  Notion « Les cinq étapes d'une recherche »
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte (étapes, cartes,
+  situations) peut être modifié, mais pas les attributs data-widget et data-config.
+-->
+
+<section data-titre="L'essentiel">
+  <p>En psychologie, on cherche à comprendre le comportement humain, les émotions, les pensées ou les relations sociales. Pour y arriver, on recueille des données sur beaucoup de personnes plutôt que sur quelques cas isolés, on compare des groupes et on teste des hypothèses. C'est là que les statistiques deviennent indispensables.</p>
+  <p>Comme toute science, la psychologie suit une démarche rigoureuse, qui se déroule généralement en <strong>cinq étapes</strong>. Touchez une étape du schéma pour la découvrir, avec l'exemple du glossaire sur le sommeil et le stress des étudiants.</p>
+  <div data-widget="cycle">
+    <div class="etape" data-titre="Observer" data-court="Observer">
+      <p class="quoi">Tout commence par un comportement, un phénomène ou une situation qu'on remarque et qui soulève des questions.</p>
+      <p class="exemple">On remarque que certains étudiants ont l'air plus stressés que d'autres avant un examen.</p>
+      <p class="stats">Pas encore de calcul à cette étape. On a remarqué quelque chose, mais on ne l'a pas encore mesuré.</p>
+    </div>
+    <div class="etape" data-titre="Formuler une question ou une hypothèse" data-court="Formuler">
+      <p class="quoi">À partir de ces observations, on se pose une question précise, qu'on appelle la <strong>question de recherche</strong>. On peut aussi formuler une <strong>hypothèse</strong>.</p>
+      <p class="exemple">La question pourrait être « Les étudiants qui dorment plus sont-ils moins stressés ? ». L'hypothèse correspondante serait « Les étudiants qui dorment plus sont moins stressés avant un examen ».</p>
+      <p class="stats">Une bonne question indique déjà ce qu'il faudra mesurer, ici le sommeil et le stress.</p>
+    </div>
+    <div class="etape" data-titre="Recueillir des données" data-court="Recueillir">
+      <p class="quoi">Pour répondre à la question, on met en place un <strong>protocole</strong>. On décide qui interroger, quoi mesurer et comment. Les mesures obtenues sont les <strong>données</strong> de l'étude.</p>
+      <p class="exemple">On mesure le nombre d'heures de sommeil et le niveau de stress de plusieurs étudiants.</p>
+      <p class="stats">Tout dépend de la qualité des données, donc de qui l'on interroge et de la façon dont on mesure. Le chapitre suivant y est consacré.</p>
+    </div>
+    <div class="etape" data-titre="Analyser les données" data-court="Analyser" data-cle>
+      <p class="quoi">C'est ici que les statistiques interviennent. Elles servent à résumer et organiser les données, puis à repérer des tendances ou des différences entre les personnes ou entre les groupes.</p>
+      <p class="exemple">On calcule la moyenne d'heures de sommeil, puis on compare le stress des étudiants qui dorment peu avec celui des étudiants qui dorment beaucoup.</p>
+      <p class="stats">Moyenne, médiane, dispersion, graphiques… La plupart des notions de ce glossaire servent cette étape.</p>
+    </div>
+    <div class="etape" data-titre="Conclure et interpréter" data-court="Conclure">
+      <p class="quoi">On interprète les résultats pour répondre à la question de départ, en tenant compte des limites de l'étude et en cherchant de nouvelles pistes.</p>
+      <p class="exemple">On conclut qu'il existe, ou non, un lien entre le sommeil et le stress chez les étudiants interrogés.</p>
+      <p class="stats">C'est le chercheur qui interprète les chiffres pour conclure. Et une conclusion amène souvent de nouvelles questions, ce qui relance la boucle.</p>
+    </div>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Mener une mini-recherche">
+      <p>Menez vous-même l'étude du glossaire, de l'observation jusqu'à la conclusion. Les données sont simulées, et chaque nouveau recueil interroge d'autres étudiants.</p>
+      <div data-widget="mini-recherche"></div>
+    </div>
+    <div class="variante" data-titre="Remettre les étapes dans l'ordre">
+      <p>Les étapes de ces trois recherches ont été mélangées. Remettez-les dans l'ordre de la démarche.</p>
+      <div data-widget="ordre" data-config='{"id": "ordre-etapes", "etapes": ["Observer", "Formuler", "Recueillir", "Analyser", "Conclure"]}'>
+        <ol class="etude" data-titre="Sommeil et stress" data-note="C'est l'exemple du glossaire. Remarquez que la conclusion reste prudente sur ce qui influence quoi.">
+          <li>Avant les partiels, certains étudiants de la promo ont l'air beaucoup plus tendus que d'autres.</li>
+          <li>On se demande si les étudiants qui dorment plus sont moins stressés avant un examen.</li>
+          <li>Le matin d'un examen, 60 étudiants indiquent leurs heures de sommeil et notent leur stress de 0 à 10.</li>
+          <li>On compare le stress moyen de ceux qui ont dormi moins de 7 heures et de ceux qui ont dormi plus.</li>
+          <li>Les étudiants qui dormaient plus étaient en moyenne moins stressés. Reste à savoir si le sommeil protège du stress ou si c'est le stress qui empêche de dormir.</li>
+        </ol>
+        <ol class="etude" data-titre="Musique et concentration" data-note="Les temps de 520, 490 et 560 ms sont ceux du tableau du glossaire. Vous retrouverez cette étude dans les chapitres suivants.">
+          <li>Une amie dit qu'elle travaille mieux en musique, alors qu'un autre ne supporte que le silence.</li>
+          <li>On fait l'hypothèse que le type de musique écoutée modifie la concentration.</li>
+          <li>90 participants font une tâche d'attention, chacun dans une seule condition (sans musique, musique classique ou rock). On relève leurs temps de réaction.</li>
+          <li>On calcule le temps de réaction moyen de chaque groupe. On obtient 520 ms sans musique, 490 ms avec du classique et 560 ms avec du rock.</li>
+          <li>Dans cette étude, les participants étaient en moyenne un peu plus rapides avec la musique classique. D'autres études devront confirmer ce résultat.</li>
+        </ol>
+        <ol class="etude" data-titre="Réseaux sociaux et humeur" data-note="La conclusion envisage l'explication inverse. C'est peut-être le moral qui pousse à rester sur les réseaux, et pas l'inverse.">
+          <li>Après une soirée passée sur les réseaux sociaux, plusieurs amis disent se sentir un peu moroses.</li>
+          <li>On se demande si le temps passé sur les réseaux sociaux est lié à l'humeur du soir.</li>
+          <li>Pendant une semaine, 120 volontaires notent chaque soir leur temps passé sur les réseaux et leur humeur, de 1 à 10.</li>
+          <li>On compare l'humeur moyenne des soirées avec plus de 2 heures de réseaux et celle des soirées avec moins.</li>
+          <li>Les soirées avec plus de 2 heures de réseaux vont de pair avec une humeur un peu plus basse. Mais c'est peut-être quand on a le moral bas qu'on reste plus longtemps sur son téléphone.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Vous suivez souvent cette démarche sans le savoir, dès que vous vous posez une question sur votre quotidien et que vous cherchez à y répondre avec des faits plutôt qu'avec une impression.</p>
+  <p>Retrouvez l'étape qui correspond à chacune de ces situations.</p>
+  <div data-widget="classer" data-config='{"id": "etapes-quotidien", "categories": ["Observer", "Formuler", "Recueillir", "Analyser", "Conclure"], "consigne": "À quelle étape de la démarche cette situation correspond-elle ?", "fin": {"parfait": "Parfait, vous reconnaissez chaque étape de la démarche.", "bien": "Très bien. Relisez les explications des situations ratées, car elles se ressemblent souvent deux à deux.", "revoir": "Les étapes se ressemblent au début. Revoyez le schéma des cinq étapes plus haut, puis retentez votre chance."}}'>
+    <p class="item" data-cat="0" data-expl="Vous partez d'un constat sur une situation réelle, sans encore poser de question précise. C'est une observation.">Vous remarquez que vous dormez mal la veille des partiels.</p>
+    <p class="item" data-cat="0" data-expl="Ce constat soulève des questions, mais rien n'est encore mesuré. C'est le point de départ de la démarche.">Une infirmière constate que les patients reçus le matin semblent moins anxieux que ceux de l'après-midi.</p>
+    <p class="item" data-cat="1" data-expl="C'est une question précise, et on pourra y répondre en recueillant des données.">Vous vous demandez si le café bu le soir raccourcit vos nuits.</p>
+    <p class="item" data-cat="1" data-expl="C'est une hypothèse, une réponse provisoire que les données viendront soutenir ou non.">Une enseignante pense que les étudiants qui révisent en groupe réussissent mieux l'examen, et veut le vérifier.</p>
+    <p class="item" data-cat="2" data-expl="Vous suivez un protocole et vous mesurez. Ces mesures sont les données de l'étude.">Pendant deux semaines, vous notez chaque matin vos heures de sommeil et le nombre de cafés bus la veille.</p>
+    <p class="item" data-cat="2" data-expl="Avec un questionnaire et des notes relevées, on recueille des données sur beaucoup de personnes.">200 étudiants répondent à un questionnaire sur leur façon de réviser, puis on relève leur note à l'examen.</p>
+    <p class="item" data-cat="3" data-expl="Résumer les données par une moyenne et comparer deux situations, c'est l'analyse. C'est là qu'interviennent les statistiques.">Vous calculez votre durée moyenne de sommeil les soirs avec café et les soirs sans café.</p>
+    <p class="item" data-cat="3" data-expl="Représenter les données par un graphique, c'est déjà commencer à les analyser.">On trace un graphique de l'anxiété des patients selon l'heure de leur rendez-vous.</p>
+    <p class="item" data-cat="4" data-expl="Vous interprétez le résultat pour répondre à la question, en pensant aux limites. Les révisions pourraient expliquer à la fois le café et les nuits courtes.">Les soirs avec café, vous avez dormi en moyenne 50 minutes de moins. Mais c'étaient aussi souvent des soirs de révision.</p>
+    <p class="item" data-cat="4" data-expl="L'équipe répond à la question de départ en restant prudente, et propose une nouvelle piste.">L'équipe conclut que, dans son échantillon, réviser en groupe allait de pair avec de meilleures notes, et propose de refaire l'étude dans une autre université.</p>
+  </div>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Une recherche suit cinq étapes. On <strong>observe</strong>, on <strong>formule</strong> une question ou une hypothèse, on <strong>recueille</strong> des données, on les <strong>analyse</strong>, puis on <strong>conclut</strong>.</li>
+    <li>Une bonne question de recherche est précise. Elle indique ce que l'on va mesurer, et sur qui.</li>
+    <li>Les statistiques interviennent surtout pendant l'analyse, pour résumer les données et repérer des tendances ou des différences.</li>
+    <li>Conclure, c'est répondre à la question de départ en tenant compte des limites de l'étude. Une conclusion amène souvent de nouvelles questions.</li>
+  </ul>
+</section>

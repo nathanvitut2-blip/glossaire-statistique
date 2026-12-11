@@ -1,0 +1,112 @@
+<!-- Questions d'entraînement de la notion « Moyenne, médiane et mode » (moyenne-mediane-mode). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel montré en cas d'erreur, avec un exemple de la vie de tous les jours. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     sommeil : questions qui parlent de sommeil (pour varier les contextes) -->
+<div class="question">
+  <p class="enonce">Cinq étudiants obtiennent 8, 9, 10, 11 et 30 à un test noté sur 30. Quel indice décrit le mieux la note « typique » du groupe ?</p>
+  <ol class="choix" data-fixe>
+    <li>La moyenne (13,6)</li>
+    <li data-correct>La médiane (10)</li>
+    <li>Le mode</li>
+  </ol>
+  <p class="explication">La note de 30 tire la moyenne vers le haut, si bien que quatre étudiants sur cinq sont en dessous. La médiane, 10, reste au centre du groupe. Il n'y a pas de mode, car toutes les notes sont différentes.</p>
+  <div class="rappel">
+    <p>La moyenne tient compte de toutes les valeurs, si bien qu'une seule valeur très éloignée peut la tirer vers elle. La médiane ne dépend que de la valeur du milieu, si bien qu'elle reste au centre du groupe.</p>
+    <p class="exemple">Cinq amis mettent 15, 20, 20, 25 et 120 minutes pour venir à une soirée, car le dernier est resté bloqué dans un train en panne. Le trajet moyen dure 40 minutes, alors que le trajet médian, 20 minutes, décrit bien ce qui se passe d'habitude.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Quelle est la médiane de la série 4, 7, 7, 9 ?</p>
+  <ol class="choix" data-fixe>
+    <li>6,75</li>
+    <li data-correct>7</li>
+    <li>8</li>
+  </ol>
+  <p class="explication">Il y a 4 valeurs, un nombre pair. On fait donc la moyenne des deux valeurs centrales, (7 + 7) ÷ 2 = 7. Le nombre 6,75 est la moyenne de la série, pas sa médiane.</p>
+  <div class="rappel">
+    <p>Pour trouver la médiane, on range les valeurs dans l'ordre croissant et on prend celle du milieu. Avec un nombre pair de valeurs, il y en a deux au milieu, et la médiane est leur moyenne.</p>
+    <p class="exemple">Vous dormez 6, 7, 8 et 9 heures quatre nuits de suite. Les deux valeurs du milieu sont 7 et 8, et la médiane vaut donc 7,5 heures.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">On relève la couleur des yeux des étudiants d'un groupe de TD. Quel indice de tendance centrale peut-on utiliser ?</p>
+  <ol class="choix" data-fixe>
+    <li>La moyenne</li>
+    <li>La médiane</li>
+    <li data-correct>Le mode</li>
+    <li>Les trois</li>
+  </ol>
+  <p class="explication">La couleur des yeux est une variable qualitative nominale, dont les catégories n'ont pas d'ordre. On ne peut ni les additionner (moyenne) ni les ranger (médiane). On peut seulement repérer la catégorie la plus fréquente, c'est-à-dire le mode.</p>
+  <div class="rappel">
+    <p>Le mode est la valeur qui revient le plus souvent, et on le trouve en comptant, sans aucun calcul. Il reste donc utilisable quand les valeurs sont des catégories sans ordre, qu'on ne peut ni additionner ni ranger.</p>
+    <p class="exemple">Un glacier qui note les parfums vendus dans la journée ne peut pas calculer un « parfum moyen ». Il peut en revanche dire quel parfum s'est le plus vendu, et c'est le mode de sa journée.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">On a demandé à 20 étudiants combien de cafés ils boivent par jour. Les réponses sont 0 café (5 étudiants), 1 café (8 étudiants), 2 cafés (4 étudiants) et 3 cafés (3 étudiants). Quel est le mode ?</p>
+  <ol class="choix" data-fixe>
+    <li data-correct>1 café</li>
+    <li>1,25 café</li>
+    <li>2 cafés</li>
+    <li>8 cafés</li>
+  </ol>
+  <p class="explication">La réponse la plus souvent donnée est « 1 café », choisie par 8 étudiants sur 20. Le nombre 8 compte des étudiants, et non des cafés. Quant à 1,25 café, c'est la moyenne de la série.</p>
+  <div class="rappel">
+    <p>Le mode est la valeur qui revient le plus souvent dans une série. Quand les réponses sont présentées avec le nombre de personnes qui les ont données, le mode est une réponse, et non un nombre de personnes.</p>
+    <p class="exemple">Dans votre immeuble, 12 foyers ont un chat, 7 un chien et 3 un poisson rouge. L'animal le plus fréquent est le chat, et 12 indique seulement combien de foyers en ont un.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Quatre participants ont des temps de réaction de 400, 420, 440 et 460&nbsp;ms. Leur moyenne et leur médiane valent 430&nbsp;ms. Un cinquième participant, distrait, met 1&nbsp;280&nbsp;ms. Que deviennent la moyenne et la médiane ?</p>
+  <ol class="choix">
+    <li>Elles passent toutes les deux à environ 600&nbsp;ms.</li>
+    <li>La médiane monte à 600&nbsp;ms, alors que la moyenne ne monte qu'à 440&nbsp;ms.</li>
+    <li>Aucune des deux ne bouge, car un seul participant a été ajouté.</li>
+    <li data-correct>La moyenne monte à 600&nbsp;ms, alors que la médiane ne monte qu'à 440&nbsp;ms.</li>
+  </ol>
+  <p class="explication">Les cinq temps font 3&nbsp;000&nbsp;ms au total, et la moyenne vaut donc 3&nbsp;000 ÷ 5 = 600&nbsp;ms. Une fois les temps rangés, la valeur du milieu est la troisième, 440&nbsp;ms. Un seul participant très lent a tiré la moyenne vers le haut, alors que la médiane a à peine bougé.</p>
+  <div class="rappel">
+    <p>La moyenne additionne toutes les valeurs, et une seule valeur extrême suffit à la déplacer beaucoup. La médiane ne regarde que la valeur du milieu, une fois les valeurs rangées, et elle bouge à peine quand on ajoute une valeur extrême.</p>
+    <p class="exemple">Au guichet de la poste, quatre clients passent en 2 à 3 minutes, puis un cinquième reste 20 minutes pour un colis perdu. Le temps moyen grimpe, alors que le temps médian reste entre 2 et 3 minutes.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Deux restaurants ont chacun reçu 10 avis, notés de 1 à 5. Le premier a reçu dix fois la note 3. Le second a reçu cinq fois la note 1 et cinq fois la note 5. Quel indice montre que ces deux séries sont très différentes ?</p>
+  <ol class="choix" data-fixe>
+    <li>La moyenne</li>
+    <li>La médiane</li>
+    <li data-correct>Le mode</li>
+  </ol>
+  <p class="explication">Les deux séries ont une moyenne de 3 et une médiane de 3. Le mode vaut 3 pour le premier restaurant, alors que le second a deux modes, 1 et 5. Ses clients adorent ou détestent, et la dispersion des notes le montrerait aussi.</p>
+  <div class="rappel">
+    <p>Deux séries peuvent avoir la même moyenne, et même la même médiane, tout en étant très différentes. Une série qui a plusieurs modes, dite multimodale, cache souvent des groupes bien distincts.</p>
+    <p class="exemple">Une salle de sport est bondée à 7 h et à 18 h, et presque vide le reste du temps. L'heure moyenne de passage tombe vers midi et demi, un moment où il n'y a presque personne.</p>
+  </div>
+</div>
+<div class="question" data-famille="sommeil">
+  <p class="enonce">Sept étudiants ont dormi 8, 5, 7, 4, 9, 6 et 5 heures la veille d'un examen, dans l'ordre où ils ont répondu. Quelle est la médiane ?</p>
+  <ol class="choix" data-fixe>
+    <li>4 heures</li>
+    <li>5 heures</li>
+    <li data-correct>6 heures</li>
+    <li>6,3 heures</li>
+  </ol>
+  <p class="explication">Une fois rangées, les valeurs donnent 4, 5, 5, 6, 7, 8, 9, et la quatrième, au milieu, vaut 6. Le 4 est la valeur placée au milieu de la liste avant de la ranger. Le 5 est le mode, et 6,3 est à peu près la moyenne.</p>
+  <div class="rappel">
+    <p>La médiane est la valeur du milieu, une fois les valeurs rangées de la plus petite à la plus grande. La moitié des valeurs se trouve alors en dessous, et l'autre moitié au-dessus.</p>
+    <p class="exemple">Pour trouver la taille médiane de cinq amis, on les aligne d'abord du plus petit au plus grand, puis on regarde celui du milieu. Celui qui est au milieu de la photo ne convient pas forcément.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Une étude relève les temps de réaction de 500 participants, en millisecondes. Presque tous les temps sont différents. Comment repérer le mode ?</p>
+  <ol class="choix">
+    <li data-correct>On regroupe les temps par tranches, et on prend la tranche la plus fréquente.</li>
+    <li>On prend le temps le plus long, car c'est celui qui se remarque le plus.</li>
+    <li>On range les temps dans l'ordre, et on prend celui du milieu.</li>
+    <li>On ne peut pas, car le mode n'existe que pour les variables qualitatives.</li>
+  </ol>
+  <p class="explication">Quand presque toutes les valeurs sont différentes, aucune ne revient vraiment plus souvent que les autres. On regroupe alors les temps par tranches, et le mode correspond à la barre la plus haute du graphique. Prendre le temps du milieu donnerait la médiane.</p>
+  <div class="rappel">
+    <p>Le mode est la valeur, ou la tranche de valeurs, qui revient le plus souvent. Il existe aussi pour des nombres, mais avec des mesures très précises, on le cherche parmi des tranches plutôt que parmi des valeurs exactes.</p>
+    <p class="exemple">Vous ne vous couchez jamais exactement à la même minute. Mais en regroupant vos heures de coucher par demi-heure, vous verrez vite quelle tranche revient le plus souvent, par exemple entre 23 h et 23 h 30.</p>
+  </div>
+</div>

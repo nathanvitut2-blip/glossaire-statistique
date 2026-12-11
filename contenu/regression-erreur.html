@@ -1,0 +1,74 @@
+<!--
+  Notion « Mesurer l'erreur » (deuxième notion du chapitre « Le modèle de régression »)
+  Choix de fond :
+    - mêmes 30 étudiants, mêmes poignées et mêmes personnages que « Une droite qui prédit ». On mesure la qualité de la
+      droite : erreur d'un étudiant = note réelle − note prédite ; erreur totale = somme des carrés des erreurs ;
+      la droite plate (la moyenne) sert de comparaison. Pas de F ni de PRE (« comparer-deux »), mais la part d'erreur
+      supprimée est le R², dit « part de la variabilité expliquée », avec une phrase sur le sens statistique d'« expliquer » ;
+    - « erreur » (src/widgets/erreur.js) : erreur totale de la droite plate 339,4 ; droite au plus près 190,3, soit
+      43,9 % supprimés ; une droite de pente 3 par la moyenne fait pire (349,0). Les erreurs se voient en traits
+      ou en carrés (aire = erreur au carré) ;
+    - 339,4 / 30 = 11,3 est la variance des notes (division par n, comme au chapitre 3) ;
+    - les deux jeux de tri sont des « classer » (data-cat : l'indice de la bonne catégorie, data-expl : l'explication).
+  Les questions d'entraînement sont dans contenu/quiz/regression-erreur.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>La notion précédente a posé une droite sur les 30 étudiants. Mais comment savoir si une droite est bonne&nbsp;? On regarde de combien elle se trompe pour chaque étudiant. Tout le monde ne se trompe pas de la même façon, donc il faut un chiffre qui résume toutes ces erreurs.</p>
+
+  <div class="duo">
+    <div class="carte-def" data-couleur="moyenne">
+      <h3><span class="pastille"></span>L'erreur d'un étudiant</h3>
+      <p>La note qu'il a eue moins la note que la droite prédisait. Si Léa a eu 9 et que la droite prédisait 7,8, son erreur est de +1,2.</p>
+    </div>
+    <div class="carte-def" data-couleur="mode">
+      <h3><span class="pastille"></span>L'erreur totale</h3>
+      <p>On élève chaque erreur au carré, puis on additionne les 30 carrés. Les erreurs positives et négatives ne s'annulent plus, et les grosses erreurs pèsent beaucoup plus que les petites. D'autres mesures éviteraient aussi l'annulation, mais le carré est celui qui mène à la moyenne et à la droite des moindres carrés.</p>
+    </div>
+  </div>
+
+  <p>Chaque trait orange est l'erreur d'un étudiant, la distance entre son point et la droite. Déplacez les points violets pour faire baisser l'erreur totale. Passez en carrés pour voir l'aire de chaque erreur. Une erreur deux fois plus grande donne un carré quatre fois plus grand.</p>
+  <div data-widget="erreur" data-config='{"id": "erreur-droite"}'></div>
+
+  <p>La droite plate sert de point de comparaison. Elle prédit la même note, la moyenne, à tout le monde. Son erreur totale (339,4) mesure donc la variabilité des notes. En la divisant par 30, on retrouve la variance du chapitre 3, 11,3.</p>
+  <p>Votre droite se juge par rapport à celle-là. La part d'erreur qu'elle supprime s'appelle le <strong>R²</strong>. Avec la meilleure droite, l'erreur tombe à 190,3, soit 44&nbsp;% de moins. On dit que le sommeil <strong>explique 44&nbsp;% de la variabilité</strong> des notes. Les 56&nbsp;% restants viennent d'autres facteurs que ce modèle ne contient pas, du hasard et des erreurs de mesure.</p>
+  <p>Attention au mot « expliquer ». En statistique, il veut dire « permettre de prédire ». Il ne dit rien de la cause. Ici, le sommeil est une VI invoquée, et les étudiants qui dorment plus diffèrent peut-être aussi par leur travail ou leur stress. Une phrase plus prudente serait « 44&nbsp;% de la variabilité des notes est liée au sommeil ».</p>
+  <p>La droite qui rend l'erreur totale la plus petite possible existe toujours, et le logiciel la calcule pour vous. On l'appelle la droite des moindres carrés. Vous avez pu la voir avec le bouton « Droite au plus près », et aucune autre droite ne fait mieux.</p>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+        <div class="variante" data-titre="Le signe de l'erreur">
+      <p>Léa, Samir et Inès, les trois nouveaux étudiants de « Une droite qui prédit », ont passé l'examen. La droite au plus près prédisait 7,8 pour Léa, 10,0 pour Samir et 12,3 pour Inès. Placez leur vraie note d'après les défis, et regardez le signe de chaque erreur.</p>
+      <div data-widget="placer-note" data-config='{"id": "placer-note"}'></div>
+    </div>
+    <div class="variante" data-titre="Juste ou fausse ?">
+      <p>Pour chaque phrase sur l'erreur totale et la part d'erreur supprimée, dites si elle est juste ou fausse.</p>
+      <div data-widget="classer" data-config='{"id": "erreur-phrases", "categories": ["Juste", "Fausse"], "libelle": "Phrase", "consigne": "Cette phrase est-elle juste ?", "fin": {"parfait": "Parfait, vous maîtrisez l’erreur totale et la part d’erreur supprimée.", "bien": "Très bien. Relisez les explications des phrases ratées. Pensez à l’aire des carrés, et à la droite plate qui sert de point de comparaison.", "revoir": "Relisez la partie « L’essentiel » : l’erreur totale additionne des carrés, et la part d’erreur supprimée compare votre droite à la droite plate. Puis retentez votre chance."}}'>
+        <p class="item" data-cat="1" data-expl="Une erreur de +2 et une erreur de −2 donnent chacune un carré de 4. L'erreur totale vaut 8, elles ne s'annulent pas.">Une erreur de +2 et une erreur de −2 s'annulent dans l'erreur totale.</p>
+        <p class="item" data-cat="0" data-expl="2 au carré fait 4 et 4 au carré fait 16. Une erreur deux fois plus grande compte quatre fois plus.">Une erreur de 4 points compte quatre fois plus dans l'erreur totale qu'une erreur de 2 points.</p>
+        <p class="item" data-cat="0" data-expl="Si chaque point est sur la droite, toutes les erreurs valent 0, donc l'erreur totale aussi.">Une droite qui passe par tous les points a une erreur totale de 0.</p>
+        <p class="item" data-cat="1" data-expl="La droite au plus près peut au pire coïncider avec la droite plate, jamais faire pire. Une droite posée à la main, en revanche, peut faire pire.">La droite qui passe au plus près des points peut faire pire que la droite plate.</p>
+        <p class="item" data-cat="1" data-expl="Le R² ne compte pas les étudiants bien prédits. Il dit quelle part de l'erreur de la droite plate la droite supprime.">Un R² de 44 % veut dire que la droite prédit juste pour 44 % des étudiants.</p>
+        <p class="item" data-cat="0" data-expl="La droite plate prédit la moyenne, donc son erreur totale mesure la variabilité des notes. Le R² est la part de cette variabilité que la droite supprime, la part liée au sommeil.">Un R² de 44 % veut dire que 44 % de la variabilité des notes est liée au sommeil.</p>
+        <p class="item" data-cat="1" data-expl="« Expliquer » a ici un sens statistique, permettre de prédire. Le sommeil n'a pas été manipulé, et les étudiants qui dorment plus diffèrent peut-être aussi par leur travail ou leur stress.">Un R² de 44 % prouve que dormir plus fait monter les notes.</p>
+        <p class="item" data-cat="0" data-expl="Si la droite ne fait pas mieux que la droite plate, connaître le sommeil n'apporte rien pour prédire la note.">Une droite dont l'erreur totale égale celle de la droite plate n'aide pas à prédire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Deux applications météo se trompent de 14&nbsp;° en tout sur une semaine. La première se trompe de 2&nbsp;° chaque jour. La seconde est exacte six jours, puis se trompe de 14&nbsp;° le septième.</p>
+  <p>Avec des carrés, la première obtient 7 × 4 = 28, et la seconde 14 × 14 = 196. Quand on élève au carré, une seule grosse erreur coûte beaucoup plus que beaucoup de petites. C'est voulu, car on préfère une droite qui évite les gros ratés.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>L'<strong>erreur</strong> d'un individu est sa valeur réelle moins la valeur prédite. Elle est positive s'il a plus que prévu, négative s'il a moins.</li>
+    <li>L'<strong>erreur totale</strong> additionne les carrés des erreurs. Les erreurs ne s'annulent pas, et les grosses pèsent beaucoup.</li>
+    <li>La droite plate (la moyenne) sert de comparaison. Son erreur totale mesure la <strong>variabilité</strong> des données.</li>
+    <li>Le <strong>R²</strong> est la part de cette variabilité que la droite supprime. Un R² de 44&nbsp;% veut dire que 44&nbsp;% de la variabilité est liée à la variable, pas que la droite prédit juste dans 44&nbsp;% des cas.</li>
+    <li>« Expliquer » veut dire « permettre de prédire », au sens statistique. Cela ne dit pas que la variable est la cause.</li>
+  </ul>
+</section>

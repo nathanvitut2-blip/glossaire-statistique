@@ -1,0 +1,91 @@
+<!-- Questions d'entraînement de la notion « Une droite qui prédit » (regression-droite). Même format que les autres fichiers de quiz. Familles (data-famille) : calcul : lire une prédiction ; extrapolation : sortir des valeurs observées. -->
+<div class="question">
+  <p class="enonce">Une droite prédit la note par « note prédite = 3 + 2 × heures ». Que vaut la pente ?</p>
+  <ol class="choix">
+    <li data-correct>2</li>
+    <li>3</li>
+    <li>5</li>
+    <li>0</li>
+  </ol>
+  <p class="explication">La pente est le nombre qui multiplie les heures. Chaque heure de sommeil en plus ajoute 2 points à la note prédite.</p>
+  <div class="rappel">
+    <p>La pente dit de combien la prédiction change quand on ajoute une unité.</p>
+    <p class="exemple">Dans « prix = 4 + 2 × km », la pente est 2 : chaque kilomètre ajoute 2 €.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="calcul">
+  <p class="enonce">Avec « note prédite = 3 + 2 × heures », quelle note la droite prédit-elle pour 6 h de sommeil ?</p>
+  <ol class="choix">
+    <li data-correct>15</li>
+    <li>12</li>
+    <li>9</li>
+    <li>18</li>
+  </ol>
+  <p class="explication">On remplace les heures par 6 : 3 + 2 × 6 = 15.</p>
+  <div class="rappel">
+    <p>Pour une prédiction, on remplace la variable par sa valeur dans l'équation de la droite.</p>
+    <p class="exemple">Un taxi à 4 € + 2 € par km coûte 4 + 2 × 5 = 14 € pour 5 km.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une droite a une pente de 0. Que prédit-elle ?</p>
+  <ol class="choix">
+    <li data-correct>La même valeur pour tout le monde, la moyenne</li>
+    <li>Une valeur qui baisse quand l'autre variable monte</li>
+    <li>La valeur 0 pour chaque individu</li>
+    <li>Une valeur qui double à chaque unité</li>
+  </ol>
+  <p class="explication">Sans pente, la prédiction ne dépend plus de l'autre variable. La droite est plate et prédit partout la même valeur, la moyenne.</p>
+  <div class="rappel">
+    <p>Une droite plate est le modèle le plus simple, la moyenne de tous.</p>
+    <p class="exemple">Si l'on répond « 10 » pour tous les élèves quelle que soit leur durée de sommeil, on utilise une droite plate.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">« Note prédite = −1 + 1,5 × heures ». Que dit le −1 pour 0 h de sommeil ?</p>
+  <ol class="choix">
+    <li data-correct>La droite prédit −1, ce qui n'a pas de sens pour une note</li>
+    <li>L'étudiant aura la note la plus basse possible</li>
+    <li>Chaque heure fait perdre 1 point</li>
+    <li>La pente est négative</li>
+  </ol>
+  <p class="explication">L'ordonnée à l'origine est la prédiction pour 0 h. Elle est ici impossible pour une note, ce qui arrive souvent : elle sert seulement au calcul.</p>
+  <div class="rappel">
+    <p>L'ordonnée à l'origine n'a pas toujours de sens concret, surtout si 0 est hors des valeurs observées.</p>
+    <p class="exemple">Une droite qui prédit la taille d'un enfant à partir de son âge peut donner un nombre bizarre pour l'âge 0.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="extrapolation">
+  <p class="enonce">Les étudiants de l'étude dorment d'environ 4,5 h à 9,5 h. Pour quelle durée la prédiction est-elle la moins fiable ?</p>
+  <ol class="choix">
+    <li data-correct>2 h</li>
+    <li>5 h</li>
+    <li>7 h</li>
+    <li>9 h</li>
+  </ol>
+  <p class="explication">2 h est loin de toutes les valeurs observées. La droite prolonge sa pente, c'est une extrapolation.</p>
+  <div class="rappel">
+    <p>Une droite n'est fiable que près des valeurs qu'elle a vues.</p>
+    <p class="exemple">Une règle apprise sur des élèves de 12 à 15 ans ne dit rien de fiable sur un enfant de 4 ans.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Pourquoi la droite ne passe-t-elle pas par tous les points ?</p>
+  <ol class="choix">
+    <li data-correct>Les étudiants qui dorment autant n'ont pas tous la même note</li>
+    <li>Parce que la pente est mal choisie</li>
+    <li>Parce qu'une droite ne peut pas prédire</li>
+    <li>Parce qu'il y a trop de points</li>
+  </ol>
+  <p class="explication">Le sommeil ne permet de prédire les notes qu'en partie. À durée égale, les étudiants diffèrent. La droite donne la tendance, pas la note de chacun.</p>
+  <div class="rappel">
+    <p>Un modèle prédit ce que l'on attend en moyenne, avec une erreur pour chaque individu.</p>
+    <p class="exemple">Deux étudiants qui dorment 7 h peuvent avoir 8 et 13, la droite dit 9,3 pour les deux.</p>
+  </div>
+</div>
+

@@ -1,0 +1,135 @@
+<!--
+  Notion « Pourquoi représenter les données » (première notion du chapitre 4)
+  Chaque <section data-titre="..."> devient un panneau de la page.
+  Les blocs <div data-widget="..."> sont les éléments interactifs. Leur texte peut être modifié, mais pas
+  les attributs data-widget et data-config.
+  Choix de fond, les mêmes partout (graphiques, activités, questions d'entraînement) :
+    - ici, on n'apprend pas encore à lire ni à construire un histogramme, une boîte à moustaches ou des
+      barres d'erreur : on les nomme, on les montre en vignette, et les trois notions suivantes du
+      chapitre les détailleront ;
+    - l'écart-type divise par le nombre de valeurs, comme dans tout le glossaire ;
+    - la règle « l'axe part de 0 » est donnée pour les diagrammes en barres seulement.
+  Couleurs : la moyenne en orange et l'écart-type en violet, comme dans « Variance et écart-type ».
+  Dans « L'essentiel », deux éléments à toucher :
+    - « memes-indices » : quatre groupes de 40 scores inventés à un test d'attention, avec exactement la même
+      moyenne (500 points) et le même écart-type (80 points), mais des formes différentes. Un paragraphe data-cas
+      par groupe ({max} est remplacé par le score le plus élevé du groupe). Les séries sont dans
+      src/widgets/memes-indices.js ; si vous les changez, lisez d'abord le commentaire en tête du fichier ;
+    - « tableau-graphique » : le tableau du glossaire (musique et temps de réaction). Le tableau, sa
+      note et les deux questions se modifient ici. La colonne marquée data-barres devient les barres ;
+      data-bonne donne la vue qui répond le mieux, et chaque data-cas le message de la réponse.
+  Dans « À vous de manipuler », trois activités :
+    - « Une phrase, un tableau ou un graphique ? » : un jeu de tri. Chaque <p class="item"> est une
+      situation ; data-cat donne la bonne réponse (0 une phrase, 1 un tableau, 2 un graphique) et
+      data-expl l'explication ;
+    - « Réparez le graphique » : les quatre messages (un par défaut) et celui de la fin sont ici ; les
+      valeurs et les titres du graphique sont dans src/widgets/reparer.js ;
+    - « Quel graphique choisir ? » : un paragraphe par combinaison (type de variable et message), avec le
+      nom du graphique, sa vignette et la notion qui le détaillera (voir src/widgets/quel-graphique.js).
+  Dans « Dans la vie de tous les jours », les prix du café sont inventés (0,80 € puis 0,84 €, une hausse
+  de 5 %) ; l'axe part de 0,78 € à l'ouverture, comme sur le graphique qui circule.
+  Les questions d'entraînement de la notion sont dans contenu/quiz/pourquoi-representer.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Une moyenne et un écart-type résument une série de mesures en deux nombres. Ils ne montrent pas la forme que prend leur répartition.</p>
+  <p>Quatre groupes de 40&nbsp;participants ont passé le même test d'attention (scores inventés pour l'exemple, en points). Passez d'un groupe à l'autre.</p>
+
+  <div data-widget="memes-indices" data-config='{"id": "memes-indices"}'>
+    <p data-cas="cloche">Les scores se regroupent autour de la moyenne et se font plus rares en s'éloignant, des deux côtés. C'est une forme en cloche.</p>
+    <p data-cas="deux">Il y a deux paquets, des participants aux scores bas et d'autres aux scores élevés. La moyenne tombe dans le creux entre les deux, là où il n'y a personne.</p>
+    <p data-cas="etiree">La plupart ont un score modeste, quelques-uns montent haut, et un participant atteint {max}&nbsp;points. Les scores s'étirent vers la droite.</p>
+    <p data-cas="plate">Les scores s'étalent régulièrement, sans valeur plus fréquente que les autres.</p>
+  </div>
+
+  <p>Un graphique fait perdre un peu de précision, mais il rend les données parlantes. Quand le lecteur a besoin des valeurs exactes, un tableau convient mieux.</p>
+  <p>Voici le tableau de l'étude sur la musique et la concentration. Il suit les normes APA, celles des articles de psychologie, avec une note sous le tableau pour chaque abréviation. Transformez-le en graphique.</p>
+
+  <div data-widget="tableau-graphique" data-config='{"id": "musique", "axe": "Temps de réaction moyen (ms)"}'>
+    <table>
+      <caption>Temps de réaction selon la musique écoutée</caption>
+      <thead><tr><th>Condition</th><th data-barres data-col="moyenne">M (ms)</th><th data-col="ecart">ET</th><th>n</th></tr></thead>
+      <tbody>
+        <tr><th>Aucune musique</th><td>520</td><td>80</td><td>30</td></tr>
+        <tr><th>Musique classique</th><td>490</td><td>75</td><td>30</td></tr>
+        <tr><th>Musique rock</th><td>560</td><td>85</td><td>30</td></tr>
+      </tbody>
+    </table>
+    <p class="re-note"><em>Note.</em> M = moyenne ; ET = écart-type ; n = nombre de participants du groupe.</p>
+    <div class="re-question" data-bonne="graphique">
+      <p>Pour voir d'un coup d'œil quel groupe a été le plus lent ?</p>
+      <p data-cas="graphique">La plus haute barre, celle de la musique rock, saute aux yeux.</p>
+      <p data-cas="tableau">Le tableau répond aussi, mais sur le graphique la plus haute barre saute aux yeux.</p>
+    </div>
+    <div class="re-question" data-bonne="tableau">
+      <p>Pour savoir si les trois groupes sont aussi dispersés les uns que les autres ?</p>
+      <p data-cas="tableau">Seul le tableau donne les écarts-types, 80, 75 et 85&nbsp;ms, assez proches.</p>
+      <p data-cas="graphique">Le graphique a gardé les moyennes, mais il a perdu les écarts-types et les effectifs.</p>
+    </div>
+  </div>
+
+  <p>Un bon graphique est fidèle aux données, clair (axes nommés, unités, légende) et pertinent pour la question posée. Il ne répète pas non plus ce que disent déjà le texte ou un tableau.</p>
+  <p>Enfin, quand un graphique n'apporte rien de plus qu'une phrase, la phrase suffit.</p>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Une phrase, un tableau ou un graphique ?">
+      <p>Pour chaque situation, choisissez la forme qui convient le mieux.</p>
+      <div class="re-tri" data-widget="classer" data-config='{"id": "representer-tri", "categories": ["Une phrase", "Un tableau", "Un graphique"], "consigne": "Que choisiriez-vous ?", "fin": {"parfait": "Parfait. Vous choisissez la forme selon ce que le lecteur doit retenir.", "bien": "Très bien. Relisez les explications des situations ratées.", "revoir": "Demandez-vous à chaque fois ce que le lecteur doit retenir, puis retentez votre chance."}}'>
+        <p class="item" data-cat="0" data-expl="Une phrase comme « chaque groupe comptait 30&nbsp;participants » dit tout. Un graphique n'apporterait rien.">Votre étude compte trois groupes de 30&nbsp;participants. Vous voulez donner la taille des groupes.</p>
+        <p class="item" data-cat="0" data-expl="Deux nombres tiennent dans une phrase. Un graphique à deux parts presque égales n'apprendrait rien de plus.">Vous voulez dire que votre échantillon comptait 31&nbsp;femmes et 29&nbsp;hommes.</p>
+        <p class="item" data-cat="0" data-expl="Une seule valeur se dit en une phrase.">Vous voulez donner l'âge moyen de vos participants, 20,4&nbsp;ans.</p>
+        <p class="item" data-cat="1" data-expl="Le lecteur a besoin des valeurs précises. Le tableau les range groupe par groupe.">Vous donnez la moyenne, l'écart-type et l'effectif de trois groupes, pour qu'un lecteur puisse reprendre vos chiffres.</p>
+        <p class="item" data-cat="1" data-expl="Seize valeurs exactes à consulter, c'est le rôle d'un tableau.">Votre directrice de mémoire veut la moyenne et l'écart-type de quatre questionnaires, pour les femmes et pour les hommes.</p>
+        <p class="item" data-cat="2" data-expl="La forme d'une répartition ne se lit pas dans quelques nombres. Un graphique, lui, la montre.">Vous voulez montrer comment se répartissent les temps de réaction de 200&nbsp;participants.</p>
+        <p class="item" data-cat="2" data-expl="Avec 150&nbsp;paires de valeurs, un graphique montre aussitôt si elles montent ensemble.">Vous voulez voir si les étudiants qui dorment plus ont de meilleures notes, sur 150&nbsp;étudiants.</p>
+        <p class="item" data-cat="2" data-expl="Une tendance se voit mieux qu'elle ne se lit, surtout sur huit séances.">Vous voulez montrer que la satisfaction des participants monte d'une séance à l'autre, sur huit séances.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Réparez le graphique">
+      <p>Le rapport d'un camarade contient déjà le tableau des résultats. Touchez chaque défaut de son graphique, puis dites quel critère il ne respecte pas.</p>
+      <div data-widget="reparer" data-config='{"id": "reparer"}'>
+        <p data-cas="titre">Pour savoir qui a été le plus rapide, il faut comparer les moyennes, pas les écarts-types.</p>
+        <p data-cas="axe">Sans nom ni unité, on ne sait pas ce que mesurent ces nombres.</p>
+        <p data-cas="couleurs">Rien ne disait quelle couleur correspondait à quel groupe.</p>
+        <p data-cas="tableau">Ce tableau répétait les valeurs du rapport et des barres.</p>
+        <p data-cas="fin">Le graphique est réparé. On voit tout de suite quel groupe a été le plus rapide.</p>
+      </div>
+    </div>
+    <div class="variante" data-titre="Quel graphique choisir ?">
+      <p>Indiquez le type de la variable à représenter, puis ce que vous voulez montrer.</p>
+      <div data-widget="quel-graphique" data-config='{"id": "quel-graphique"}'>
+        <p data-cas="nominale-repartition" data-graphique="Diagramme en barres" data-vignette="barres" data-autre="Diagramme en secteurs" data-autre-detail="s'il y a peu de catégories et que vous voulez montrer la part de chacune dans le tout" data-vignette-autre="secteurs" data-notion="graphiques-qualitatives">Une barre par catégorie, aussi haute que son effectif ou sa proportion.</p>
+        <p data-cas="ordinale-repartition" data-graphique="Diagramme en barres ordonnées" data-vignette="barres-ordonnees" data-notion="graphiques-qualitatives">Les barres suivent l'ordre des catégories, de « faible » à « très élevée », jamais l'ordre alphabétique.</p>
+        <p data-cas="quantitative-repartition" data-graphique="Histogramme" data-vignette="histogramme" data-autre="Polygone de fréquences" data-autre-detail="qui relie le milieu du haut de chaque barre" data-vignette-autre="polygone" data-notion="graphiques-quantitatives">Les valeurs sont regroupées en intervalles, et les barres se touchent car les intervalles se suivent.</p>
+        <p data-cas="nominale-comparaison" data-graphique="Diagramme en barres, groupe par groupe" data-vignette="barres-groupees" data-notion="graphiques-qualitatives">Pour chaque groupe, la proportion de chaque catégorie. Des proportions plutôt que des effectifs, si les groupes n'ont pas la même taille.</p>
+        <p data-cas="ordinale-comparaison" data-graphique="Diagramme en barres ordonnées, groupe par groupe" data-vignette="ordonnees-groupees" data-notion="graphiques-qualitatives">Les catégories gardent leur ordre dans chaque groupe, et l'on voit si les réponses montent d'une condition à l'autre.</p>
+        <p data-cas="quantitative-comparaison" data-graphique="Barres avec barres d'erreur" data-vignette="barres-erreur" data-autre="Boîtes à moustaches côte à côte" data-autre-detail="qui montrent toute la répartition de chaque groupe" data-vignette-autre="boite" data-notion="comparer-conditions graphiques-quantitatives">Une barre par groupe pour la moyenne, et un trait pour la dispersion, souvent l'écart-type.</p>
+        <p data-cas="quantitative-lien" data-graphique="Nuage de points" data-vignette="nuage" data-notion="graphiques-quantitatives">Chaque participant devient un point, placé selon ses deux valeurs.</p>
+        <p data-cas="nominale-lien">Ce lien demande deux variables quantitatives, et une variable nominale n'en est pas une. Pour voir si une mesure change d'une catégorie à l'autre, choisissez plutôt une comparaison entre groupes.</p>
+        <p data-cas="ordinale-lien">Ce lien demande deux variables quantitatives, et l'écart entre deux catégories ordonnées ne se mesure pas. Choisissez plutôt la répartition ou une comparaison entre groupes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Ce graphique circule sur les réseaux de votre fac (chiffres inventés pour l'exemple). Réglez le point de départ de son axe vertical.</p>
+  <div data-widget="axe-tronque" data-config='{"id": "cafe", "valeurs": [0.80, 0.84], "etiquettes": ["Rentrée 2025", "Rentrée 2026"], "depart": 0.78}'>
+    <p data-cas="titre">Le prix du café s'envole à la fac !</p>
+    <p data-cas="oeil">La barre de droite paraît {oeil}&nbsp;fois plus haute que celle de gauche.</p>
+    <p data-cas="vrai">Le prix a été multiplié par {vrai}, une hausse de {hausse}.</p>
+  </div>
+  <p>Dans un diagramme en barres, c'est la longueur de chaque barre qui représente la valeur. Son axe vertical doit donc partir de 0, sinon le graphique n'est plus fidèle aux données.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Deux séries peuvent avoir la même moyenne, le même écart-type et des formes très différentes. Un graphique, lui, montre leur forme.</li>
+    <li>Le tableau sert aux valeurs exactes, le graphique aux formes et aux différences. Parfois, une phrase suffit.</li>
+    <li>Un bon graphique est fidèle, clair, pertinent et sans redondance. Dans un diagramme en barres, l'axe vertical part de 0.</li>
+    <li>Le type de graphique dépend du type de variable et de ce que l'on veut montrer.</li>
+    <li>En psychologie, tableaux et figures suivent les normes APA, dans leur dernière édition.</li>
+  </ul>
+</section>

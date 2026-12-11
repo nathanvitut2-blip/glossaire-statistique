@@ -1,0 +1,815 @@
+[
+  {
+    "terme": "hypothèse",
+    "formes": [
+      "hypothèse",
+      "hypothèses"
+    ],
+    "notion": "demarche-scientifique",
+    "def": "Une réponse possible à la question de recherche, que les données vont permettre de confronter à la réalité.",
+    "en": "hypothesis"
+  },
+  {
+    "terme": "question de recherche",
+    "formes": [
+      "question de recherche",
+      "questions de recherche"
+    ],
+    "notion": "demarche-scientifique",
+    "def": "La question précise à laquelle l'étude veut répondre, qui indique ce que l'on mesure et sur qui.",
+    "en": "research question"
+  },
+  {
+    "terme": "protocole",
+    "formes": [
+      "protocole",
+      "protocoles"
+    ],
+    "notion": "demarche-scientifique",
+    "def": "Le plan détaillé d'une étude, qui dit qui est étudié, ce que l'on mesure et comment on recueille les données.",
+    "en": "protocol"
+  },
+  {
+    "terme": "statistiques descriptives",
+    "formes": [
+      "statistiques descriptives"
+    ],
+    "notion": "faire-parler-les-donnees",
+    "def": "Les outils qui décomptent, résument et décrivent des données, par exemple avec une moyenne et un écart-type.",
+    "en": "descriptive statistics"
+  },
+  {
+    "terme": "population",
+    "formes": [
+      "population",
+      "populations"
+    ],
+    "notion": "population-echantillon",
+    "def": "L'ensemble des unités statistiques, le plus souvent des participants, sur lesquelles on veut tirer des conclusions.",
+    "en": "population"
+  },
+  {
+    "terme": "échantillon",
+    "formes": [
+      "échantillon",
+      "échantillons"
+    ],
+    "notion": "population-echantillon",
+    "def": "La partie de la population que l'on étudie réellement.",
+    "en": "sample"
+  },
+  {
+    "terme": "unité statistique",
+    "formes": [
+      "unité statistique",
+      "unités statistiques"
+    ],
+    "notion": "population-echantillon",
+    "def": "L'élément sur lequel on mesure, le plus souvent un participant.",
+    "en": "statistical unit"
+  },
+  {
+    "terme": "représentativité",
+    "formes": [
+      "échantillon représentatif",
+      "échantillons représentatifs",
+      "représentatif",
+      "représentative",
+      "représentatifs",
+      "représentatives",
+      "représentativité"
+    ],
+    "notion": "population-echantillon",
+    "def": "Un échantillon est représentatif quand il ressemble à la population dont il vient, sur ce qui compte pour l'étude.",
+    "en": "representativeness"
+  },
+  {
+    "terme": "échantillon biaisé",
+    "formes": [
+      "échantillon biaisé",
+      "échantillons biaisés",
+      "biaisé",
+      "biaisés",
+      "biaisée",
+      "biaisées"
+    ],
+    "notion": "population-echantillon",
+    "def": "Un échantillon qui donne une image déformée de la population, ce qu'un plus grand nombre de participants ne corrige pas.",
+    "en": "biased sample"
+  },
+  {
+    "terme": "tirage au sort",
+    "formes": [
+      "tirage au sort",
+      "tirés au sort",
+      "tirer au sort"
+    ],
+    "notion": "population-echantillon",
+    "def": "Choisir les participants au hasard dans toute la population, ce qui aide à obtenir un échantillon représentatif.",
+    "en": "random sampling"
+  },
+  {
+    "terme": "opérationnaliser",
+    "formes": [
+      "opérationnaliser",
+      "opérationnalisation"
+    ],
+    "notion": "qualite-mesure",
+    "def": "Traduire un concept théorique, comme l'anxiété, en une mesure concrète, comme un questionnaire.",
+    "en": "operationalize"
+  },
+  {
+    "terme": "validité",
+    "formes": [
+      "mesure valide",
+      "mesures valides",
+      "validité"
+    ],
+    "notion": "qualite-mesure",
+    "def": "Une mesure est valide quand elle saisit bien le concept qu'elle prétend mesurer.",
+    "en": "validity"
+  },
+  {
+    "terme": "fidélité",
+    "formes": [
+      "mesure fidèle",
+      "mesures fidèles",
+      "fidélité"
+    ],
+    "notion": "qualite-mesure",
+    "def": "Une mesure est fidèle quand elle donne des résultats semblables si on la répète dans des conditions comparables.",
+    "en": "reliability"
+  },
+  {
+    "terme": "variable",
+    "formes": [
+      "variable",
+      "variables"
+    ],
+    "notion": "vd-vi",
+    "def": "Ce que l'on mesure ou observe chez chaque participant, comme un temps de réaction, une note ou un âge.",
+    "en": "variable",
+    "auto": false
+  },
+  {
+    "terme": "variable dépendante (VD)",
+    "formes": [
+      "variable dépendante",
+      "variables dépendantes",
+      "VD"
+    ],
+    "notion": "vd-vi",
+    "def": "Ce que l'on cherche à expliquer ou à prédire, l'effet que l'on veut observer.",
+    "en": "dependent variable"
+  },
+  {
+    "terme": "variable indépendante (VI)",
+    "formes": [
+      "variable indépendante",
+      "variables indépendantes",
+      "VI"
+    ],
+    "notion": "vd-vi",
+    "def": "Ce que l'on fait varier, ou que l'on relève chez les participants, pour examiner son influence sur la VD.",
+    "en": "independent variable"
+  },
+  {
+    "terme": "VI provoquée",
+    "formes": [
+      "VI provoquée",
+      "VI provoquées"
+    ],
+    "notion": "vd-vi",
+    "def": "Une VI que le chercheur manipule lui-même. C'est lui qui décide des conditions, et de qui les reçoit ou à quel moment.",
+    "en": "manipulated independent variable"
+  },
+  {
+    "terme": "VI invoquée",
+    "formes": [
+      "VI invoquée",
+      "VI invoquées"
+    ],
+    "notion": "vd-vi",
+    "def": "Une VI que le chercheur ne manipule pas, comme l'âge ou une habitude des participants. Il la constate, puis s'en sert pour comparer des groupes.",
+    "en": "participant variable"
+  },
+  {
+    "terme": "échelle nominale",
+    "formes": [
+      "échelle nominale",
+      "nominale",
+      "nominal",
+      "nominales"
+    ],
+    "notion": "echelles",
+    "def": "Des catégories sans ordre, comme la couleur des yeux ou le groupe sanguin.",
+    "en": "nominal scale"
+  },
+  {
+    "terme": "échelle ordinale",
+    "formes": [
+      "échelle ordinale",
+      "ordinale",
+      "ordinal",
+      "ordinales"
+    ],
+    "notion": "echelles",
+    "def": "Des catégories ordonnées, dont les écarts ne sont pas mesurables, comme un niveau de satisfaction.",
+    "en": "ordinal scale"
+  },
+  {
+    "terme": "échelle d'intervalle",
+    "formes": [
+      "échelle d'intervalle",
+      "échelle d’intervalle"
+    ],
+    "notion": "echelles",
+    "def": "Des nombres dont les écarts sont comparables mais dont le zéro est une convention, comme les degrés Celsius.",
+    "en": "interval scale"
+  },
+  {
+    "terme": "échelle de rapport",
+    "formes": [
+      "échelle de rapport"
+    ],
+    "notion": "echelles",
+    "def": "Des nombres dont le zéro veut dire « rien du tout », ce qui permet de dire « deux fois plus », comme pour un temps de réaction.",
+    "en": "ratio scale"
+  },
+  {
+    "terme": "variable qualitative",
+    "formes": [
+      "variable qualitative",
+      "variables qualitatives",
+      "qualitative",
+      "qualitatives"
+    ],
+    "notion": "echelles",
+    "def": "Une variable qui range les personnes dans des catégories, sur une échelle nominale ou ordinale.",
+    "en": "qualitative variable"
+  },
+  {
+    "terme": "variable quantitative",
+    "formes": [
+      "variable quantitative",
+      "variables quantitatives",
+      "quantitative",
+      "quantitatives"
+    ],
+    "notion": "echelles",
+    "def": "Une mesure numérique, sur une échelle d'intervalle ou de rapport.",
+    "en": "quantitative variable"
+  },
+  {
+    "terme": "variable discrète",
+    "formes": [
+      "variable discrète",
+      "variables discrètes"
+    ],
+    "notion": "echelles",
+    "def": "Une variable quantitative qui ne prend que des valeurs séparées, que l'on peut énumérer, le plus souvent parce qu'elle compte, comme un nombre d'erreurs.",
+    "en": "discrete variable"
+  },
+  {
+    "terme": "variable continue",
+    "formes": [
+      "variable continue",
+      "variables continues"
+    ],
+    "notion": "echelles",
+    "def": "Une variable quantitative qui mesure, comme une taille ou un temps, même si l'on arrondit ses valeurs.",
+    "en": "continuous variable"
+  },
+  {
+    "terme": "codage",
+    "formes": [
+      "codage",
+      "coder",
+      "codées",
+      "codés"
+    ],
+    "notion": "codage",
+    "def": "Traduire les catégories d'une variable qualitative en chiffres, sans leur donner de valeur propre.",
+    "en": "coding"
+  },
+  {
+    "terme": "tendance centrale",
+    "formes": [
+      "tendance centrale"
+    ],
+    "notion": "moyenne-mediane-mode",
+    "def": "La valeur « typique » autour de laquelle se regroupent les valeurs d'une série.",
+    "en": "central tendency"
+  },
+  {
+    "terme": "moyenne",
+    "formes": [
+      "moyenne",
+      "moyennes"
+    ],
+    "notion": "moyenne-mediane-mode",
+    "def": "La somme des valeurs divisée par le nombre de valeurs.",
+    "en": "mean"
+  },
+  {
+    "terme": "médiane",
+    "formes": [
+      "médiane",
+      "médianes"
+    ],
+    "notion": "moyenne-mediane-mode",
+    "def": "La valeur du milieu quand on range les valeurs dans l'ordre croissant. La moitié des valeurs est en dessous, l'autre au-dessus.",
+    "en": "median"
+  },
+  {
+    "terme": "mode",
+    "formes": [
+      "mode",
+      "modes"
+    ],
+    "notion": "moyenne-mediane-mode",
+    "def": "La valeur qui revient le plus souvent dans une série.",
+    "en": "mode",
+    "auto": false
+  },
+  {
+    "terme": "dispersion",
+    "formes": [
+      "dispersion",
+      "dispersions"
+    ],
+    "notion": "etendue-quartiles",
+    "def": "À quel point les valeurs d'une série s'étalent.",
+    "en": "dispersion"
+  },
+  {
+    "terme": "étendue",
+    "formes": [
+      "étendue",
+      "étendues"
+    ],
+    "notion": "etendue-quartiles",
+    "def": "L'écart entre la plus grande et la plus petite valeur.",
+    "en": "range"
+  },
+  {
+    "terme": "quartile",
+    "formes": [
+      "quartile",
+      "quartiles"
+    ],
+    "notion": "etendue-quartiles",
+    "def": "Les valeurs qui coupent la série rangée en quatre parts à peu près égales. Q1 en laisse environ un quart en dessous, Q3 trois quarts.",
+    "en": "quartile"
+  },
+  {
+    "terme": "écart interquartile",
+    "formes": [
+      "écart interquartile",
+      "écarts interquartiles"
+    ],
+    "notion": "etendue-quartiles",
+    "def": "La différence Q3 − Q1, c'est-à-dire l'étendue de la moitié centrale des valeurs.",
+    "en": "interquartile range (IQR)"
+  },
+  {
+    "terme": "variance",
+    "formes": [
+      "variance",
+      "variances"
+    ],
+    "notion": "variance-ecart-type",
+    "def": "La moyenne des carrés des écarts à la moyenne, exprimée dans l'unité de la variable au carré.",
+    "en": "variance"
+  },
+  {
+    "terme": "écart-type",
+    "formes": [
+      "écart-type",
+      "écarts-types",
+      "ET"
+    ],
+    "notion": "variance-ecart-type",
+    "def": "La racine carrée de la variance, exprimée dans l'unité de la variable.",
+    "en": "standard deviation"
+  },
+  {
+    "terme": "loi normale",
+    "formes": [
+      "loi normale",
+      "courbe en cloche"
+    ],
+    "notion": "loi-normale",
+    "def": "Une courbe théorique en cloche, symétrique autour de la moyenne, dont la largeur est réglée par l'écart-type.",
+    "en": "normal distribution"
+  },
+  {
+    "terme": "diagramme en barres",
+    "formes": [
+      "diagramme en barres",
+      "diagrammes en barres"
+    ],
+    "notion": "graphiques-qualitatives",
+    "def": "Un graphique qui représente l'effectif ou la proportion de chaque catégorie par une barre, les barres étant séparées.",
+    "en": "bar chart"
+  },
+  {
+    "terme": "diagramme en secteurs",
+    "formes": [
+      "diagramme en secteurs",
+      "diagrammes en secteurs"
+    ],
+    "notion": "graphiques-qualitatives",
+    "def": "Un cercle partagé en parts dont l'angle est la proportion × 360°.",
+    "en": "pie chart"
+  },
+  {
+    "terme": "effectif",
+    "formes": [
+      "effectif",
+      "effectifs"
+    ],
+    "notion": "graphiques-qualitatives",
+    "def": "Le nombre de personnes d'une catégorie ou d'une classe.",
+    "en": "frequency (count)"
+  },
+  {
+    "terme": "proportion",
+    "formes": [
+      "proportion",
+      "proportions"
+    ],
+    "notion": "graphiques-qualitatives",
+    "def": "L'effectif divisé par le total, aussi appelée fréquence.",
+    "en": "proportion",
+    "auto": false
+  },
+  {
+    "terme": "histogramme",
+    "formes": [
+      "histogramme",
+      "histogrammes"
+    ],
+    "notion": "graphiques-quantitatives",
+    "def": "Un graphique qui regroupe les valeurs en classes de même largeur, avec des barres qui se touchent et dont la hauteur est l'effectif.",
+    "en": "histogram"
+  },
+  {
+    "terme": "boîte à moustaches",
+    "formes": [
+      "boîte à moustaches",
+      "boîtes à moustaches"
+    ],
+    "notion": "graphiques-quantitatives",
+    "def": "Un graphique qui résume une série avec sa médiane et ses quartiles, la boîte allant de Q1 à Q3.",
+    "en": "boxplot"
+  },
+  {
+    "terme": "nuage de points",
+    "formes": [
+      "nuage de points",
+      "nuages de points"
+    ],
+    "notion": "graphiques-quantitatives",
+    "def": "Un graphique où chaque personne devient un point, placé selon ses valeurs sur deux variables quantitatives.",
+    "en": "scatterplot"
+  },
+  {
+    "terme": "corrélation",
+    "formes": [
+      "corrélation",
+      "corrélations"
+    ],
+    "notion": "graphiques-quantitatives",
+    "def": "Une tendance commune à deux variables. Elle est positive si elles montent ensemble et négative si l'une descend quand l'autre monte. Elle ne prouve pas une cause.",
+    "en": "correlation"
+  },
+  {
+    "terme": "valeur atypique",
+    "formes": [
+      "valeur atypique",
+      "valeurs atypiques"
+    ],
+    "notion": "graphiques-quantitatives",
+    "def": "Une valeur isolée, très éloignée des autres, au-delà des moustaches d'une boîte à moustaches.",
+    "en": "outlier"
+  },
+  {
+    "terme": "barre d'erreur",
+    "formes": [
+      "barre d'erreur",
+      "barres d'erreur",
+      "barres d’erreur",
+      "barre d’erreur"
+    ],
+    "notion": "comparer-conditions",
+    "def": "Un trait qui montre la dispersion autour d'une moyenne. Selon la légende, il va par exemple de M − ET à M + ET.",
+    "en": "error bar"
+  },
+  {
+    "terme": "erreur de saisie",
+    "formes": [
+      "erreur de saisie",
+      "erreurs de saisie"
+    ],
+    "notion": "comparer-conditions",
+    "def": "Une valeur fausse, due à une faute de frappe ou de recopie. On la corrige si l'on retrouve la bonne valeur, sinon on la retire en le signalant.",
+    "en": "data entry error"
+  },
+  {
+    "terme": "statistiques inférentielles",
+    "formes": [
+      "statistiques inférentielles",
+      "inférence"
+    ],
+    "notion": "inference-pourquoi",
+    "def": "Les outils qui utilisent un échantillon pour conclure sur la population, en chiffrant l'incertitude.",
+    "en": "inferential statistics"
+  },
+  {
+    "terme": "variabilité d'échantillonnage",
+    "formes": [
+      "variabilité d'échantillonnage",
+      "variabilité d’échantillonnage"
+    ],
+    "notion": "inference-pourquoi",
+    "def": "Le fait que la moyenne, ou tout autre indice, change d'un échantillon à l'autre à cause du seul hasard du tirage.",
+    "en": "sampling variability"
+  },
+  {
+    "terme": "marge d'erreur",
+    "formes": [
+      "marge d'erreur",
+      "marge d’erreur"
+    ],
+    "notion": "inference-pourquoi",
+    "def": "De combien, dans 95 % des cas, le résultat d'un sondage peut s'écarter de la vraie valeur dans la population, à cause du seul hasard du tirage. Elle diminue quand l'échantillon grandit.",
+    "en": "margin of error"
+  },
+  {
+    "terme": "hypothèse nulle",
+    "formes": [
+      "hypothèse nulle",
+      "hypothèses nulles"
+    ],
+    "notion": "inference-test",
+    "def": "L'hypothèse selon laquelle il n'y a aucune différence, ou aucun lien, dans la population. Notée H₀, c'est le point de départ d'un test.",
+    "en": "null hypothesis"
+  },
+  {
+    "terme": "p-valeur",
+    "formes": [
+      "p-valeur",
+      "p-valeurs"
+    ],
+    "notion": "inference-test",
+    "def": "La probabilité d'obtenir un écart au moins aussi grand que celui observé, si l'hypothèse nulle est vraie. Ce n'est pas la probabilité que l'hypothèse nulle soit vraie.",
+    "en": "p-value"
+  },
+  {
+    "terme": "seuil α",
+    "formes": [
+      "seuil α",
+      "seuil alpha"
+    ],
+    "notion": "inference-test",
+    "def": "La valeur, fixée avant l'étude et souvent égale à 5 %, à laquelle on compare la p-valeur. C'est aussi le risque d'erreur de type I.",
+    "en": "significance level (alpha)"
+  },
+  {
+    "terme": "significatif",
+    "formes": [
+      "significatif",
+      "significative",
+      "significatifs",
+      "significatives"
+    ],
+    "notion": "inference-test",
+    "def": "Se dit d'un résultat dont la p-valeur est inférieure ou égale au seuil α. On rejette alors l'hypothèse nulle. Significatif ne veut dire ni important, ni causal.",
+    "en": "statistically significant"
+  },
+  {
+    "terme": "erreur de type I",
+    "formes": [
+      "erreur de type I",
+      "erreurs de type I"
+    ],
+    "notion": "inference-test",
+    "def": "Conclure à une différence qui n'existe pas dans la population. Sa probabilité, quand l'hypothèse nulle est vraie, vaut α.",
+    "en": "type I error"
+  },
+  {
+    "terme": "erreur de type II",
+    "formes": [
+      "erreur de type II",
+      "erreurs de type II"
+    ],
+    "notion": "inference-test",
+    "def": "Ne pas détecter une différence qui existe dans la population. Sa probabilité se note β.",
+    "en": "type II error"
+  },
+  {
+    "terme": "puissance",
+    "formes": [
+      "puissance"
+    ],
+    "notion": "inference-test",
+    "def": "La probabilité qu'un test détecte une différence qui existe vraiment, égale à 1 − β. Elle augmente surtout avec le nombre de participants.",
+    "en": "statistical power"
+  },
+  {
+    "terme": "test statistique",
+    "formes": [
+      "test statistique",
+      "tests statistiques"
+    ],
+    "notion": "inference-test",
+    "def": "Une façon de juger si l'écart observé dans un échantillon pourrait facilement venir du seul hasard du tirage, en partant de l'hypothèse nulle.",
+    "en": "statistical test"
+  },
+  {
+    "terme": "t de Student",
+    "formes": [
+      "t de Student"
+    ],
+    "notion": "inference-test",
+    "def": "Le test qui compare deux moyennes. Il fait par le calcul le raisonnement que la notion « Que fait un test ? » fait par simulation.",
+    "en": "Student's t-test"
+  },
+  {
+    "terme": "répartition au hasard",
+    "formes": [
+      "répartition au hasard",
+      "répartis au hasard",
+      "répartir au hasard",
+      "réparti au hasard",
+      "réparties au hasard"
+    ],
+    "notion": "vd-vi",
+    "def": "Décider au hasard dans quelle condition se trouve chaque participant. C'est ce qui permet, en principe, de parler de cause.",
+    "en": "random assignment"
+  },
+  {
+    "terme": "polygone de fréquences",
+    "formes": [
+      "polygone de fréquences",
+      "polygones de fréquences"
+    ],
+    "notion": "graphiques-quantitatives",
+    "def": "Une ligne qui relie le milieu du haut des barres d'un histogramme et se ferme à 0, pratique pour superposer plusieurs groupes.",
+    "en": "frequency polygon"
+  },
+  {
+    "terme": "bruit",
+    "formes": [
+      "bruit"
+    ],
+    "notion": "qualite-mesure",
+    "def": "L'erreur aléatoire qui change d'une mesure à l'autre. Une mesure fidèle en a peu.",
+    "en": "noise (random error)",
+    "auto": false
+  },
+  {
+    "terme": "classe",
+    "formes": [
+      "classe",
+      "classes"
+    ],
+    "notion": "graphiques-quantitatives",
+    "def": "Dans un histogramme, un intervalle de valeurs, comme de 400 à 450 ms. Chaque barre compte les valeurs d'une classe.",
+    "en": "bin (class interval)",
+    "auto": false
+  },
+  {
+    "terme": "erreur de prédiction",
+    "formes": [
+      "erreur de prédiction",
+      "erreurs de prédiction"
+    ],
+    "notion": "test-deux-modeles",
+    "def": "L'écart entre la valeur réelle d'un individu et la valeur que le modèle prédit pour lui. L'erreur totale additionne les carrés de ces écarts.",
+    "en": "prediction error"
+  },
+  {
+    "terme": "modèle statistique",
+    "formes": [
+      "modèle statistique",
+      "modèles statistiques"
+    ],
+    "notion": "test-deux-modeles",
+    "def": "Une façon de prédire chaque valeur, par exemple la moyenne de tous ou la moyenne du groupe. Un bon modèle laisse peu d'erreur.",
+    "en": "statistical model"
+  },
+  {
+    "terme": "droite de régression",
+    "formes": [
+      "droite de régression",
+      "droites de régression"
+    ],
+    "notion": "regression-droite",
+    "def": "Une droite qui prédit une variable à partir d'une autre : prédiction = ordonnée à l'origine + pente × valeur.",
+    "en": "regression line"
+  },
+  {
+    "terme": "pente",
+    "formes": [
+      "pente",
+      "pentes"
+    ],
+    "notion": "regression-droite",
+    "def": "De combien la prédiction d'une droite change quand on ajoute une unité à l'autre variable.",
+    "en": "slope",
+    "auto": false
+  },
+  {
+    "terme": "ordonnée à l'origine",
+    "formes": [
+      "ordonnée à l'origine",
+      "ordonnées à l'origine"
+    ],
+    "notion": "regression-droite",
+    "def": "La valeur prédite par une droite quand l'autre variable vaut 0. Elle n'a pas toujours de sens concret.",
+    "en": "intercept"
+  },
+  {
+    "terme": "extrapolation",
+    "formes": [
+      "extrapolation",
+      "extrapole",
+      "extrapoler"
+    ],
+    "notion": "regression-droite",
+    "def": "Prédire pour des valeurs hors de celles que l'on a observées : la droite prolonge seulement sa pente, et la prédiction devient peu fiable.",
+    "en": "extrapolation"
+  },
+  {
+    "terme": "erreur totale",
+    "formes": [
+      "erreur totale",
+      "erreurs totales"
+    ],
+    "notion": "regression-erreur",
+    "def": "La somme des carrés des erreurs de prédiction. Elle résume de combien un modèle se trompe sur l'ensemble des individus.",
+    "en": "total error, sum of squared errors"
+  },
+  {
+    "terme": "R²",
+    "formes": [
+      "R²"
+    ],
+    "notion": "regression-erreur",
+    "def": "La part de l'erreur de la droite plate (la moyenne) que la droite supprime. On dit aussi part de variabilité « expliquée », au sens de prédite, pas de causée.",
+    "en": "R-squared"
+  },
+  {
+    "terme": "moindres carrés",
+    "formes": [
+      "moindres carrés",
+      "droite des moindres carrés"
+    ],
+    "notion": "regression-erreur",
+    "def": "La méthode qui trouve la droite rendant l'erreur totale la plus petite possible.",
+    "en": "least squares"
+  },
+  {
+    "terme": "indicatrice",
+    "formes": [
+      "indicatrice",
+      "indicatrices",
+      "variable indicatrice"
+    ],
+    "notion": "codage",
+    "def": "Une variable qui vaut 1 quand l'individu est dans une catégorie, et 0 sinon. En régression, elle permet de mettre un groupe dans une droite.",
+    "en": "dummy variable, indicator"
+  },
+  {
+    "terme": "intervalle de confiance",
+    "formes": [
+      "intervalle de confiance",
+      "intervalles de confiance"
+    ],
+    "notion": "inference-pourquoi",
+    "def": "Une zone autour de la moyenne d'un échantillon, construite pour contenir la vraie moyenne dans 95 % des études. Une fois calculée, elle la contient ou non.",
+    "en": "confidence interval"
+  },
+  {
+    "terme": "modèle compact",
+    "formes": [
+      "modèle compact",
+      "modèles compacts"
+    ],
+    "notion": "test-deux-modeles",
+    "def": "Le modèle le plus simple des deux que l'on compare, par exemple la même prédiction pour tous.",
+    "en": "compact model"
+  },
+  {
+    "terme": "modèle augmenté",
+    "formes": [
+      "modèle augmenté",
+      "modèles augmentés"
+    ],
+    "notion": "test-deux-modeles",
+    "def": "Le modèle compact auquel on ajoute quelque chose, un groupe ou une variable. On se demande si l'ajout réduit assez l'erreur.",
+    "en": "augmented model"
+  }
+]

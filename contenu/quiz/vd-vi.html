@@ -1,0 +1,111 @@
+<!-- Questions d'entraînement de la notion « Variables dépendantes et indépendantes » (vd-vi). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel montré en cas d'erreur, avec un exemple de la vie de tous les jours. -->
+<!-- Familles (data-famille) : un test mélangé ne tire qu'une question de chaque famille.
+     sommeil : questions qui parlent de sommeil (pour varier les contextes) -->
+<div class="question">
+  <p class="enonce">Une chercheuse veut savoir si le bruit gêne la concentration. Ses participants font une tâche dans le silence ou avec un bruit de fond, et elle compte leurs erreurs. Quelle est la VD ?</p>
+  <ol class="choix">
+    <li>Le bruit de fond</li>
+    <li data-correct>Le nombre d'erreurs</li>
+    <li>Le silence</li>
+  </ol>
+  <p class="explication">La chercheuse cherche à expliquer le nombre d'erreurs, c'est l'effet qu'elle veut observer. Le bruit est la VI, qu'elle fait varier elle-même. Le silence n'est pas une variable, c'est l'une des deux conditions de la VI.</p>
+  <div class="rappel">
+    <p>La VD est ce que l'on cherche à expliquer, l'effet que l'on veut observer. La VI est ce que l'on fait varier, ou que l'on mesure, pour voir si elle influence la VD.</p>
+    <p class="exemple">Si vous testez si votre pain lève mieux avec plus de levure, la quantité de levure est la VI. La hauteur du pain est la VD.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Une étude compare la mémoire de travail de participants de 20 ans et de 70 ans. Quel rôle joue l'âge dans cette étude ?</p>
+  <ol class="choix">
+    <li>C'est la VD.</li>
+    <li>C'est une VI provoquée.</li>
+    <li data-correct>C'est une VI invoquée.</li>
+  </ol>
+  <p class="explication">L'âge pourrait influencer la mémoire, c'est donc une VI. Le chercheur ne peut pas le choisir, il le constate chez ses participants. C'est une VI invoquée.</p>
+  <div class="rappel">
+    <p>Une VI est invoquée quand c'est une caractéristique des participants que le chercheur ne choisit pas. Il la constate, puis s'en sert pour comparer des groupes.</p>
+    <p class="exemple">Comparer le temps de sommeil des gauchers et des droitiers revient à utiliser une VI de ce type. Personne ne peut décider d'être gaucher pour les besoins d'une étude.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Pourquoi faut-il conclure avec plus de prudence quand la VI est invoquée ?</p>
+  <ol class="choix">
+    <li>Parce qu'une VI invoquée est toujours très mal mesurée par les chercheurs.</li>
+    <li data-correct>Parce que les groupes comparés diffèrent souvent sur d'autres points.</li>
+    <li>Parce qu'une étude avec une VI invoquée n'a jamais de variable dépendante.</li>
+  </ol>
+  <p class="explication">Des personnes de 20 et de 70 ans n'ont pas eu la même scolarité, ni les mêmes habitudes de vie. Si leur mémoire diffère, l'âge n'est peut-être pas la seule explication. Avec une VI provoquée, c'est le chercheur qui place les participants dans les conditions, et il peut les répartir au hasard. Les groupes se ressemblent alors en moyenne sur tout le reste, ce qui limite ce problème.</p>
+  <div class="rappel">
+    <p>Quand le chercheur ne fait que constater la VI, les groupes qu'il compare ne se ressemblent pas forcément sur le reste. S'il trouve une différence, il est donc difficile de dire d'où elle vient.</p>
+    <p class="exemple">Les personnes qui ont un chien marchent en moyenne plus que les autres. Mais elles avaient peut-être déjà une vie plus active avant d'adopter leur chien.</p>
+  </div>
+</div>
+<div class="question" data-famille="sommeil">
+  <p class="enonce">« La qualité du sommeil dépend de l'heure à laquelle on éteint son téléphone. » Dans cette hypothèse, quelle est la VD ?</p>
+  <ol class="choix" data-fixe>
+    <li data-correct>La qualité du sommeil</li>
+    <li>L'heure où l'on éteint son téléphone</li>
+    <li>Les deux à la fois</li>
+  </ol>
+  <p class="explication">On cherche à expliquer la qualité du sommeil. C'est donc la VD, même si elle arrive en premier dans la phrase. L'heure à laquelle on éteint son téléphone est ce qui pourrait l'influencer, c'est la VI.</p>
+  <div class="rappel">
+    <p>Pour trouver la VD, demandez-vous ce qui dépend de quoi. La place des mots dans la phrase ne compte pas, seule compte la variable que l'on cherche à expliquer.</p>
+    <p class="exemple">« Les ventes de glaces dépendent de la météo. » Les ventes arrivent en premier dans la phrase, et pourtant ce sont elles qui dépendent du temps qu'il fait.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Deux études portent sur la méditation et le stress. Dans l'étude A, on compare des personnes qui méditent déjà chaque jour à des personnes qui ne méditent jamais. Dans l'étude B, on décide au hasard quels participants suivront un programme de méditation. Dans quelle étude la méditation est-elle une VI provoquée ?</p>
+  <ol class="choix">
+    <li>Dans l'étude A seulement</li>
+    <li data-correct>Dans l'étude B seulement</li>
+    <li>Dans les deux études</li>
+    <li>Dans aucune des deux, c'est la VD</li>
+  </ol>
+  <p class="explication">Dans l'étude B, c'est le chercheur qui décide qui méditera, en répartissant les participants au hasard. Il manipule la VI, elle est donc provoquée. Dans l'étude A, les participants méditaient déjà avant l'étude, et le chercheur ne fait que constater cette habitude, comme il constaterait leur âge.</p>
+  <div class="rappel">
+    <p>Une VI est provoquée quand c'est le chercheur qui décide des conditions, et de qui les reçoit ou à quel moment. Quand il se contente de constater une caractéristique que les participants avaient déjà, la VI est invoquée.</p>
+    <p class="exemple">Un professeur qui choisit lui-même les élèves qui feront leurs devoirs sur tablette provoque la VI. S'il compare plutôt les élèves qui ont déjà une tablette chez eux aux autres, il ne fait que constater une situation.</p>
+  </div>
+</div>
+<div class="question" data-famille="sommeil">
+  <p class="enonce">Une première étude se demande si les heures de sommeil influencent les notes aux examens. Une seconde se demande si le stress influence les heures de sommeil. Quel rôle jouent les heures de sommeil ?</p>
+  <ol class="choix">
+    <li>Elles sont la VD dans les deux études.</li>
+    <li>Elles sont une VI dans les deux études.</li>
+    <li>Elles sont la VD dans la première étude, et une VI dans la seconde.</li>
+    <li data-correct>Elles sont une VI dans la première étude, et la VD dans la seconde.</li>
+  </ol>
+  <p class="explication">Dans la première étude, on cherche à expliquer les notes, et le sommeil pourrait les influencer. Dans la seconde, c'est le sommeil que l'on cherche à expliquer. Le rôle d'une variable dépend de la question posée.</p>
+  <div class="rappel">
+    <p>Une variable n'a pas de rôle fixé une fois pour toutes. Elle est la VD quand la question cherche à l'expliquer, et une VI quand elle pourrait influencer autre chose.</p>
+    <p class="exemple">Le prix d'un billet de train dépend de la date à laquelle on le réserve. Mais ce même prix influence aussi votre choix entre le train et la voiture.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Vous voulez savoir si vous courez plus vite en musique. Pendant deux semaines, vous courez 5 km un jour avec de la musique, un jour sans, et vous notez votre temps. Quelle phrase décrit bien les variables ?</p>
+  <ol class="choix">
+    <li data-correct>La musique est une VI provoquée, et le temps sur 5 km est la VD.</li>
+    <li>La musique est une VI invoquée, et le temps sur 5 km est la VD.</li>
+    <li>Le temps sur 5 km est la VI, et la musique est la VD.</li>
+    <li>La musique et le temps sur 5 km sont deux VD.</li>
+  </ol>
+  <p class="explication">Vous cherchez à expliquer votre temps de course, c'est la VD. La musique est ce qui pourrait l'influencer, et c'est vous qui décidez quand l'écouter. C'est donc une VI provoquée.</p>
+  <div class="rappel">
+    <p>La VD est l'effet que l'on cherche à observer. Une VI est provoquée quand on décide soi-même de ses valeurs, au lieu de les constater.</p>
+    <p class="exemple">Vous vous couchez une semaine à 22 h et une semaine à minuit, puis vous comparez votre forme au réveil. L'heure du coucher est une VI provoquée, et votre forme au réveil est la VD.</p>
+  </div>
+</div>
+<div class="question">
+  <p class="enonce">Une étude sur la réussite en licence relève, pour chaque étudiant, sa moyenne au premier semestre, ses heures de travail personnel, le fait d'avoir ou non un emploi à côté, et son âge. On cherche à expliquer la moyenne au premier semestre. Combien l'étude compte-t-elle de VI ?</p>
+  <ol class="choix" data-fixe>
+    <li>Une</li>
+    <li>Deux</li>
+    <li data-correct>Trois</li>
+    <li>Quatre</li>
+  </ol>
+  <p class="explication">La moyenne au premier semestre est la VD, puisque c'est elle que l'on cherche à expliquer. Les heures de travail, l'emploi et l'âge sont trois choses qui pourraient l'influencer, ce sont les VI. Une étude a souvent une seule VD et plusieurs VI.</p>
+  <div class="rappel">
+    <p>Une étude a souvent une seule VD, ce que l'on cherche à expliquer, et plusieurs VI, tout ce qui pourrait l'influencer. Pour compter les VI, on met d'abord la VD de côté.</p>
+    <p class="exemple">Le temps que met l'eau à bouillir dépend de la quantité d'eau, de la puissance du feu et de la présence d'un couvercle. Le temps est la VD, et ces trois éléments sont des VI.</p>
+  </div>
+</div>

@@ -1,0 +1,114 @@
+<!-- Questions d'entraînement de la notion « Coder une variable qualitative » (codage). Chaque .question contient un énoncé, des choix (la bonne réponse porte data-correct), une explication montrée après la réponse, et un rappel montré en cas d'erreur, avec un exemple de la vie de tous les jours. -->
+<div class="question">
+  <p class="enonce">Pourquoi code-t-on une variable qualitative avant certaines analyses ?</p>
+  <ol class="choix">
+    <li>Pour donner une valeur plus précise à chaque catégorie de la variable.</li>
+    <li data-correct>Parce que beaucoup d'analyses ne travaillent qu'avec des nombres.</li>
+    <li>Pour classer les catégories de la plus petite à la plus grande.</li>
+  </ol>
+  <p class="explication">Le codage traduit les catégories en chiffres pour qu'elles puissent entrer dans l'analyse. Il ne leur ajoute aucune valeur, et il ne doit pas leur inventer d'ordre.</p>
+  <div class="rappel">
+    <p>Coder, c'est traduire des catégories en chiffres pour qu'un logiciel puisse les utiliser. Ces chiffres représentent les catégories sans leur attribuer de valeur propre.</p>
+    <p class="exemple">Dans un questionnaire en ligne, la réponse « Bus » peut être enregistrée comme un 1. Ce 1 ne veut pas dire que le bus vaut moins que le vélo.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une étude code la couleur des yeux avec bleu = 1, vert = 2 et marron = 3. La moyenne de cette colonne vaut 2,1. Que peut-on en conclure ?</p>
+  <ol class="choix">
+    <li>Le participant typique a plutôt les yeux verts.</li>
+    <li>Les participants ont plutôt les yeux foncés, proches de 3.</li>
+    <li data-correct>Rien, car ce nombre n'a pas de sens pour une variable nominale.</li>
+  </ol>
+  <p class="explication">Ces numéros sont des étiquettes. Avec d'autres numéros, par exemple vert = 1, bleu = 2 et marron = 3, les mêmes participants donneraient en général une autre moyenne. Ce nombre dépend des numéros choisis, pas des participants.</p>
+  <div class="rappel">
+    <p>Pour une variable nominale, les numéros ne sont que des étiquettes, sans ordre ni écart. Leur moyenne ne décrit pas les personnes.</p>
+    <p class="exemple">On peut calculer la moyenne des numéros de maillot d'une équipe de foot, mais elle ne dit rien des joueurs.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Comment coder la couleur des yeux (bleu, vert, marron) pour la faire entrer dans une analyse ?</p>
+  <ol class="choix">
+    <li>Avec un seul code, 1 pour bleu, 2 pour vert et 3 pour marron.</li>
+    <li data-correct>Avec une colonne de 0 et de 1 pour chaque couleur.</li>
+    <li>Avec un code qui va de la couleur la plus claire à la plus foncée.</li>
+    <li>Il n'y a pas besoin de la coder.</li>
+  </ol>
+  <p class="explication">La couleur des yeux est une variable nominale. Chaque indicatrice dit seulement si la couleur est présente (1) ou absente (0). Aucun ordre n'est inventé entre les couleurs.</p>
+  <div class="rappel">
+    <p>Une variable nominale se code avec des indicatrices, une colonne par catégorie. Le 1 veut dire oui, le 0 veut dire non.</p>
+    <p class="exemple">Sur un formulaire, la case « J'ai un animal de compagnie », cochée ou non, est une indicatrice. Elle vaut 1 si vous en avez un, et 0 sinon.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Dans la colonne d'indicatrice « yeux bleus », la moyenne vaut 0,4. Qu'est-ce que cela veut dire ?</p>
+  <ol class="choix">
+    <li data-correct>40&nbsp;% des participants ont les yeux bleus.</li>
+    <li>Quatre participants ont les yeux bleus.</li>
+    <li>Les yeux bleus valent 0,4 point de plus que les autres.</li>
+  </ol>
+  <p class="explication">La colonne contient un 1 pour chaque participant aux yeux bleus, et un 0 pour les autres. Sa moyenne est donc la part des 1, ici 0,4, soit 40&nbsp;%. Le nombre de participants concernés dépend de la taille de l'échantillon. Avec 50 participants, ce serait 20 personnes.</p>
+  <div class="rappel">
+    <p>La moyenne d'une colonne de 0 et de 1 est la proportion de 1. Elle dit quelle part du groupe appartient à la catégorie.</p>
+    <p class="exemple">Si 3 amis sur 4 prennent un café, la colonne « café » contient 1, 1, 1 et 0. Sa moyenne vaut 0,75, soit 75&nbsp;% des amis.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">On peut coder le niveau de satisfaction (faible, moyen, élevé) par 1, 2 et 3. Pourquoi ?</p>
+  <ol class="choix">
+    <li>Parce que l'écart entre deux niveaux est toujours le même.</li>
+    <li>Parce que toute variable qualitative peut se coder 1, 2, 3.</li>
+    <li data-correct>Parce que les niveaux ont un ordre, et que le rang le garde.</li>
+  </ol>
+  <p class="explication">La satisfaction est une variable ordinale. Le code 3 est au-dessus du code 2, comme « élevé » est au-dessus de « moyen ». Le rang garde cet ordre, sans rien dire des écarts entre les niveaux.</p>
+  <div class="rappel">
+    <p>Une variable ordinale peut se coder par rang, car l'ordre de ses catégories a un sens. Les écarts entre les rangs, eux, ne sont pas mesurés.</p>
+    <p class="exemple">Les tailles S, M, L et XL peuvent se coder 1, 2, 3 et 4. Mais rien ne dit qu'on gagne autant de tissu entre S et M qu'entre L et XL.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Un logiciel code la satisfaction par ordre alphabétique, avec élevé = 1, faible = 2 et moyen = 3. Quel est le problème ?</p>
+  <ol class="choix">
+    <li data-correct>Les codes ne suivent plus l'ordre des niveaux.</li>
+    <li>Il n'y en a aucun, tant que chaque niveau a son propre code.</li>
+    <li>Les codes devraient commencer à 0 plutôt qu'à 1.</li>
+  </ol>
+  <p class="explication">Pour une variable ordinale, l'ordre fait partie de l'information. Avec ce codage, « moyen » (3) passe au-dessus d’« élevé » (1), et trier ou comparer les codes donnerait un ordre faux. Il faut que les codes montent avec les niveaux.</p>
+  <div class="rappel">
+    <p>Un codage par rang doit suivre l'ordre des catégories, en général du plus faible au plus élevé. Des codes mélangés inventent un ordre qui n'existe pas.</p>
+    <p class="exemple">Rangées par ordre alphabétique, les tailles de vêtements donnent L, M, S puis XL. Le M se retrouverait plus petit que le S.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Le département de chaque participant est noté par son numéro (31, 69, 75…). Comment l'utiliser dans une analyse ?</p>
+  <ol class="choix">
+    <li>Tel quel, puisque c'est déjà un nombre.</li>
+    <li>Par rang, du plus petit numéro au plus grand.</li>
+    <li>En calculant le département moyen de l'échantillon.</li>
+    <li data-correct>Comme une catégorie, avec des indicatrices.</li>
+  </ol>
+  <p class="explication">Ces numéros sont des étiquettes. Le 75 n'est pas au-dessus du 31, et un « département moyen » n'aurait aucun sens. Le département est une variable nominale écrite avec des chiffres.</p>
+  <div class="rappel">
+    <p>Un nombre n'est pas toujours une mesure. Quand les chiffres servent d'étiquettes, la variable reste nominale et se code avec des indicatrices.</p>
+    <p class="exemple">Le numéro d'une ligne de bus ne mesure rien. La ligne 12 n'est pas deux fois la ligne 6.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Pourquoi le choix du codage est-il si important ?</p>
+  <ol class="choix">
+    <li>Parce qu'avec un mauvais codage, le logiciel refuse de faire ses calculs et affiche une erreur.</li>
+    <li data-correct>Parce qu'un mauvais codage peut inventer des relations qui n'existent pas.</li>
+    <li>Parce que les logiciels n'acceptent que le codage par rang, quelle que soit la variable.</li>
+  </ol>
+  <p class="explication">Le logiciel calcule toujours quelque chose, même avec un mauvais codage, et c'est bien là le danger. Des numéros mal choisis inventent un ordre ou des écarts. Les résultats décrivent alors les codes plutôt que les participants.</p>
+  <div class="rappel">
+    <p>Le codage doit respecter la nature de la variable, avec des indicatrices pour une variable nominale et des rangs pour une variable ordinale. Sinon, les calculs peuvent inventer des relations.</p>
+    <p class="exemple">Un tableur calcule sans broncher la moyenne d'une colonne de codes postaux. Le résultat a l'air précis, mais il ne veut rien dire.</p>
+  </div>
+</div>

@@ -1,0 +1,91 @@
+<!-- Questions d'entraînement de la notion « Coder un groupe en 0 et 1 » (coder-groupe). Même format que les autres fichiers de quiz. Familles (data-famille) : lire : lire la pente ou l'ordonnée à l'origine ; test : lien avec le test des deux groupes. -->
+<div class="question" data-famille="lire">
+  <p class="enonce">Sans écran codé 0 (7,3 h en moyenne), écran codé 1 (6,4 h). Que vaut la pente de la meilleure droite ?</p>
+  <ol class="choix">
+    <li data-correct>−0,9</li>
+    <li>7,3</li>
+    <li>6,4</li>
+    <li>+0,9</li>
+  </ol>
+  <p class="explication">La pente est l'écart entre la moyenne du groupe codé 1 et celle du groupe codé 0 : 6,4 − 7,3 = −0,9.</p>
+  <div class="rappel">
+    <p>Avec une indicatrice 0 et 1, la pente est l'écart entre les deux moyennes.</p>
+    <p class="exemple">Silence 520 ms (codé 0), musique 490 ms (codée 1) : pente −30 ms.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="lire">
+  <p class="enonce">Avec le même codage, que vaut l'ordonnée à l'origine ?</p>
+  <ol class="choix">
+    <li data-correct>7,3</li>
+    <li>6,4</li>
+    <li>6,85</li>
+    <li>0</li>
+  </ol>
+  <p class="explication">L'ordonnée à l'origine est la prédiction pour le code 0, donc la moyenne du groupe sans écran.</p>
+  <div class="rappel">
+    <p>L'ordonnée à l'origine est la moyenne du groupe codé 0.</p>
+    <p class="exemple">Dans « loyer = 650 + 80 × balcon », 650 est le loyer moyen sans balcon.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">On inverse les codes : sans écran 1, écran 0. Que devient la pente ?</p>
+  <ol class="choix">
+    <li data-correct>+0,9</li>
+    <li>−0,9</li>
+    <li>0</li>
+    <li>7,3</li>
+  </ol>
+  <p class="explication">Le groupe codé 0 est maintenant celui qui dort 6,4 h. En passant au code 1, la prédiction monte à 7,3 h : la pente vaut +0,9.</p>
+  <div class="rappel">
+    <p>Inverser les codes change le signe de la pente, pas sa taille.</p>
+    <p class="exemple">Avec balcon codé 0 et sans balcon codé 1, la pente deviendrait −80 €.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">On passe du codage 0 et 1 au codage 1 et 2. Que devient l'erreur totale de la meilleure droite ?</p>
+  <ol class="choix">
+    <li data-correct>Elle ne change pas</li>
+    <li>Elle double</li>
+    <li>Elle devient nulle</li>
+    <li>Elle diminue de moitié</li>
+  </ol>
+  <p class="explication">La droite passe toujours par les deux moyennes. Les prédictions et donc les erreurs restent les mêmes.</p>
+  <div class="rappel">
+    <p>Le codage change l'équation, pas les prédictions ni l'erreur totale.</p>
+    <p class="exemple">Avec 0/1, 1/0 ou 1/2, l'erreur totale de l'étude des écrans reste 51,5.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="test">
+  <p class="enonce">La meilleure droite avec une indicatrice a une pente de 0. Que peut-on dire des deux groupes de l'étude ?</p>
+  <ol class="choix">
+    <li data-correct>Ils ont la même moyenne</li>
+    <li>Ils ont le même nombre d'étudiants</li>
+    <li>Leurs étudiants ont tous la même valeur</li>
+    <li>Le codage est faux</li>
+  </ol>
+  <p class="explication">Une pente de 0 donne la même prédiction aux deux groupes. Comme la droite passe par les moyennes, elles sont égales.</p>
+  <div class="rappel">
+    <p>Une pente nulle correspond à la droite plate, donc à l'absence d'écart entre les groupes.</p>
+    <p class="exemple">Si silence et musique donnaient tous deux 505 ms en moyenne, la pente vaudrait 0.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="test">
+  <p class="enonce">Pourquoi dit-on que comparer deux groupes revient à faire une régression ?</p>
+  <ol class="choix">
+    <li data-correct>Parce que le modèle avec les groupes est une droite avec une indicatrice</li>
+    <li>Parce que les deux groupes ont toujours la même moyenne</li>
+    <li>Parce qu'une régression ne sert qu'à comparer des groupes</li>
+    <li>Parce que les tests n'utilisent pas de moyennes</li>
+  </ol>
+  <p class="explication">Avec une indicatrice, la meilleure droite prédit la moyenne de chaque groupe. Tester si les groupes diffèrent, c'est tester si sa pente est différente de 0.</p>
+  <div class="rappel">
+    <p>Le modèle avec les groupes et la droite avec une indicatrice font les mêmes prédictions.</p>
+    <p class="exemple">Le t de Student sur les écrans et la régression sur l'indicatrice donnent la même p-valeur.</p>
+  </div>
+</div>
+
