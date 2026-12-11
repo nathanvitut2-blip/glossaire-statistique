@@ -26,7 +26,7 @@
   ];
   const QUESTIONS = [
     { t: '« Pourquoi certains étudiants sont-ils stressés ? »', ok: false, expl: 'Trop large. Le stress peut avoir mille causes, et la question ne dit pas ce qu\'il faudrait mesurer.' },
-    { t: '« Les étudiants qui dorment plus sont-ils moins stressés avant un examen ? »', ok: true, expl: 'C\'est la question du glossaire. Elle est précise, et on sait tout de suite quoi mesurer, le sommeil et le stress de plusieurs étudiants.' },
+    { t: '« Les étudiants qui dorment plus sont-ils moins stressés avant un examen ? »', ok: true, expl: 'Elle est précise, et on sait tout de suite quoi mesurer, le sommeil et le stress de plusieurs étudiants.' },
     { t: '« Léa est-elle stressée parce qu\'elle a mal dormi ? »', ok: false, expl: 'Elle ne porte que sur une personne. Une recherche cherche des tendances dans un groupe, pas l\'explication d\'un cas isolé.' }
   ];
 

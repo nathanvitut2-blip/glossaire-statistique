@@ -35,6 +35,7 @@
           </g>
           <g clip-path="url(#${id})">
             <rect class="sp-liquide" x="60" y="66" width="300" height="174"/>
+            <rect class="sp-surface" x="60" y="66" width="300" height="16"/>
             <g class="sp-sel"></g>
           </g>
           <path class="sp-anse" d="M60 92 H36 Q26 92 26 102 V108 Q26 118 36 118 H60"/>
@@ -75,9 +76,10 @@
     const X = new Float32Array(NB);
     const Y = new Float32Array(NB);
     const grains = [];
+    const VITESSE = Float32Array.from({ length: NB }, () => 0.8 + Math.random() * 0.4); // chaque grain tourne à sa vitesse
     for (let i = 0; i < NB; i++) {
       const c = document.createElementNS(svgNS, 'circle');
-      c.setAttribute('r', '2.1');
+      c.setAttribute('r', '2.6');
       gSel.appendChild(c);
       grains.push(c);
     }
@@ -98,6 +100,19 @@
     const cy = (Z.y0 + Z.y1) / 2;
     const a = (Z.x1 - Z.x0) / 2;
     const b = (Z.y1 - Z.y0) / 2;
+    // Fait avancer un point (u, v) du carré [-1, 1]² le long du carré concentrique qui le porte, d'un angle th.
+    // Le sel suit ainsi les parois de la casserole sans en sortir.
+    function tournerCarre(u, v, th) {
+      const r = Math.max(Math.abs(u), Math.abs(v));
+      if (r < 1e-6) return [0, 0];
+      let t = Math.abs(u) >= Math.abs(v)
+        ? (u > 0 ? (v / r + 1) / 2 : 2 + (1 - v / r) / 2)
+        : (v > 0 ? 1 + (1 - u / r) / 2 : 3 + (u / r + 1) / 2);
+      t = (((t + th * 2 / Math.PI) % 4) + 4) % 4;
+      const k = Math.floor(t);
+      const f = t - k;
+      return [[r, r * (2 * f - 1)], [r * (1 - 2 * f), r], [-r, r * (1 - 2 * f)], [r * (2 * f - 1), -r]][k];
+    }
     function deplacer(cibles, tours, fin) {
       const X0 = Float32Array.from(X);
       const Y0 = Float32Array.from(Y);
@@ -108,23 +123,26 @@
         fin();
         return;
       }
-      const duree = tours > 1 ? 1300 : 800;
+      const duree = tours > 1 ? 1900 : tours ? 1100 : 800;
       const t0 = performance.now();
       const image = now => {
         const p = Math.min(1, (now - t0) / duree);
-        const q = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-        const th = 2 * Math.PI * tours * Math.sin(Math.PI * p);
-        const co = Math.cos(th);
-        const si = Math.sin(th);
+        // Le sel tourne dans le sens de la cuillère, plus vite près du centre et un peu différemment pour
+        // chaque grain, ce qui l'étire en spirale. Il rejoint ensuite sa place finale.
+        const tourne = 1 - (1 - p) * (1 - p);
+        const w = Math.min(1, Math.max(0, (p - 0.35) / 0.65));
+        const s = tours ? w * w * (3 - 2 * w) : p * p * (3 - 2 * p);
         for (let i = 0; i < NB; i++) {
-          const u = (X0[i] + (cibles[i][0] - X0[i]) * q - cx) / a;
-          const v = (Y0[i] + (cibles[i][1] - Y0[i]) * q - cy) / b;
-          X[i] = cx + a * (u * co - v * si);
-          Y[i] = cy + b * (u * si + v * co);
+          const u0 = (X0[i] - cx) / a;
+          const v0 = (Y0[i] - cy) / b;
+          const r = Math.max(Math.abs(u0), Math.abs(v0));
+          const [u1, v1] = tournerCarre(u0, v0, 2 * Math.PI * tours * tourne * VITESSE[i] * (1.4 - 0.7 * r));
+          X[i] = cx + a * ((1 - s) * u1 + s * (cibles[i][0] - cx) / a);
+          Y[i] = cy + b * ((1 - s) * v1 + s * (cibles[i][1] - cy) / b);
         }
         poser();
         if (tours) {
-          const ang = (8 / 3) * Math.PI * tours * q - Math.PI / 2;
+          const ang = 2 * Math.PI * tours * tourne - Math.PI / 2;
           const ray = tours > 1 ? 1 : 0.6;
           placerCuillere(cx + a * 0.55 * ray * Math.cos(ang), cy + b * 0.45 * ray * Math.sin(ang), true);
         }

@@ -1587,16 +1587,17 @@ a.mc-notion.actuelle .mc-texte strong { color: var(--cc); }
 .sp-svg { display: block; width: 100%; max-width: 470px; height: auto; overflow: visible; border-radius: 12px; outline: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .sp-svg:focus-visible { box-shadow: 0 0 0 3px var(--accent-soft); }
 .sp-liquide { fill: var(--c-ambre); fill: color-mix(in srgb, var(--c-ambre) 30%, var(--glass-solid)); }
-.sp-sel circle { fill: #fff; stroke: rgba(0, 0, 0, 0.22); stroke-width: 0.6; }
+.sp-surface { fill: #fff; opacity: 0.28; }
+.sp-sel circle { fill: #fff; stroke: rgba(0, 0, 0, 0.3); stroke-width: 0.7; }
 .sp-paroi, .sp-anse { fill: none; stroke: var(--dot); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 .sp-anse { stroke-width: 6; }
 .sp-bord { stroke: var(--dot); stroke-width: 9; stroke-linecap: round; }
 .sp-vapeur path { fill: none; stroke: var(--faint); stroke-width: 3; stroke-linecap: round; opacity: 0.45; }
 .sp-cuillere { transition: transform 0.25s ease; }
 .sp-cuillere.remue { transition: none; }
-.sp-manche { stroke: var(--fg); stroke-width: 6; stroke-linecap: round; opacity: 0.85; }
+.sp-manche { stroke: #a56a35; stroke-width: 8; stroke-linecap: round; }
 .sp-bol { fill: rgba(255, 255, 255, 0.3); stroke: var(--fg); stroke-width: 3; }
-.sp-cuillere.remue .sp-bol { fill: none; }
+.sp-cuillere.remue .sp-bol { r: 10px; fill: #a56a35; stroke: #7a4a22; }
 .sp-boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .sp-resultat { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .sp-chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

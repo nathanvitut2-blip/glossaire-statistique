@@ -8,9 +8,18 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.38.2 alpha · 11 décembre 2026
+
+Retours de l'auteur sur la lisibilité des textes et sur une activité.
+
+- « La soupe » (Population et échantillon) : l'animation est refaite. Le sel tourne maintenant le long des parois de la casserole, plus vite au centre, avec une vitesse propre à chaque grain, puis se répartit. Avant, les grains rejoignaient leur place sans mouvement d'ensemble et le résultat d'un essai à l'autre se voyait peu. Les grains sont un peu plus gros, la cuillère en bois se réduit pendant qu'on remue, et la surface de la soupe est éclaircie.
+- « Trop peu de climatosceptiques » : la dernière phrase du second recrutement est explicitée. Les 100 participants ne reflètent plus la population (environ 15 climatosceptiques sur 100), la moyenne de tous donnerait trop de poids à ce groupe, et il faudrait compter chaque groupe à sa vraie part (15 % et 85 %) pour décrire toute la population.
+- Les renvois à « l'exemple du glossaire », au « tableau du glossaire » ou à « l'étude du glossaire » sont retirés des notions, activités et questions : les étudiants n'ont pas forcément connaissance du document d'origine. Chaque phrase se comprend maintenant sans lui.
+- Documentation du dépôt : le journal ne cite plus de nom, le plan du contenu distingue ce qui est disponible de ce qui est prévu, les sources et l'audit sont reformulés de façon impersonnelle.
+
 ## 0.38.1 alpha · 11 décembre 2026
 
-Corrections issues de l'audit statistique de la 0.38 (voir [AUDIT.md](AUDIT.md)). Aucune erreur de calcul n'avait été trouvée : ce sont des précisions de formulation.
+Corrections issues de l'audit statistique de la 0.38 (voir AUDIT.md). Aucune erreur de calcul n'avait été trouvée : ce sont des précisions de formulation.
 
 - Mode : une série n'a plus « pas de mode clair » quand deux valeurs sont à égalité. Elle a deux modes (bimodale), comme le disait déjà le quiz des restaurants. Il n'y a pas de mode seulement si toutes les valeurs sont différentes (page, activité et message de l'activité alignés).
 - Histogramme : une phrase dit que la règle des bornes [a ; b[ est celle du glossaire et que R fait l'inverse par défaut.
@@ -23,7 +32,7 @@ Corrections issues de l'audit statistique de la 0.38 (voir [AUDIT.md](AUDIT.md))
 
 ## 0.38 alpha · 18 novembre 2026
 
-Nouvelle DA « Pastel joyeux », choisie par Nathan le 18 novembre pour un site plus ludique, plus coloré et moins austère. L'ancien style en verre dépoli est archivé dans la 0.37.
+Nouvelle DA « Pastel joyeux », choisie par l'auteur le 18 novembre pour un site plus ludique, plus coloré et moins austère. L'ancien style en verre dépoli est archivé dans la 0.37.
 
 - Fond crème avec des taches pastel (pêche, menthe, lavande) et un motif de petits points. Thème sombre en violet nuit, avec les mêmes couleurs vives.
 - Arrondis plus gros, cartes blanches à contour de 2 px et ombre pleine décalée au lieu du flou. Boutons principaux en relief, qui s'enfoncent au clic.
@@ -33,7 +42,7 @@ Nouvelle DA « Pastel joyeux », choisie par Nathan le 18 novembre pour un site 
 
 ## 0.37 alpha · 18 novembre 2026
 
-Passe de DA (décisions 10 et 11 du doc de relecture générale, acceptées le 15 octobre) : une seule famille d'activités, sans cartes dans des cartes.
+Passe de DA (décisions 10 et 11 du document de relecture générale, acceptées le 15 octobre) : une seule famille d'activités, sans cartes dans des cartes.
 
 - Les 50 activités qui étaient posées dans une grande carte (histogramme, escalier, quartiles, comparer, codage, échantillon, réflexe, batterie…) n'ont plus ce cadre. Elles se présentent comme celles de l'inférence : leurs cartes de chiffres, graphiques et défis restent, posés directement sur la page. Avant, certaines avaient quatre ou cinq niveaux de cadres, il n'en reste que deux au maximum.
 - Cartes de l'intérieur aplaties : la démonstration de l'escalier, la liste de mots de « pouvoir » (VI provoquée), les lignes de « La montre » et la zone de saisie du codage.
@@ -45,9 +54,9 @@ Passe de DA (décisions 10 et 11 du doc de relecture générale, acceptées le 1
 
 ## 0.36 alpha · 18 novembre 2026
 
-Le tiroir « Modifier les données » et les réglages F1 à F7 du doc de relecture générale (décision 2, acceptée le 15 octobre).
+Le tiroir « Modifier les données » et les réglages F1 à F7 du document de relecture générale (décision 2, acceptée le 15 octobre).
 
-- Un tiroir commun, fermé, sous l'activité : il n'apparaît qu'après le parcours guidé, pour ne pas souffler la réponse. Il ne contient qu'une commande et toujours le lien « Remettre les données ».
+- Un tiroir commun, fermé, sous l'activité : il n'apparaît qu'après le parcours guidé, pour ne pas donner la réponse. Il ne contient qu'une commande et toujours le lien « Remettre les données ».
 - F1 · Le prix du café : après un premier réglage de l'axe, un second curseur choisit le prix de la seconde barre (de 1 à 40 centimes de plus). Plus la hausse est petite, plus l'axe tronqué l'exagère.
 - F2 · Effectifs ou pourcentages ? : après la réponse, on règle le nombre d'étudiants en sociologie (de 20 à 400, mêmes proportions). Les effectifs bougent, les pourcentages restent à peu près les mêmes, et le texte le dit.
 - F3 · Comment venez-vous à la fac ? : avec les barres, des boutons − et + ajoutent ou retirent des étudiants dans chaque catégorie. Un pourcentage dépend du total.
@@ -59,7 +68,7 @@ Le tiroir « Modifier les données » et les réglages F1 à F7 du doc de relect
 
 ## 0.35 alpha · 10 novembre 2026
 
-Toutes les corrections et propositions de l'audit de la 0.34 (doc « Audit de la 0.34 alpha »), acceptées par Nathan le 10 novembre.
+Toutes les corrections et propositions de l'audit de la 0.34 (rapport d'audit de la 0.34), acceptées par l'auteur le 10 novembre.
 
 Justesse
 - « Combien d'étudiants faut-il interroger ? » : la zone violette n'est plus présentée comme l'endroit où « se trouve sans doute » la vraie moyenne. Elle est construite pour la contenir dans environ 19 cas sur 20. Nouveau paragraphe qui nomme l'intervalle de confiance à 95 % et dit ce que le « 95 % » veut dire, nouveau terme dans l'index, une question d'entraînement.
@@ -90,7 +99,7 @@ Technique et accessibilité
 
 ## 0.34 alpha · 29 octobre 2026
 
-Nouvelle notion « Coder un groupe en 0 et 1 » (fin du chapitre « Le modèle de régression »). Texte écrit par Claude, à repasser.
+Nouvelle notion « Coder un groupe en 0 et 1 » (fin du chapitre « Le modèle de régression »). Texte rédigé avec l'aide d'un assistant d'IA (Claude), en cours de relecture par l'auteur.
 - Retour à l'étude des écrans au lit (7,3 h contre 6,4 h). Le groupe reçoit un code, l'indicatrice, et chaque étudiant est un point placé au-dessus du code de son groupe.
 - Activité « indicatrice » : on attrape la droite par deux poignées, une par groupe, comme dans « Une droite qui prédit ». La meilleure droite passe par les deux moyennes : pente −0,9 (l'écart entre les groupes), ordonnée à l'origine 7,3 (la moyenne du groupe codé 0), erreur totale 51,5, celle du modèle 2 de « Un test compare deux modèles ». La droite plate (59,6) est le modèle 1.
 - Trois codages à essayer (0 et 1, 1 et 0, 1 et 2) : la pente change de signe ou l'ordonnée à l'origine ne correspond plus à aucun groupe, mais les prédictions et l'erreur ne bougent pas. Trois défis.
@@ -99,7 +108,7 @@ Nouvelle notion « Coder un groupe en 0 et 1 » (fin du chapitre « Le modèle d
 
 ## 0.33 alpha · 26 octobre 2026
 
-Nouvelle notion « Mesurer l'erreur » (chapitre « Le modèle de régression »). Texte écrit par Claude, à repasser.
+Nouvelle notion « Mesurer l'erreur » (chapitre « Le modèle de régression »). Texte rédigé avec l'aide d'un assistant d'IA (Claude), en cours de relecture par l'auteur.
 - Mêmes 30 étudiants, mêmes poignées à attraper et mêmes personnages que « Une droite qui prédit ». L'erreur de chaque étudiant se voit en trait orange, ou en carré dont l'aire est l'erreur au carré.
 - Trois cartes : erreur totale de la droite plate (339,4), de votre droite, et part d'erreur supprimée (le R²). Avec le bouton « Droite au plus près » : 190,3, soit 44 % supprimés, « le sommeil explique 44 % de la variabilité des notes ». Une droite posée à la main peut faire pire que la droite plate, et le texte le dit.
 - Trois défis : supprimer au moins 40 % de l'erreur, trouver une droite qui fait pire que la droite plate, descendre à 200 ou moins.
@@ -109,7 +118,7 @@ Nouvelle notion « Mesurer l'erreur » (chapitre « Le modèle de régression »
 
 ## 0.32 alpha · 26 octobre 2026
 
-Retour de Nathan sur « Une droite qui prédit » : l'activité était interactive mais peu compréhensible (« note prédite pour 5 h », « heures à lire » ne voulaient rien dire, et la pente changeait trop vite).
+Retour de l'auteur sur « Une droite qui prédit » : l'activité était interactive mais peu compréhensible (« note prédite pour 5 h », « heures à lire » ne voulaient rien dire, et la pente changeait trop vite).
 - Les trois curseurs disparaissent. On attrape directement la droite sur le graphique, par deux poignées violettes (souris, doigt ou flèches du clavier), aux extrémités des données (4,5 h et 9,5 h).
 - Le contexte est posé : 30 étudiants déjà notés, puis quatre nouveaux étudiants nommés (Tom 3 h, Léa 6 h, Samir 7,5 h, Inès 9 h) dont on veut deviner la note. Leur note prédite se lit sur le graphique et dans une carte à côté. Tom dort moins que tous les étudiants de l'étude : la droite extrapole, et c'est signalé.
 - Défis : une droite plate (la moyenne), une droite posée à la main au plus près des points, une droite qui donne moins à Inès qu'à Léa (pente négative).
@@ -119,7 +128,7 @@ Retour de Nathan sur « Une droite qui prédit » : l'activité était interacti
 ## 0.31 alpha · 26 octobre 2026
 
 Nouvelle notion « Une droite qui prédit » (début du chapitre « Le modèle de régression »).
-- On part de « Un test compare deux modèles » : la moyenne de tous est une droite plate, et une droite inclinée tient compte d'un nombre, ici les heures de sommeil, au lieu d'un groupe. Texte écrit par Claude, à repasser.
+- On part de « Un test compare deux modèles » : la moyenne de tous est une droite plate, et une droite inclinée tient compte d'un nombre, ici les heures de sommeil, au lieu d'un groupe. Texte rédigé avec l'aide d'un assistant d'IA (Claude), en cours de relecture par l'auteur.
 - Activité « droite » : 30 étudiants inventés (sommeil et note sur 20). Deux curseurs règlent la note prédite pour 5 h et pour 9 h, ce qui donne la pente et l'équation. Un troisième curseur lit la prédiction pour n'importe quelle durée, avec un avertissement hors de 4,5-9,5 h (extrapolation). Boutons « Droite plate » (la moyenne) et « Droite au plus près » (pente 1,48, note = −1,03 + 1,48 × heures). Trois défis.
 - L'ordonnée à l'origine est négative exprès, pour montrer qu'elle n'a pas toujours un sens.
 - Deux jeux de tri (« Lire une droite », « Peut-on se fier à la prédiction ? »), un exemple de taxi, six questions d'entraînement, quatre termes dans l'index (droite de régression, pente, ordonnée à l'origine, extrapolation).
@@ -133,13 +142,13 @@ Chantier 2 de la relecture générale (décision 12) : l'inférence se manipule 
 - « Cent études » (« Que fait un test ? ») : le nuage de points est remplacé par une grille de 100 cases, une par étude. Orange quand l'étude conclut à une différence, cerclée de rouge quand elle se trompe. Elle ne ressemble donc plus au graphique du « Hasard seul ».
 - « Cent études » : nouveau réglage « Étudiants par groupe » (20, 50 ou 100), pour voir la puissance monter avec la taille. Le troisième défi demande maintenant de détecter une différence de 0,5 h plus de 3 fois sur 4.
 - Les trois jeux de tri de « À quoi sert l'inférence ? » restent dans la galerie.
-- À faire plus tard : questions d'entraînement sur l'entonnoir, si Nathan en veut.
+- À faire plus tard : questions d'entraînement sur l'entonnoir, si l'auteur le souhaite.
 
 ## 0.29 alpha · 26 octobre 2026
 
 Nouvelle notion de « Comprendre l'inférence » : « Un test compare deux modèles ».
 - L'étude des écrans au lit est reprise avec des prédictions. Le modèle 1 prédit la moyenne de tous, le modèle 2 la moyenne du groupe. Chaque étudiant a un trait orange, son erreur, et l'erreur totale additionne les carrés de ces erreurs.
-- Retour de Nathan le jour même : texte et graphique jugés trop austères. Le texte part maintenant de la devinette « combien a dormi cet étudiant ? », avec deux cartes. Les traits d'erreur sont masqués par défaut (case à cocher), et deux barres d'erreur totale montrent tout de suite la baisse.
+- Retour de l'auteur le jour même : texte et graphique jugés trop austères. Le texte part maintenant de la devinette « combien a dormi cet étudiant ? », avec deux cartes. Les traits d'erreur sont masqués par défaut (case à cocher), et deux barres d'erreur totale montrent tout de suite la baisse.
 - Activité « deux-modeles » : on répond la même chose pour tous ou la moyenne du groupe, on change l'écart observé (0,3, 0,9 ou 1,2 h), puis on simule des études sans aucune différence pour voir quelles baisses d'erreur le hasard produit. p-valeur estimée et trois défis.
 - Idée centrale : le modèle avec les groupes baisse toujours l'erreur un peu, même sans vraie différence. Avec deux groupes de 20, la baisse vaut 10 fois le carré de l'écart, donc la p-valeur est celle de la notion précédente.
 - Deux activités de tri (« Quel modèle retenir ? », « Juste ou fausse ? »), six questions d'entraînement, deux termes dans l'index (erreur de prédiction, modèle statistique).
@@ -147,7 +156,7 @@ Nouvelle notion de « Comprendre l'inférence » : « Un test compare deux modè
 
 ## 0.28 alpha · 15 octobre 2026
 
-Les décisions de la relecture générale acceptées par Nathan, première partie (le contenu).
+Les décisions de la relecture générale acceptées par l'auteur, première partie (le contenu).
 - Nouveau plan de l'inférence : « Un test compare deux modèles » rejoint « Comprendre l'inférence » (bientôt), « Coder un groupe en 0 et 1 » passe dans « Le modèle de régression », et le chapitre 7 devient « Tous ces tests sont des régressions ».
 - Démarche scientifique : l'hypothèse devient une hypothèse de lien (« Les étudiants qui dorment plus sont moins stressés avant un examen »), dans le cycle, la mini-recherche, le quiz et « Où est la VD ? ».
 - Une activité dans « L'essentiel » de « Faire parler les données » (les 600 élèves) et de « Population et échantillon » (Tirer un échantillon).
@@ -159,7 +168,7 @@ Les décisions de la relecture générale acceptées par Nathan, première parti
 
 ## 0.27 alpha · 15 octobre 2026
 
-Relecture générale de toute l'appli (document de relecture : https://claude.ai/code/artifact/85ee6058-44f2-45db-814a-c8ae4682bcdd). Les choix qui changent le contenu attendent la décision de Nathan (section « À trancher » du document).
+Relecture générale de toute l'appli. Les choix qui changent le contenu attendent la décision de l'auteur (section « À trancher » du document).
 - Chapitres 1 à 4 : près de soixante corrections de texte (formulations trop fortes ou fausses, idées qui manquaient, quiz où la bonne réponse était souvent la plus longue, typographie).
 - Inférence : textes de « À quoi sert l'inférence ? » et de « Que fait un test ? » relus (p-valeur, seuil α, erreurs de type I et II).
 - Index : treize définitions resserrées, six termes ajoutés (test statistique, t de Student, répartition au hasard, polygone de fréquences, bruit, classe).
@@ -218,7 +227,7 @@ Les notions se lisent mieux seules, grâce aux renvois et à l'index des termes.
 
 ## 0.20 alpha · 7 octobre 2026
 
-Version qui applique les 15 réponses de Nathan au document de relecture (toutes « D'accord » avec les recommandations). Les points 11, 12, 13 et 15 concernent la version anglaise et seront faits avec la mécanique bilingue.
+Version qui applique les 15 réponses de l'auteur au document de relecture (toutes « D'accord » avec les recommandations). Les points 11, 12, 13 et 15 concernent la version anglaise et seront faits avec la mécanique bilingue.
 
 - Population et échantillon : le mode « Par quotas » devient « Groupes de même taille », avec la phrase sur les proportions de la population qui ne sont plus reproduites (point 4). Les climatosceptiques restent décrits par « repose sur peu de personnes » (point 1).
 - Pourquoi représenter : les quatre groupes de « L'essentiel » deviennent des scores à un test d'attention, en points, ce qui retire la contradiction avec les temps de réaction étirés ailleurs (point 3). Le tableau de l'étude sur la musique écrit « n » pour chaque groupe (point 14).
@@ -232,7 +241,7 @@ Version qui applique les 15 réponses de Nathan au document de relecture (toutes
 
 ## 0.19 alpha · 6 octobre 2026
 
-Version de corrections, sans nouvelle notion. Elle applique les constats de la relecture globale de la 0.18 qui ne dépendaient pas d'une décision de Nathan. Les 15 points « À trancher » du document de relecture attendent sa réponse et ne sont pas appliqués.
+Version de corrections, sans nouvelle notion. Elle applique les constats de la relecture globale de la 0.18 qui ne dépendaient pas d'une décision de l'auteur. Les 15 points « À trancher » du document de relecture attendent sa réponse et ne sont pas appliqués.
 
 - Ce qui était faux :
   - l'écart-type divise par n dans « Faire parler les données », comme dans le reste du glossaire, et les bornes du récapitulatif musical correspondent exactement aux jours en couleur ;
@@ -249,7 +258,7 @@ Version de corrections, sans nouvelle notion. Elle applique les constats de la r
 - Espace « Testez vos connaissances » : un test arrêté ou de moins de 5 questions ne donne plus de note sur 20 ; la reprise des questions ratées compte les questions rattrapées ; l'écran de choix rappelle le dernier test. Les questions trop proches portent une famille (sommeil, lien et cause, dispersion, valeur extrême, règle des 68 %), et un test mélangé n'en tire qu'une par famille. Trois questions nouvelles ou réécrites (deux dans « Faire parler les données », une dans « La loi normale »).
 - Accessibilité : clavier et lecteurs d'écran dans la recherche, le menu et la galerie ; bouton « Aller au contenu » ; cibles tactiles d'au moins 40 px ; titres de « Coder une variable qualitative » remis au bon niveau.
 - L'activité « Comparer les trois conditions » de « Graphiques pour les variables quantitatives » s'appelle maintenant « Trois groupes, trois graphiques », pour ne plus se confondre avec la notion « Comparer plusieurs conditions ».
-- Construction : `build.py` refuse un `data-config` mal formé ou une activité inconnue. Le LISEZ-MOI explique les familles de questions et les liens vers une partie.
+- Construction : `build.py` refuse un `data-config` mal formé ou une activité inconnue. La documentation technique explique les familles de questions et les liens vers une partie.
 - Remis à plus tard : l'uniformisation des apostrophes dans les fichiers sources.
 
 ## 0.18 alpha · 5 octobre 2026
@@ -353,7 +362,7 @@ Version de corrections, sans nouvelle notion. Elle applique les constats de la r
 
 ## 0.10.1 alpha · 3 octobre 2026
 
-- « Types de variables et échelles de mesure » : dans le tableau récapitulatif, « Discrète » n'est plus une ligne sous l'échelle de rapport. Une courte note sous le tableau en fait une question à part (le nombre d'erreurs est discret, le temps de réaction continu, et les deux sont sur une échelle de rapport). Choix de Nathan.
+- « Types de variables et échelles de mesure » : dans le tableau récapitulatif, « Discrète » n'est plus une ligne sous l'échelle de rapport. Une courte note sous le tableau en fait une question à part (le nombre d'erreurs est discret, le temps de réaction continu, et les deux sont sur une échelle de rapport). Choix de l'auteur.
 
 ## 0.10 alpha · 3 octobre 2026
 
@@ -406,7 +415,7 @@ Version de corrections, sans nouvelle notion. Elle applique les constats de la r
 - Nouvelle notion « Population et échantillon » (chapitre 2), à partir du texte du glossaire :
   - les trois mots à connaître (unité statistique, population, échantillon) avec l'exemple de l'application mobile, un schéma « on tire un échantillon, on généralise les résultats », et la différence entre un échantillon représentatif et un échantillon biaisé ;
   - « Tirer un échantillon » : 1 000 utilisateurs d'une appli (simulés), en trois tranches d'âge. On recrute 10, 50 ou 200 personnes au hasard, dans un amphi ou au téléphone fixe, et l'on voit les personnes choisies rejoindre l'échantillon. Sa composition et son temps moyen sur l'appli sont comparés à ceux de la population, et chaque tirage s'ajoute sur une bande ;
-  - « Trop peu de climatosceptiques » : l'exemple des 85 % du glossaire. On compare un recrutement « tout venant » (environ 15 climatosceptiques sur 100) à un recrutement par quotas (50 et 50), et l'on refait l'étude pour voir la moyenne du petit groupe bouger ;
+  - « Trop peu de climatosceptiques » : l'exemple des 85 %. On compare un recrutement « tout venant » (environ 15 climatosceptiques sur 100) à un recrutement par quotas (50 et 50), et l'on refait l'étude pour voir la moyenne du petit groupe bouger ;
   - un jeu de tri « Représentatif ou biaisé ? » (huit façons de recruter) ;
   - « Goûter la soupe » : le sel est au fond de la casserole, on goûte une cuillère où l'on veut, puis on remue et l'on goûte à nouveau ;
   - « À retenir » et trois questions de compréhension.

@@ -1,4 +1,6 @@
-# Glossaire statistique interactif
+# Documentation technique
+
+Ce document décrit l'organisation du projet et la façon de reconstruire le site. Il s'adresse à l'auteur et aux personnes qui souhaitent réutiliser le code ou les textes, dans le respect des licences (voir [LICENCE.md](../LICENCE.md)).
 
 ## Le fichier à ouvrir
 
@@ -13,14 +15,14 @@
 - `src/` : la mise en forme (`style.css`), la navigation (`app.js`) et les graphiques interactifs (`widgets/`).
 - `build.py` : assemble tout en un seul fichier dans `dist/`.
 
-## Modifier un texte
+## Structure d'une notion et modification d'un texte
 
 1. Ouvrez le fichier de la notion dans `contenu/` avec n'importe quel éditeur de texte. Le commentaire en tête du fichier rappelle les règles propres à la notion.
 2. Changez le texte entre les balises, par exemple entre `<p>` et `</p>`. Tapez des espaces ordinaires avant « : ; ? ! » et à l'intérieur des guillemets « ». `build.py` les remplace lui-même par des espaces insécables.
 3. Les paragraphes placés dans un bloc `<div data-widget="…">`, comme les `<p data-cas="…">`, sont les textes d'une activité. Ils se modifient comme les autres. Gardez tels quels les mots entre accolades, comme `{groupe}` ou `{m}`, que l'activité remplace par des nombres.
 4. Les titres, consignes et catégories écrits dans `data-config='{…}'` se modifient aussi. Gardez les guillemets droits `"` autour de chaque texte, et écrivez l'apostrophe avec le signe ’, jamais avec l'apostrophe droite ', qui couperait les réglages et casserait l'activité. Ne changez ni les noms placés avant les deux-points (`"id"`, `"categories"`…), ni le nom qui suit `data-widget=`. Si une apostrophe droite ou un nom d'activité mal tapé s'y glisse, `build.py` s'arrête et indique le fichier et la ligne à corriger.
 5. Quelques textes d'activités sont écrits dans `src/widgets/<nom>.js`. Dans un texte entouré d'apostrophes droites, une apostrophe s'écrit `\'`.
-6. Lancez `python3 build.py` dans ce dossier, ou demandez à Claude de reconstruire le fichier. Ouvrez ensuite `dist/glossaire-statistique.html` et refaites les activités de la notion modifiée. `build.py` produit aussi `dist/apercu.html`, la même page au format de l'aperçu en ligne.
+6. Lancez `python3 build.py` dans ce dossier. Ouvrez ensuite `dist/glossaire-statistique.html` et refaites les activités de la notion modifiée. `build.py` produit aussi `dist/apercu.html`, la même page au format de l'aperçu en ligne.
 7. Pour livrer une nouvelle version, changez le numéro dans `sommaire.json` (ligne `"version"`) et notez les changements dans `JOURNAL-DES-VERSIONS.md`. Dès que la modification est envoyée sur la branche `main` de GitHub, le site se reconstruit et se publie tout seul (onglet Actions du dépôt). Pour garder la version, créez aussi une « Release » nommée comme elle (par exemple `v0.39-alpha`) : GitHub la conserve avec ses fichiers.
 
 Chaque version livrée reste ainsi disponible dans l'historique du dépôt et dans les Releases, on peut donc toujours revenir en arrière.

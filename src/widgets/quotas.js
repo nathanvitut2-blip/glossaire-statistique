@@ -136,7 +136,7 @@
 
       verdict.innerHTML = mode === 0
         ? `<strong>${ncs} climatosceptiques sur 100.</strong> Tout ce que l'étude dira de ce groupe repose sur ${ncs} personnes, contre ${100 - ncs} pour les autres participants. Refaites l'étude plusieurs fois et regardez la moyenne du petit groupe bouger.`
-        : '<strong>50 climatosceptiques et 50 autres participants.</strong> On recrute autant de personnes dans chaque groupe. Les deux moyennes reposent sur autant de monde, et l\'on peut comparer les groupes sur des bases équilibrées. En revanche, l\'échantillon ne reproduit plus les proportions de la population. Pour décrire toute la population, il faudrait tenir compte de ce choix.';
+        : '<strong>50 climatosceptiques et 50 autres participants.</strong> On recrute autant de personnes dans chaque groupe. Les deux moyennes reposent sur autant de monde, et l\'on peut comparer les groupes sur des bases équilibrées. En revanche, ces 100 participants ne reflètent plus la population, où les climatosceptiques sont environ 15 sur 100. Faire la moyenne de tous les participants donnerait trop de poids à ce groupe. Pour décrire toute la population, il faudrait compter chaque groupe à sa vraie part, soit 15 % et 85 %.';
     }
 
     // La moyenne des climatosceptiques dans chaque étude, une rangée par façon de recruter

@@ -76,7 +76,7 @@
     <p data-cas="larges-melange">Avec {w}&nbsp;ms de large, il ne reste que {k}&nbsp;barres. Les deux groupes sont encore là, mais on ne voit plus leur forme, ni où ils commencent et finissent.</p>
   </div>
 
-  <p>Chaque classe contient sa borne de gauche, mais pas celle de droite. Un temps de 500&nbsp;ms tombe donc dans [500 ; 550[, pas dans [450 ; 500[. C'est la règle de ce glossaire. Selon le logiciel, c'est parfois l'inverse : R, par défaut, met la borne de droite dans la classe. Si votre histogramme ne ressemble pas tout à fait à celui d'un logiciel, vérifiez d'abord ce réglage des bornes.</p>
+  <p>Chaque classe contient sa borne de gauche, mais pas celle de droite. Un temps de 500&nbsp;ms tombe donc dans [500 ; 550[, pas dans [450 ; 500[. C'est la règle suivie sur ce site. Selon le logiciel, c'est parfois l'inverse : R, par défaut, met la borne de droite dans la classe. Si votre histogramme ne ressemble pas tout à fait à celui d'un logiciel, vérifiez d'abord ce réglage des bornes.</p>
   <p>La <strong>boîte à moustaches</strong> (<em>boxplot</em> en anglais) résume une série avec sa médiane et ses quartiles. Construisez-la pour 20&nbsp;participants (temps inventés).</p>
 
   <div data-widget="boite-moustaches" data-config='{"id": "boite"}'>
@@ -111,7 +111,7 @@
       </div>
     </div>
     <div class="variante" data-titre="Trois groupes, trois graphiques">
-      <p class="gq-intro">Voici les trois groupes de l'étude sur la musique et la concentration, 30&nbsp;participants chacun. Les temps sont inventés, mais leurs moyennes et <span class="cc-insecable">écarts-types</span> sont ceux du tableau du glossaire.</p>
+      <p class="gq-intro">Voici les trois groupes de l'étude sur la musique et la concentration, 30&nbsp;participants chacun. Les temps sont inventés, mais leurs moyennes et <span class="cc-insecable">écarts-types</span> sont ceux de l'étude présentée dans la notion « Comparer plusieurs conditions » : 520, 490 et 560&nbsp;ms de moyenne.</p>
       <div data-widget="trois-conditions" data-config='{"id": "trois", "groupes": ["Aucune musique", "Musique classique", "Musique rock"], "courts": ["Sans musique", "Classique", "Rock"]}'>
         <p data-cas="histogrammes">Les trois histogrammes se superposent et se cachent les uns les autres. Passez aux polygones.</p>
         <p data-cas="polygones">Chaque groupe devient une ligne, et les trois formes se lisent ensemble. Les trois groupes comptent 30&nbsp;participants, leurs effectifs se comparent donc directement.</p>
