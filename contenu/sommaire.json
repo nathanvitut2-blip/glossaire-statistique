@@ -4,8 +4,8 @@
   "titreSuite": "statistique",
   "titreOnglet": "Glossaire statistique interactif",
   "public": "Licence de psychologie · Statistiques et méthodologie",
-  "accroche": "Sommaire",
-  "presentation": "Le glossaire en trois grandes rubriques : les notions de base, l'inférence statistique et l'espace pour s'entraîner. Choisissez-en une pour commencer.",
+  "accroche": "Les statistiques, à manipuler",
+  "presentation": "Chaque notion de votre cours devient une petite activité : vous essayez, vous vous trompez sans risque, et vous voyez pourquoi ça marche.",
   "credit": "D'après le Glossaire statistique pour l'analyse de données de Nathan Vital (Laboratoire CLLE)",
   "auteur": {
     "nom": "Nathan Vital",
@@ -25,7 +25,7 @@
     ],
     "formulaire": ""
   },
-  "version": "0.40 alpha",
+  "version": "0.40.1 alpha",
   "entrainement": {
     "titre": "Testez vos connaissances",
     "court": "S'entraîner",
@@ -483,13 +483,29 @@
           "id": "memes-chiffres",
           "titre": "Les mêmes chiffres partout",
           "resume": "Un t de Student et une régression sur les mêmes données donnent les mêmes indicateurs, jusque dans la sortie de jamovi.",
-          "motsCles": ["jamovi", "t de Student", "régression", "indicatrice", "F", "degrés de liberté", "p-valeur"]
+          "motsCles": [
+            "jamovi",
+            "t de Student",
+            "régression",
+            "indicatrice",
+            "F",
+            "degrés de liberté",
+            "p-valeur"
+          ]
         },
         {
           "id": "plus-de-deux",
           "titre": "Trois groupes, ou une corrélation",
           "resume": "L'ANOVA à trois groupes et la corrélation donnent les mêmes nombres qu'une régression, jusque dans la sortie de jamovi.",
-          "motsCles": ["ANOVA", "F", "corrélation", "r de Pearson", "indicatrice", "régression", "jamovi"]
+          "motsCles": [
+            "ANOVA",
+            "F",
+            "corrélation",
+            "r de Pearson",
+            "indicatrice",
+            "régression",
+            "jamovi"
+          ]
         }
       ]
     },

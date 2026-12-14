@@ -8,6 +8,13 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.40.1 alpha · 14 décembre 2026
+
+Page de garde retravaillée (DA inchangée).
+
+- Titre « Les statistiques, à manipuler », phrase d'accroche, deux boutons (« Commencer par les bases », « Tester mes connaissances ») et une ligne sur ce qu'on a déjà vu.
+- Trois atouts (vous manipulez, vous comprenez, vous vérifiez), puis « Trois rubriques, dans cet ordre » avec des cartes numérotées.
+
 ## 0.40 alpha · 14 décembre 2026
 
 Notion « Trois groupes, ou une corrélation » (chapitre « Tous ces tests sont des régressions »).

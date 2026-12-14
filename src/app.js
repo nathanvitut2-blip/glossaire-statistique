@@ -256,10 +256,10 @@
   }
 
   // Carte qui mène à l'espace d'entraînement (accueil, et fin de chaque notion).
-  function carteTest(lien, titre, description, meta, classe) {
+  function carteTest(lien, titre, description, meta, classe, etape) {
     return `<a class="carte-test glass ${classe || ''}" data-teinte="vert" data-nouveau-test href="${lien}">
       <span class="ct-icone">${ICONES.tester}</span>
-      <span class="ct-texte"><span class="ct-titre">${esc(titre)}</span><span class="ct-desc">${esc(description)}</span>${meta ? `<span class="ct-meta">${meta}</span>` : ''}</span>
+      <span class="ct-texte">${etape ? `<span class="ct-etape">Rubrique ${etape}</span>` : ''}<span class="ct-titre">${esc(titre)}</span><span class="ct-desc">${esc(description)}</span>${meta ? `<span class="ct-meta">${meta}</span>` : ''}</span>
       <span class="btn primaire">Commencer</span>
     </a>`;
   }
@@ -270,31 +270,46 @@
     const b = lireBanque();
     const nq = nbQuestions();
     document.title = S.titreOnglet || S.titre;
+    const nv = vues.length, nn = notions.filter(n => n.dispo).length;
+    const atout = (t, i, h, d) => `<li class="atout" data-teinte="${t}"><span class="atout-i"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">${ICONES_SECTION[i]}</svg></span><h3>${h}</h3><p>${d}</p></li>`;
     vue.innerHTML = `
-      <main class="page accueil">
-        <header class="page-tete">
-          ${inconnue ? `<p class="avis-introuvable" role="status">Cette page n'existe pas (ou plus). Voici le sommaire.</p>` : ''}
+      <main class="page accueil garde">
+        <header class="page-tete garde-hero">
+          ${inconnue ? `<p class="avis-introuvable" role="status">Cette page n'existe pas (ou plus). Voici l'accueil.</p>` : ''}
           <p class="eyebrow">${esc(S.public)}</p>
           <h1>${esc(S.accroche)}</h1>
           <p class="lead">${esc(S.presentation)}</p>
+          <div class="garde-actions">
+            <a class="btn primaire" href="#bases">Commencer par les bases</a>
+            ${nq ? '<a class="btn secondaire" href="#tester">Tester mes connaissances</a>' : ''}
+          </div>
+          <p class="garde-meta">${nv ? `Vous avez déjà vu ${nv} notion${nv > 1 ? 's' : ''} sur ${nn}.` : `${pluriel(nn, 'notion')} à explorer`} · Gratuit, sans compte, et sans connexion une fois la page ouverte.</p>
         </header>
-        <div class="grandes-rubriques">
-          ${parties.map(pa => cartePartie(pa)).join('')}
-          ${nq ? carteTest('#tester', E.titre, E.description, `${pluriel(nq, 'question')} sur ${pluriel(Object.keys(b).length, 'notion')}`) : ''}
-        </div>
+        <ul class="atouts">
+          ${atout('rose', 'manipuler', 'Vous manipulez', 'Déplacez des points, glissez des curseurs, refaites des tirages : le résultat change sous vos yeux.')}
+          ${atout('bleu', 'essentiel', 'Vous comprenez', 'Chaque notion tient en peu de mots, avec des exemples de psychologie et le vocabulaire de vos cours.')}
+          ${atout('vert', 'verifier', 'Vous vérifiez', 'Des questions pour savoir où vous en êtes, avec un petit rappel à chaque erreur.')}
+        </ul>
+        <section class="garde-parcours" aria-labelledby="garde-titre">
+          <h2 id="garde-titre">Trois rubriques, dans cet ordre</h2>
+          <div class="grandes-rubriques">
+            ${parties.map((pa, i) => cartePartie(pa, i + 1)).join('')}
+            ${nq ? carteTest('#tester', E.titre, E.description, `${pluriel(nq, 'question')} sur ${pluriel(Object.keys(b).length, 'notion')}`, '', parties.length + 1) : ''}
+          </div>
+        </section>
       </main>`;
   }
 
   // Les grandes rubriques de l'accueil : une carte par partie (« Les notions de base », « L'inférence statistique »).
   const parties = S.parties || [{ id: 'notions', titre: 'Les notions', description: '' }];
-  const cartePartie = pa => {
+  const cartePartie = (pa, etape) => {
     const chs = S.chapitres.filter(ch => (ch.partie || parties[0].id) === pa.id);
     const ns = notions.filter(n => chs.includes(n.chapitre));
     const pretes = ns.filter(n => n.dispo).length;
     const meta = pretes === ns.length ? `${pluriel(ns.length, 'notion')} · ${pluriel(chs.length, 'chapitre')}` : `${pretes} notion${pretes > 1 ? 's' : ''} disponible${pretes > 1 ? 's' : ''} sur ${ns.length}, les autres arrivent`;
     return `<a class="carte-test glass" data-teinte="${esc(chs[0] ? chs[0].couleur || 'bleu' : 'bleu')}" href="#${pa.id}">
       <span class="ct-icone">${ICONES.notions}</span>
-      <span class="ct-texte"><span class="ct-titre">${esc(pa.titre)}</span><span class="ct-desc">${esc(pa.description || '')}</span><span class="ct-meta">${meta}</span></span>
+      <span class="ct-texte">${etape ? `<span class="ct-etape">Rubrique ${etape}</span>` : ''}<span class="ct-titre">${esc(pa.titre)}</span><span class="ct-desc">${esc(pa.description || '')}</span><span class="ct-meta">${meta}</span></span>
       <span class="btn primaire">Ouvrir</span>
     </a>`;
   };
