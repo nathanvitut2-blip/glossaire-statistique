@@ -1,0 +1,75 @@
+<!-- Questions d'entraînement de la notion « Trois groupes, ou une corrélation » (plus-de-deux). Même format que les autres fichiers de quiz. Familles (data-famille) : lire : lire une sortie de régression ; test : lien entre le test et la régression. -->
+<div class="question" data-famille="lire">
+  <p class="enonce">On veut comparer quatre groupes avec une régression. Combien d'indicatrices faut-il ?</p>
+  <ol class="choix">
+    <li data-correct>3</li>
+    <li>2</li>
+    <li>4</li>
+    <li>1</li>
+  </ol>
+  <p class="explication">Il faut une indicatrice de moins que de groupes : le groupe de départ est codé 0 partout. Avec 4 groupes, il en faut donc 3.</p>
+  <div class="rappel">
+    <p>Pour k groupes, on utilise k − 1 indicatrices.</p>
+    <p class="exemple">Avec trois coachings (aucun, salle, domicile), on a deux indicatrices : salle et domicile.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="lire">
+  <p class="enonce">Dans la régression sur trois groupes, l'ordonnée à l'origine vaut 520. Que représente ce nombre ?</p>
+  <ol class="choix">
+    <li data-correct>La moyenne du groupe de départ, codé 0 et 0</li>
+    <li>La moyenne des trois groupes</li>
+    <li>L'écart entre le groupe classique et le groupe rock</li>
+    <li>La p-valeur du test</li>
+  </ol>
+  <p class="explication">Le groupe de départ a 0 pour toutes les indicatrices. La droite le prédit donc avec l'ordonnée à l'origine seule, qui est sa moyenne.</p>
+  <div class="rappel">
+    <p>L'ordonnée à l'origine est la moyenne du groupe codé 0 partout.</p>
+    <p class="exemple">Dans « pas = 7 000 + 800 × salle + 1 500 × domicile », 7 000 est la moyenne des adhérents sans coach.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="test">
+  <p class="enonce">L'ANOVA sur trois groupes donne F = 5,57. Quel F la régression sur les deux indicatrices affiche-t-elle ?</p>
+  <ol class="choix">
+    <li data-correct>5,57</li>
+    <li>2,36</li>
+    <li>11,14</li>
+    <li>0,005</li>
+  </ol>
+  <p class="explication">L'ANOVA et la régression comparent les mêmes modèles sur les mêmes données. Elles donnent le même F.</p>
+  <div class="rappel">
+    <p>ANOVA et régression sur les indicatrices ont le même F.</p>
+    <p class="exemple">Si l'ANOVA affichait F = 3,2, la régression afficherait aussi F = 3,2.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="test">
+  <p class="enonce">Dans la régression, la ligne « rock » a p = 0,061, et l'ANOVA a p = 0,005. Pourquoi ces deux p-valeurs sont-elles différentes ?</p>
+  <ol class="choix">
+    <li data-correct>Elles répondent à deux questions : un groupe contre le groupe de départ, ou les trois groupes ensemble</li>
+    <li>L'un des deux calculs est faux</li>
+    <li>La régression n'a pas utilisé les mêmes participants</li>
+    <li>Les p-valeurs de la régression sont toujours plus grandes</li>
+  </ol>
+  <p class="explication">Le p de la ligne « rock » compare le groupe rock au seul groupe de départ. Le p de l'ANOVA teste les trois moyennes ensemble.</p>
+  <div class="rappel">
+    <p>Chaque p-valeur répond à sa propre question.</p>
+    <p class="exemple">Un groupe peut ne pas se distinguer seul du groupe de départ, alors que l'ensemble des trois groupes montre une différence.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="lire">
+  <p class="enonce">Le r de Pearson entre deux variables vaut 0,50. Que vaut le R² de la régression sur ces deux variables ?</p>
+  <ol class="choix">
+    <li data-correct>0,25</li>
+    <li>0,50</li>
+    <li>0,70</li>
+    <li>1,00</li>
+  </ol>
+  <p class="explication">R² est le carré de r : 0,50 × 0,50 = 0,25.</p>
+  <div class="rappel">
+    <p>R² = r² quand il y a une seule variable explicative.</p>
+    <p class="exemple">Avec r = 0,663, R² vaut environ 0,44.</p>
+  </div>
+</div>

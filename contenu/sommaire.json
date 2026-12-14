@@ -25,7 +25,7 @@
     ],
     "formulaire": ""
   },
-  "version": "0.38.3 alpha",
+  "version": "0.40 alpha",
   "entrainement": {
     "titre": "Testez vos connaissances",
     "court": "S'entraîner",
@@ -482,12 +482,14 @@
         {
           "id": "memes-chiffres",
           "titre": "Les mêmes chiffres partout",
-          "resume": "Un t de Student, une ANOVA et une régression sur les mêmes données donnent les mêmes indicateurs, jusque dans la sortie de jamovi."
+          "resume": "Un t de Student et une régression sur les mêmes données donnent les mêmes indicateurs, jusque dans la sortie de jamovi.",
+          "motsCles": ["jamovi", "t de Student", "régression", "indicatrice", "F", "degrés de liberté", "p-valeur"]
         },
         {
           "id": "plus-de-deux",
-          "titre": "Plus de deux groupes, plus d'une variable",
-          "resume": "L'ANOVA à plusieurs groupes et la corrélation comme régressions."
+          "titre": "Trois groupes, ou une corrélation",
+          "resume": "L'ANOVA à trois groupes et la corrélation donnent les mêmes nombres qu'une régression, jusque dans la sortie de jamovi.",
+          "motsCles": ["ANOVA", "F", "corrélation", "r de Pearson", "indicatrice", "régression", "jamovi"]
         }
       ]
     },

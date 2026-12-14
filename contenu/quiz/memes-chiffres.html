@@ -1,0 +1,75 @@
+<!-- Questions d'entraînement de la notion « Les mêmes chiffres partout » (memes-chiffres). Même format que les autres fichiers de quiz. Familles (data-famille) : lire : retrouver un nombre d'une sortie à l'autre ; test : lien entre le test et la régression. -->
+<div class="question" data-famille="lire">
+  <p class="enonce">Dans l'étude des écrans au lit, le t de Student vaut 2,44 dans jamovi. Que vaut, au signe près, le t de la régression sur l'indicatrice ?</p>
+  <ol class="choix">
+    <li data-correct>2,44</li>
+    <li>28,04</li>
+    <li>5,98</li>
+    <li>0,019</li>
+  </ol>
+  <p class="explication">Le t de la pente est le t de Student, au signe près. 28,04 est le t de l'ordonnée à l'origine, 5,98 est F, et 0,019 une p-valeur.</p>
+  <div class="rappel">
+    <p>Le t du coefficient de l'indicatrice est le t de Student.</p>
+    <p class="exemple">Pour deux groupes de 30 étudiants, un t de Student de 1,8 donne un t de 1,8 ou −1,8 pour la pente.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="lire">
+  <p class="enonce">Un t de Student a 38 degrés de liberté. Combien d'étudiants contenait l'étude, avec deux nombres estimés dans la régression ?</p>
+  <ol class="choix">
+    <li data-correct>40</li>
+    <li>38</li>
+    <li>36</li>
+    <li>19</li>
+  </ol>
+  <p class="explication">Les degrés de liberté sont le nombre d'étudiants moins le nombre de nombres estimés : 40 − 2 = 38.</p>
+  <div class="rappel">
+    <p>ddl = nombre d'observations − nombre de nombres estimés.</p>
+    <p class="exemple">Avec 30 étudiants et une droite à deux nombres, ddl = 28.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="lire">
+  <p class="enonce">Dans la sortie de la régression, la ligne de l'indicatrice indique −0,900. Que représente ce nombre ?</p>
+  <ol class="choix">
+    <li data-correct>L'écart entre les moyennes des deux groupes</li>
+    <li>La moyenne du groupe codé 0</li>
+    <li>La variance du sommeil</li>
+    <li>La p-valeur</li>
+  </ol>
+  <p class="explication">Le coefficient de l'indicatrice est la pente, donc l'écart entre la moyenne du groupe codé 1 et celle du groupe codé 0.</p>
+  <div class="rappel">
+    <p>La pente d'une indicatrice est l'écart entre les moyennes.</p>
+    <p class="exemple">Si le groupe codé 1 dormait 8,1 h et le groupe codé 0 7,3 h, la pente vaudrait +0,8.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="test">
+  <p class="enonce">Pourquoi le t de Student vaut +2,44 et le t de la régression −2,44 ?</p>
+  <ol class="choix">
+    <li data-correct>Le groupe pris comme point de départ n'est pas le même</li>
+    <li>L'un des deux calculs est faux</li>
+    <li>Les données ne sont pas les mêmes</li>
+    <li>La régression ne calcule pas de t</li>
+  </ol>
+  <p class="explication">jamovi calcule « sans − avec » dans le test de Student (+0,900), alors que la régression calcule « avec − sans » (−0,900). La taille de l'écart et le t sont les mêmes, seul le signe change.</p>
+  <div class="rappel">
+    <p>Inverser l'ordre des groupes inverse le signe, rien d'autre.</p>
+    <p class="exemple">Comparer A − B ou B − A donne +5 ou −5, jamais deux résultats différents.</p>
+  </div>
+</div>
+
+<div class="question" data-famille="test">
+  <p class="enonce">Avec deux groupes, le t vaut 2,44. Quelle valeur de F la régression affiche-t-elle à peu près ?</p>
+  <ol class="choix">
+    <li data-correct>5,98</li>
+    <li>2,44</li>
+    <li>1,56</li>
+    <li>0,019</li>
+  </ol>
+  <p class="explication">Avec une seule indicatrice, F est le carré de t : 2,44² ≈ 5,98.</p>
+  <div class="rappel">
+    <p>F = t² quand le modèle ne compte qu'une indicatrice.</p>
+    <p class="exemple">Pour t = 3, on trouve F = 9.</p>
+  </div>
+</div>

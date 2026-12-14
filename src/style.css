@@ -4829,3 +4829,22 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.01em; }
 .chapitre[data-teinte] { border-color: color-mix(in srgb, var(--cc) 35%, transparent); box-shadow: 0 5px 0 color-mix(in srgb, var(--cc) 25%, transparent); background-image: linear-gradient(160deg, color-mix(in srgb, var(--cc) 14%, transparent), transparent 55%); }
 .chapitre[data-teinte] .chap-num { border-radius: 16px; background: var(--cc); color: var(--on-marq); }
 .plan { border-width: 2px; box-shadow: 0 4px 0 var(--pop); }
+
+/* memes-chiffres : deux captures de jamovi, un nombre à retrouver de l'une à l'autre */
+.w-memes { display: flex; flex-direction: column; gap: 16px; margin-top: 4px; padding: 20px; border-radius: var(--r-md); border: 1px solid var(--hairline); background: var(--glass-strong); }
+.mc-q { margin: 0; font-weight: 600; }
+.mc-n { margin-right: 6px; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.82rem; font-weight: 750; }
+.mc-captures { display: grid; gap: 16px; max-width: 660px; }
+.mc-captures figure { margin: 0; }
+.mc-captures figcaption { margin-bottom: 6px; color: var(--muted); font-size: 0.82rem; font-weight: 650; }
+.mc-img { position: relative; border: 1px solid var(--hairline); border-radius: 12px; background: #fff; overflow: hidden; }
+.mc-img img { display: block; width: 100%; height: auto; }
+.mc-src { position: absolute; border: 3px solid var(--accent); border-radius: 8px; background: var(--accent-soft); pointer-events: none; }
+.mc-case { position: absolute; padding: 0; border: 2px solid transparent; border-radius: 8px; background: transparent; cursor: pointer; }
+.mc-case:hover, .mc-case:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.mc-case.juste { border-color: var(--ok); background: var(--ok-soft); }
+.mc-case.faux { border-color: var(--ko); background: var(--ko-soft); }
+.w-memes .qt-verdict.ok { background: var(--ok-soft); }
+.w-memes .qt-verdict.ko { background: var(--ko-soft); }
+.w-memes .qt-verdict:empty { display: none; }
+.mc-suite { align-self: flex-start; }

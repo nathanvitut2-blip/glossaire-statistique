@@ -8,6 +8,24 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.40 alpha · 14 décembre 2026
+
+Notion « Trois groupes, ou une corrélation » (chapitre « Tous ces tests sont des régressions »).
+
+- ANOVA à trois groupes (étude sur la musique, 90 participants) et corrélation sommeil-note (30 étudiants) saisies dans jamovi 2.7, chacune face à la régression correspondante. Captures de vraies sorties.
+- L'activité « memes-chiffres » sert deux fois : sept défis pour l'ANOVA, quatre pour la corrélation. Elle accepte maintenant des titres de captures différents.
+- Précisions : deux indicatrices pour trois groupes, même F, p de l'ANOVA contre p d'une ligne, r² = R², test de r = test de la pente. 5 questions d'entraînement et un « Juste ou fausse ? ».
+- Le titre de la notion devient « Trois groupes, ou une corrélation » (« plus d'une variable » annonçait la régression multiple, qui n'est pas traitée).
+
+## 0.39 alpha · 14 décembre 2026
+
+Notion « Les mêmes chiffres partout » (chapitre « Tous ces tests sont des régressions »).
+
+- Mêmes données que « Coder un groupe en 0 et 1 » (20 + 20 étudiants), saisies dans jamovi 2.7 : un test t de Student et une régression linéaire sur l'indicatrice. Captures de vraies sorties, recadrées et intégrées au fichier.
+- Nouvelle activité « memes-chiffres » : un nombre du t de Student est entouré, on clique sur la case de la régression qui le contient (t, ddl, différence moyenne, erreur standard, p, moyenne du groupe codé 0).
+- Précisions : le signe du t change selon le groupe de départ, F = t², R² = baisse d'erreur de 59,6 à 51,5, variances égales dans les deux analyses. 5 questions d'entraînement.
+- Version anglaise : à faire avec le reste.
+
 ## 0.38.3 alpha · 11 décembre 2026
 
 Relecture complète de la clarté des 21 notions, des 163 questions d'entraînement et des messages des activités. Le but est que chaque phrase se comprenne seule, y compris quand une question arrive dans un test qui mélange plusieurs notions.
