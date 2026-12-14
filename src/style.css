@@ -4834,9 +4834,10 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.01em; }
 .w-memes { display: flex; flex-direction: column; gap: 16px; margin-top: 4px; padding: 20px; border-radius: var(--r-md); border: 1px solid var(--hairline); background: var(--glass-strong); }
 .mc-q { margin: 0; font-weight: 600; }
 .mc-n { margin-right: 6px; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.82rem; font-weight: 750; }
-.mc-captures { display: grid; gap: 16px; max-width: 660px; }
+.mc-captures { display: grid; grid-template-columns: var(--cols); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .mc-captures { grid-template-columns: 1fr; } }
 .mc-captures figure { margin: 0; }
-.mc-captures figcaption { margin-bottom: 6px; color: var(--muted); font-size: 0.82rem; font-weight: 650; }
+.mc-captures figcaption { margin-bottom: 8px; color: var(--muted); font-size: 0.95rem; font-weight: 700; }
 .mc-img { position: relative; border: 1px solid var(--hairline); border-radius: 12px; background: #fff; overflow: hidden; }
 .mc-img img { display: block; width: 100%; height: auto; }
 .mc-src { position: absolute; border: 3px solid var(--accent); border-radius: 8px; background: var(--accent-soft); pointer-events: none; }

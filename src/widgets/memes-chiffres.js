@@ -19,9 +19,9 @@
     racine.classList.add('w-memes');
     racine.innerHTML = `
       <p class="mc-q" aria-live="polite"></p>
-      <div class="mc-captures">
-        <figure><figcaption>${(cfg.titres || [])[0] || 'Test t pour échantillons indépendants'}</figcaption><div class="mc-img" style="max-width:${cfg.a[0]}px">${a.outerHTML}<i class="mc-src"></i></div></figure>
-        <figure><figcaption>${(cfg.titres || [])[1] || 'Régression linéaire'}</figcaption><div class="mc-img" style="max-width:${cfg.b[0]}px">${b.outerHTML}${cases.map(c =>
+      <div class="mc-captures" style="--cols:${cfg.a[0]}fr ${cfg.b[0]}fr">
+        <figure><figcaption>${(cfg.titres || [])[0] || 'Test t pour échantillons indépendants'}</figcaption><div class="mc-img">${a.outerHTML}<i class="mc-src"></i></div></figure>
+        <figure><figcaption>${(cfg.titres || [])[1] || 'Régression linéaire'}</figcaption><div class="mc-img">${b.outerHTML}${cases.map(c =>
           `<button type="button" class="mc-case" data-c="${c.id}" aria-label="${c.nom}" style="${pc(c.r, cfg.b)}"></button>`).join('')}</div></figure>
       </div>
       <p class="qt-verdict" aria-live="polite"></p>

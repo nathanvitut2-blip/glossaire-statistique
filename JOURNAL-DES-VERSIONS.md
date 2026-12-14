@@ -8,6 +8,13 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.40.2 alpha · 14 décembre 2026
+
+Retour de l'auteur : dans les activités sur les captures de jamovi, les deux sorties étaient petites dans un grand encadré presque vide.
+
+- Les deux captures sont maintenant côte à côte sur un écran large, à la même échelle, et remplissent l'encadré. Sur téléphone et petite fenêtre, elles s'empilent.
+- Titres des captures plus grands.
+
 ## 0.40.1 alpha · 14 décembre 2026
 
 Page de garde retravaillée (DA inchangée).
