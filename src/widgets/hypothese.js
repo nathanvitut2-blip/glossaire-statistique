@@ -6,7 +6,9 @@
      <div data-widget="hypothese" data-config='{"id": "…"}'>
        <p class="item" data-expl="Pourquoi">Une <b data-role="vi">distraction</b> allonge <b data-role="vd">le temps de réaction</b>.</p> …
      </div>
-   Réglage facultatif : "fin", les messages de fin de partie {"parfait": "…", "bien": "…", "revoir": "…"}. */
+   Réglages facultatifs : "fin", les messages de fin de partie {"parfait": "…", "bien": "…", "revoir": "…"} ;
+   "libelle", "consigne" et "badges" (["VD", "VI"] par défaut) pour réutiliser le jeu ailleurs, par exemple
+   toucher le paramètre que fixe le modèle compact (notion « Écrire les deux modèles »). */
 (function () {
   'use strict';
   const W = (window.Widgets = window.Widgets || {});
@@ -36,6 +38,8 @@
       revoir: 'Relisez la partie « L\'essentiel » plus haut, puis retentez votre chance.'
     }, cfg.fin || {});
     const n = items.length;
+    const [bon, autre] = cfg.badges || ['VD', 'VI'];
+    const libelle = cfg.libelle || 'Hypothèse';
     let k = 0;
     let score = 0;
     let repondu = false;
@@ -47,9 +51,9 @@
       const it = items[k];
       repondu = false;
       racine.innerHTML = `
-        <div class="cl-tete"><span>Hypothèse ${k + 1} sur ${n}</span><span data-score>${bonnes(score)}</span></div>
+        <div class="cl-tete"><span>${libelle} ${k + 1} sur ${n}</span><span data-score>${bonnes(score)}</span></div>
         <div class="cl-jauge" aria-hidden="true"><span style="width:${(k / n) * 100}%"></span></div>
-        <p class="hy-consigne"><span class="vv-tag vd">VD</span>Touchez la variable que l'on cherche à expliquer.</p>
+        <p class="hy-consigne"><span class="vv-tag vd">${bon}</span>${cfg.consigne || 'Touchez la variable que l\'on cherche à expliquer.'}</p>
         <p class="hy-phrase">${it.html}</p>
         <div class="cl-retour hy-retour" aria-live="polite"></div>`;
     }
@@ -62,16 +66,16 @@
       if (juste) score++;
       racine.querySelectorAll('.hy-var').forEach(v => {
         v.classList.add('revele', v.dataset.role);
-        v.querySelector('.hy-badge').textContent = v.dataset.role === 'vd' ? 'VD' : 'VI';
+        v.querySelector('.hy-badge').textContent = v.dataset.role === 'vd' ? bon : autre;
         v.removeAttribute('tabindex');
         v.setAttribute('aria-disabled', 'true');
       });
       if (!juste) el.classList.add('faux');
       const dernier = k === n - 1;
       racine.querySelector('.hy-retour').innerHTML = `
-        <p class="verdict ${juste ? 'ok' : 'ko'}">${juste ? 'Bien vu.' : `Pas tout à fait. La VD était « ${it.vd} ».`}</p>
+        <p class="verdict ${juste ? 'ok' : 'ko'}">${juste ? 'Bien vu.' : `Pas tout à fait. ${cfg.badges ? 'La bonne réponse était' : 'La VD était'} « ${it.vd} ».`}</p>
         ${it.expl ? `<p class="explication">${it.expl}</p>` : ''}
-        <button type="button" class="btn primaire" data-suivante>${dernier ? 'Voir mon score' : 'Hypothèse suivante'}</button>`;
+        <button type="button" class="btn primaire" data-suivante>${dernier ? 'Voir mon score' : `${libelle} suivante`}</button>`;
       racine.querySelector('.cl-jauge span').style.width = `${((k + 1) / n) * 100}%`;
       racine.querySelector('[data-score]').textContent = bonnes(score);
       racine.querySelector('[data-suivante]').focus({ preventScroll: true });

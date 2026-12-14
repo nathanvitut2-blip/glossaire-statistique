@@ -1,0 +1,97 @@
+<!--
+  Notion « Écrire les deux modèles » (première notion de la rubrique « Comparer des modèles »)
+  Choix de fond :
+    - « Un test compare deux modèles » a déjà montré l'idée (une moyenne pour tous contre une moyenne par groupe).
+      Ici, on apprend à ÉCRIRE les deux modèles d'une question : le modèle augmenté, avec ses paramètres b₀, b₁…,
+      et le modèle compact, qui est le même modèle avec un ou plusieurs paramètres fixés (le plus souvent à 0).
+      C'est le sens d'« emboîté » chez Judd, McClelland et Ryan. Pas de PRE ni de F (notions suivantes).
+    - On compte les paramètres estimés (PA, PC) sans formule, pour préparer les degrés de liberté.
+    - Vocabulaire relié aux outils actuels (demande de l'auteur) : H0 = modèle compact, « intercept-only model »,
+      modèles emboîtés (nested models), blocs de la régression dans jamovi, lm() et anova() dans R.
+      Libellés exacts de jamovi en français à vérifier avant d'en citer.
+    - Chiffres repris : écrans au lit (6,85 h pour tous ; 7,30 et 6,40 par groupe), sommeil et note
+      (note = −1,03 + 1,48 × heures), loyer et balcon (650 + 80 × balcon).
+    - « hypothese » réutilisé avec libelle, consigne et badges : toucher le paramètre que la question fixe.
+  Les questions d'entraînement sont dans contenu/quiz/ecrire-modeles.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Dans la rubrique « Comprendre l'inférence », un test revenait à comparer deux façons de prédire, le <strong>modèle compact</strong> et le <strong>modèle augmenté</strong>. Avant d'aller plus loin, il faut savoir écrire ces deux modèles pour n'importe quelle question de recherche. C'est plus simple qu'il n'y paraît.</p>
+
+  <div class="carte-def" data-couleur="moyenne">
+    <h3>Un modèle, c'est une règle avec des paramètres</h3>
+    <p>Reprenons l'étude des écrans au lit. Le groupe est codé 0 (sans écran) ou 1 (avec écran), et le modèle augmenté s'écrit</p>
+    <p class="exemple">sommeil = b₀ + b₁ × écran + erreur</p>
+    <p>b₀ et b₁ sont les <strong>paramètres</strong> du modèle. Ce sont des nombres que l'on ne connaît pas à l'avance, et que l'on estime à partir des données. Ici, b₀ vaut 7,30&nbsp;h (la moyenne sans écran) et b₁ vaut −0,90&nbsp;h (l'écart entre les deux groupes).</p>
+  </div>
+
+  <p>La question de recherche porte sur un paramètre précis. « L'écran change-t-il le sommeil&nbsp;? » revient à demander si b₁ vaut 0. Pour écrire le modèle compact, on reprend donc le modèle augmenté et l'on <strong>fixe ce paramètre</strong> à la valeur qui voudrait dire « pas d'effet ».</p>
+
+  <div class="duo">
+    <div class="carte-def" data-couleur="moyenne">
+      <h3>Modèle augmenté</h3>
+      <p class="exemple">sommeil = b₀ + b₁ × écran + erreur</p>
+      <p>Deux paramètres à estimer. Il prédit 7,30&nbsp;h ou 6,40&nbsp;h selon le groupe.</p>
+    </div>
+    <div class="carte-def" data-couleur="mediane">
+      <h3>Modèle compact (b₁ fixé à 0)</h3>
+      <p class="exemple">sommeil = b₀ + erreur</p>
+      <p>Un seul paramètre à estimer. Il prédit 6,85&nbsp;h pour tout le monde, la moyenne des 40.</p>
+    </div>
+  </div>
+
+  <p>Le modèle compact est donc un <strong>cas particulier</strong> du modèle augmenté. On dit que les deux modèles sont <strong>emboîtés</strong>. Le paramètre fixé n'est pas toujours b₁, et la valeur n'est pas toujours 0. Tout dépend de la question. À vous de trouver le paramètre que chaque question fixe.</p>
+
+  <div data-widget="hypothese" data-config='{"id": "ecrire-modeles", "libelle": "Question", "badges": ["Fixé", "Libre"], "consigne": "Touchez le paramètre que la question fixe dans le modèle compact.", "fin": {"parfait": "Parfait. Vous savez passer d’une question au modèle compact.", "bien": "Très bien. Relisez les explications des questions ratées. Cherchez toujours ce qui vaudrait « pas d’effet ».", "revoir": "Relisez la partie « L’essentiel », puis retentez votre chance. Le paramètre à fixer est celui qui porte la question."}}'>
+    <p class="item" data-expl="La question porte sur l’écart entre les deux groupes, donc sur b₁. Si b₁ vaut 0, le modèle compact s’écrit sommeil = b₀ + erreur, la même prédiction pour tous.">Les étudiants qui regardent un écran au lit dorment-ils autant que les autres&nbsp;?<br>sommeil = <b data-role="vi">b₀</b> + <b data-role="vd">b₁</b> × écran + erreur</p>
+    <p class="item" data-expl="La pente b₁ dit de combien la note change pour une heure de sommeil en plus. « Pas de lien » veut dire b₁ = 0, et le modèle compact s’écrit note = b₀ + erreur. Il prédit la note moyenne pour tous, quelle que soit la durée de sommeil.">La note à l’examen est-elle liée au nombre d’heures de sommeil&nbsp;?<br>note = <b data-role="vi">b₀</b> + <b data-role="vd">b₁</b> × heures + erreur</p>
+    <p class="item" data-expl="Ici la question donne elle-même la valeur, 100. Le modèle compact s’écrit QI = 100 + erreur. Il n’estime plus aucun paramètre, puisque la prédiction est connue d’avance. L’erreur n’est pas un paramètre, c’est ce qui reste une fois la prédiction faite.">Le QI moyen des étudiants en psychologie est-il de 100&nbsp;?<br>QI = <b data-role="vd">b₀</b> + <b data-role="vi">erreur</b></p>
+    <p class="item" data-expl="Le balcon est codé 0 ou 1, et b₁ est l’écart de loyer entre les deux sortes d’appartements. « Le balcon ne change rien » veut dire b₁ = 0, et le modèle compact s’écrit loyer = b₀ + erreur.">Un appartement avec balcon se loue-t-il plus cher qu’un appartement sans balcon&nbsp;?<br>loyer = <b data-role="vi">b₀</b> + <b data-role="vd">b₁</b> × balcon + erreur</p>
+    <p class="item" data-expl="Cette fois la question porte sur la note prédite pour 0 heure de sommeil, c’est-à-dire sur b₀. Le modèle compact fixe b₀ à 0 et s’écrit note = b₁ × heures + erreur, une droite qui passe par l’origine. Cette question intéresse rarement, mais c’est elle que teste la ligne de l’ordonnée à l’origine dans les sorties des logiciels.">Un étudiant qui ne dormirait pas du tout aurait-il une note prédite de 0&nbsp;?<br>note = <b data-role="vd">b₀</b> + <b data-role="vi">b₁</b> × heures + erreur</p>
+  </div>
+
+  <p>Un dernier point servira dans toute la rubrique. On compte les paramètres que chaque modèle estime. Le modèle augmenté des écrans en estime 2, le modèle compact 1. Le livre de Judd, McClelland et Ryan, qui inspire cette rubrique, note ces nombres <strong>PA</strong> (paramètres du modèle augmenté) et <strong>PC</strong> (paramètres du modèle compact). Leur différence, PA − PC, dit combien de paramètres la question met à l'épreuve.</p>
+
+  <div class="carte-def" data-couleur="mode">
+    <h3>Les mêmes idées, avec d'autres mots</h3>
+    <p>Le vocabulaire du livre date des années 1980. Voici comment on dit la même chose aujourd'hui, dans les articles et dans les logiciels.</p>
+    <ul>
+      <li>Le modèle compact correspond à l'<strong>hypothèse nulle</strong> (H0). « H0 : b₁ = 0 » se lit « le modèle compact suffit ».</li>
+      <li>On parle toujours de <strong>modèles emboîtés</strong> (en anglais, <em>nested models</em>) quand l'un est un cas particulier de l'autre. Le mot a un autre sens dans les « données emboîtées », par exemple plusieurs mesures par participant. Il faut alors d'autres modèles, les modèles mixtes, qui viendront avec les conditions du modèle.</li>
+      <li>Un modèle sans aucune variable, comme sommeil = b₀ + erreur, s'appelle souvent le <strong>modèle nul</strong> (en anglais, <em>intercept-only model</em>).</li>
+      <li>Dans <strong>jamovi</strong>, la régression linéaire permet d'entrer les variables par blocs. Le premier bloc donne le modèle compact, le second ajoute la variable étudiée, et jamovi compare alors les deux modèles dans un tableau.</li>
+      <li>Dans <strong>R</strong>, on écrit les deux modèles tels quels, puis on les compare.<br><code>compact &lt;- lm(note ~ 1, data = d)</code><br><code>augmente &lt;- lm(note ~ heures, data = d)</code><br><code>anova(compact, augmente)</code></li>
+    </ul>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Combien de paramètres ?">
+      <p>Pour chaque modèle, comptez les paramètres à estimer à partir des données. Un nombre écrit en clair dans le modèle n'est pas à estimer, et l'erreur n'est pas un paramètre.</p>
+      <div data-widget="classer" data-config='{"id": "em-parametres", "libelle": "Modèle", "categories": ["Aucun", "Un", "Deux", "Trois"], "consigne": "Combien de paramètres ce modèle estime-t-il ?", "fin": {"parfait": "Parfait, vous savez compter les paramètres d’un modèle.", "bien": "Très bien. Relisez les explications des modèles ratés.", "revoir": "Comptez les lettres b₀, b₁, b₂… du modèle. Les nombres déjà écrits et l’erreur ne comptent pas."}}'>
+        <p class="item" data-cat="0" data-expl="La prédiction est fixée d’avance à 100. Il n’y a rien à estimer.">QI = 100 + erreur</p>
+        <p class="item" data-cat="1" data-expl="Un seul paramètre, b₀. Estimé à partir des données, il vaut la moyenne des QI.">QI = b₀ + erreur</p>
+        <p class="item" data-cat="2" data-expl="b₀ et b₁ sont tous deux estimés. C’est le modèle augmenté de l’étude des écrans au lit.">sommeil = b₀ + b₁ × écran + erreur</p>
+        <p class="item" data-cat="1" data-expl="b₀ a été fixé à 0, il disparaît. Il ne reste que la pente b₁ à estimer.">note = b₁ × heures + erreur</p>
+        <p class="item" data-cat="3" data-expl="Trois groupes demandent deux indicatrices, D1 et D2, et donc trois paramètres, b₀, b₁ et b₂. C’est le modèle augmenté d’une ANOVA à trois groupes.">temps = b₀ + b₁ × D1 + b₂ × D2 + erreur</p>
+        <p class="item" data-cat="1" data-expl="b₁ et b₂ ont été fixés à 0. C’est le modèle compact de l’ANOVA à trois groupes, la même moyenne pour tous. Ici, la question fixe deux paramètres d’un coup, donc PA − PC = 2.">temps = b₀ + erreur</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Une boulangère se demande si la pluie fait baisser ses ventes. Son modèle augmenté prévoit les ventes du jour à partir de la météo, avec un paramètre pour l'effet de la pluie. Son modèle compact est le même, avec cet effet fixé à zéro. Il prévoit alors les mêmes ventes qu'il pleuve ou non.</p>
+  <p>Elle n'a pas besoin d'inventer un second modèle venu d'ailleurs. Elle enlève simplement du premier ce qui porte sa question, et regarde ensuite si ses prévisions deviennent nettement moins bonnes.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Un modèle est une règle de prédiction avec des <strong>paramètres</strong> (b₀, b₁…), des nombres que l'on estime à partir des données.</li>
+    <li>Le <strong>modèle augmenté</strong> contient le paramètre sur lequel porte la question. Le <strong>modèle compact</strong> est le même modèle, avec ce paramètre fixé à la valeur qui voudrait dire « pas d'effet », le plus souvent 0.</li>
+    <li>Le modèle compact est un cas particulier du modèle augmenté. Les deux modèles sont <strong>emboîtés</strong>.</li>
+    <li>PA et PC comptent les paramètres estimés par chaque modèle. L'erreur n'est pas un paramètre, et un nombre fixé d'avance non plus.</li>
+    <li>Le modèle compact correspond à l'hypothèse nulle. Dans jamovi, on le retrouve en entrant les variables par blocs, et dans R avec <code>anova(compact, augmente)</code>.</li>
+  </ul>
+</section>

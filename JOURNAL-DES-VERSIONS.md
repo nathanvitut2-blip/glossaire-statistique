@@ -15,6 +15,7 @@ La rubrique « Inférence » est coupée en deux.
 - « Comprendre l'inférence » garde les huit notions existantes (pourquoi l'inférence, test, régression, tests = régressions).
 - « Comparer des modèles » devient une rubrique à part, avec un rappel « Ce qu'il faut avoir compris avant » en tête. Ses notions arrivent une à une.
 - L'accueil passe à quatre rubriques numérotées.
+- Première notion de la nouvelle rubrique, « Écrire les deux modèles » : paramètres, modèle compact obtenu en fixant un paramètre du modèle augmenté, modèles emboîtés, PA et PC, avec la correspondance du vocabulaire dans jamovi et R. Le chapitre prévoit sept notions.
 
 ## 0.40.2 alpha · 14 décembre 2026
 

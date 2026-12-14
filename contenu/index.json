@@ -811,5 +811,25 @@
     "notion": "test-deux-modeles",
     "def": "Le modèle compact auquel on ajoute quelque chose, un groupe ou une variable. On se demande si l'ajout réduit assez l'erreur.",
     "en": "augmented model"
+  },
+  {
+    "terme": "paramètre",
+    "formes": [
+      "paramètre",
+      "paramètres"
+    ],
+    "notion": "ecrire-modeles",
+    "def": "Un nombre inconnu d'un modèle, comme b₀ ou b₁, que l'on estime à partir des données.",
+    "en": "parameter"
+  },
+  {
+    "terme": "modèles emboîtés",
+    "formes": [
+      "modèles emboîtés",
+      "modèle emboîté"
+    ],
+    "notion": "ecrire-modeles",
+    "def": "Deux modèles dont l'un est un cas particulier de l'autre. On obtient le modèle compact en fixant un ou plusieurs paramètres du modèle augmenté.",
+    "en": "nested models"
   }
 ]

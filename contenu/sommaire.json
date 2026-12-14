@@ -514,20 +514,76 @@
       "couleur": "orange",
       "partie": "modeles",
       "titre": "Comparer des modèles",
-      "description": "Le cadre général (compact contre augmenté, PRE et F), puis la taille de l'effet et les conditions du modèle.",
+      "description": "Écrire les deux modèles, mesurer ce que l'on gagne en passant de l'un à l'autre, puis juger ce gain.",
       "notions": [
         {
-          "id": "comparer-deux",
-          "titre": "Comparer deux modèles",
-          "resume": "Modèle compact contre modèle augmenté, réduction proportionnelle de l'erreur (PRE) et F. Pourquoi les logiciels divisent par n − 1.",
+          "id": "ecrire-modeles",
+          "titre": "Écrire les deux modèles",
+          "resume": "Paramètres b₀ et b₁, modèle compact obtenu en fixant un paramètre du modèle augmenté, modèles emboîtés, PA et PC.",
+          "motsCles": [
+            "modèle compact",
+            "modèle augmenté",
+            "paramètre",
+            "modèles emboîtés",
+            "nested models",
+            "hypothèse nulle",
+            "H0",
+            "PA",
+            "PC",
+            "modèle nul",
+            "lm",
+            "anova",
+            "blocs"
+          ]
+        },
+        {
+          "id": "pre",
+          "titre": "Combien d'erreur en moins ?",
+          "resume": "La réduction proportionnelle de l'erreur (PRE), et pourquoi elle vaut le R² des logiciels.",
           "motsCles": [
             "PRE",
-            "F",
+            "réduction proportionnelle de l'erreur",
+            "R²",
+            "ΔR²",
+            "êta carré partiel"
+          ]
+        },
+        {
+          "id": "degres-liberte",
+          "titre": "Paramètres et degrés de liberté",
+          "resume": "Ce qu'un modèle emprunte aux données, et pourquoi les logiciels divisent par n − 1.",
+          "motsCles": [
             "degrés de liberté",
+            "ddl",
+            "df",
             "n − 1",
             "n-1",
-            "modèle compact",
-            "modèle augmenté"
+            "PA",
+            "PC"
+          ]
+        },
+        {
+          "id": "test-f",
+          "titre": "Le F, un gain par paramètre",
+          "resume": "Rapporter le gain d'erreur à ce que le modèle augmenté a coûté, puis lire la p-valeur.",
+          "motsCles": [
+            "F",
+            "test F",
+            "p-valeur",
+            "df1",
+            "df2",
+            "comparaison de modèles"
+          ]
+        },
+        {
+          "id": "plusieurs-variables",
+          "titre": "Plus d'une variable",
+          "resume": "Ajouter une variable à un modèle qui en a déjà une, et ce que veut dire « en tenant compte de l'autre ».",
+          "motsCles": [
+            "régression multiple",
+            "contrôler",
+            "covariable",
+            "blocs"
           ]
         },
         {

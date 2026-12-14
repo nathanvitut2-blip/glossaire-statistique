@@ -1,0 +1,60 @@
+<!-- Questions d'entraînement de la notion « Écrire les deux modèles » (ecrire-modeles). Même format que les autres fichiers de quiz. -->
+<div class="question">
+  <p class="enonce">Une chercheuse se demande si la musique change le temps de réaction. Les participants sont codés 0 (silence) ou 1 (musique), et son modèle augmenté s'écrit temps = b₀ + b₁ × musique + erreur. Quel est le modèle compact ?</p>
+  <ol class="choix">
+    <li data-correct>temps = b₀ + erreur</li>
+    <li>temps = b₁ × musique + erreur</li>
+    <li>temps = 0 + erreur</li>
+    <li>temps = b₀ + b₁ × musique</li>
+  </ol>
+  <p class="explication">La question porte sur l'effet de la musique, donc sur b₁. On le fixe à 0 et il reste temps = b₀ + erreur, la même prédiction pour tous les participants.</p>
+  <div class="rappel">
+    <p>Le modèle compact est le modèle augmenté dont on fixe le paramètre qui porte la question.</p>
+    <p class="exemple">Pour « l'écran change-t-il le sommeil ? », on fixe b₁ à 0 dans sommeil = b₀ + b₁ × écran + erreur.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">On se demande si la moyenne d'anxiété d'un groupe d'étudiants vaut 50, la moyenne annoncée par le manuel du questionnaire. Combien de paramètres le modèle compact anxiété = 50 + erreur estime-t-il ?</p>
+  <ol class="choix">
+    <li data-correct>Aucun</li>
+    <li>Un</li>
+    <li>Deux</li>
+    <li>Autant que d'étudiants</li>
+  </ol>
+  <p class="explication">La prédiction, 50, est donnée d'avance par la question. Il n'y a rien à estimer à partir des données, donc PC = 0. Le modèle augmenté, anxiété = b₀ + erreur, en estime un.</p>
+  <div class="rappel">
+    <p>Un nombre fixé d'avance n'est pas un paramètre à estimer, et l'erreur non plus.</p>
+    <p class="exemple">QI = 100 + erreur n'estime aucun paramètre, QI = b₀ + erreur en estime un.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Que veut dire « le modèle compact et le modèle augmenté sont emboîtés » ?</p>
+  <ol class="choix">
+    <li data-correct>Le modèle compact s'obtient en fixant un ou plusieurs paramètres du modèle augmenté</li>
+    <li>Les participants ont été mesurés plusieurs fois</li>
+    <li>Les deux modèles donnent la même erreur</li>
+    <li>Le modèle compact contient plus de paramètres que le modèle augmenté</li>
+  </ol>
+  <p class="explication">Emboîté veut dire que le modèle compact est un cas particulier du modèle augmenté. Des mesures répétées sur les mêmes participants donnent des « données emboîtées », ce qui est une autre idée.</p>
+  <div class="rappel">
+    <p>Deux modèles sont emboîtés quand l'un est l'autre avec des paramètres fixés.</p>
+    <p class="exemple">sommeil = b₀ + erreur est emboîté dans sommeil = b₀ + b₁ × écran + erreur, avec b₁ fixé à 0.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Dans une étude, le modèle augmenté s'écrit note = b₀ + b₁ × heures + erreur. Quelle hypothèse nulle correspond au modèle compact note = b₀ + erreur ?</p>
+  <ol class="choix">
+    <li data-correct>H0 : b₁ = 0</li>
+    <li>H0 : b₀ = 0</li>
+    <li>H0 : l'erreur vaut 0</li>
+    <li>H0 : b₀ = b₁</li>
+  </ol>
+  <p class="explication">Le modèle compact est le modèle augmenté sans le terme b₁ × heures, donc avec b₁ fixé à 0. L'hypothèse nulle dit exactement cela : la pente est nulle et le sommeil ne prédit pas la note.</p>
+  <div class="rappel">
+    <p>Le modèle compact et l'hypothèse nulle disent la même chose, l'un sous forme de modèle, l'autre sous forme d'égalité.</p>
+    <p class="exemple">Pour les écrans au lit, H0 : b₁ = 0 et le modèle compact sommeil = b₀ + erreur vont ensemble.</p>
+  </div>
+</div>
