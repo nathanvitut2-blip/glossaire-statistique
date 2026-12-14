@@ -16,7 +16,7 @@
 -->
 
 <section data-titre="L'essentiel">
-  <p>Jusqu'ici, on a prédit le sommeil d'un étudiant avec une moyenne, la même pour tous ou celle de son groupe. Mais ce qui aide à prédire n'est pas toujours un groupe. Cela peut être un nombre. Prenons la note à l'examen d'un étudiant, que l'on veut prédire à partir du nombre d'heures qu'il a dormi la veille.</p>
+  <p>Le modèle le plus simple prédit la même valeur pour tout le monde, la moyenne. On peut souvent mieux faire en tenant compte d'une autre variable, mesurée par un nombre. Prenons la note à l'examen d'un étudiant, que l'on veut prédire à partir du nombre d'heures qu'il a dormi la veille.</p>
   <p>Voici 30 étudiants déjà notés (des données inventées). Chaque point noir est un étudiant. Sa position dit combien d'heures il a dormi la veille de l'examen (en bas) et quelle note il a eue sur 20 (sur le côté). Ceux qui dorment plus ont plutôt de meilleures notes, mais pas tous.</p>
   <p>Quatre nouveaux étudiants, Tom, Léa, Samir et Inès, vont passer l'examen. On connaît leurs heures de sommeil, pas leur note. Pour la deviner, on pose une <strong>droite</strong> sur le nuage de points. Elle donne, pour chaque durée de sommeil, la note que l'on attend. Attrapez les deux points violets de la droite et déplacez-les, puis regardez la note prédite pour chaque nouvel étudiant.</p>
   <div data-widget="droite" data-config='{"id": "droite-sommeil"}'></div>
@@ -35,7 +35,7 @@
 
   <p>La droite devient alors une règle de calcul&nbsp;: <strong>note prédite = ordonnée à l'origine + pente × heures</strong>. Avec la droite qui passe au plus près des points, on trouve −1,03 + 1,48 × heures. Pour Léa, qui a dormi 6 h, −1,03 + 1,48 × 6 donne 7,85. Le graphique affiche 7,8, parce qu'il garde tous les chiffres de la pente et de l'ordonnée. Pour 0 h, elle donne −1,03, une note impossible. Personne ne dort 0 h avant un examen. Ce nombre n'a de sens que dans le calcul.</p>
   <p>Une droite plate a une pente de 0 et prédit la même note pour tout le monde, la moyenne. C'est l'équivalent du modèle 1 de la notion « Un test compare deux modèles ». La droite inclinée est un modèle qui tient compte d'une variable de plus.</p>
-  <p>Deux limites à garder en tête. La droite ne passe pas par tous les points, donc elle se trompe pour chaque étudiant. La notion suivante mesure cette erreur. Et elle ne vaut que pour des durées proches de celles qu'elle a vues. Pour Tom, qui n'a dormi que 3 h, moins que tous les étudiants de l'étude, elle prolonge seulement sa pente, c'est une <strong>extrapolation</strong>.</p>
+  <p>Deux limites à garder en tête. La droite ne passe pas par tous les points, donc elle se trompe pour chaque étudiant. La notion « Mesurer l'erreur » mesure cette erreur. Et elle ne vaut que pour des durées proches de celles qu'elle a vues. Pour Tom, qui n'a dormi que 3 h, moins que tous les étudiants de l'étude, elle prolonge seulement sa pente, c'est une <strong>extrapolation</strong>.</p>
 </section>
 
 <section data-titre="À vous de manipuler">

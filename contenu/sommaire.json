@@ -25,7 +25,7 @@
     ],
     "formulaire": ""
   },
-  "version": "0.41 alpha",
+  "version": "0.42 alpha",
   "entrainement": {
     "titre": "Testez vos connaissances",
     "court": "S'entraîner",
@@ -345,85 +345,26 @@
       "partie": "bases"
     },
     {
-      "id": "inference-comprendre",
-      "couleur": "sarcelle",
-      "partie": "inference",
-      "titre": "Comprendre l'inférence",
-      "description": "À quoi sert l'inférence, ce que fait un test, et pourquoi un test compare deux modèles.",
+      "id": "modeliser",
+      "couleur": "ambre",
+      "partie": "modeliser",
+      "titre": "Modéliser les données",
+      "description": "Prédire une variable avec un modèle simple, mesurer l'erreur qu'il laisse, puis passer à une droite et à des groupes.",
       "notions": [
         {
-          "id": "inference-pourquoi",
-          "titre": "À quoi sert l'inférence ?",
-          "resume": "De l'échantillon à la population : pourquoi la moyenne varie d'un tirage à l'autre, et ce que l'inférence en fait.",
-          "motsCles": [
-            "inférence",
-            "statistiques inférentielles",
-            "variabilité d'échantillonnage",
-            "marge d'erreur",
-            "sondage",
-            "estimer",
-            "comparer",
-            "relier",
-            "prédire",
-            "intervalle de confiance",
-            "IC",
-            "confiance",
-            "IC 95 %"
-          ]
-        },
-        {
-          "id": "inference-test",
-          "titre": "Que fait un test ?",
-          "resume": "Le hasard seul pourrait-il produire l'écart observé ? La p-valeur, le seuil α et les erreurs de type I et II.",
-          "motsCles": [
-            "test",
-            "hypothèse nulle",
-            "H0",
-            "p-valeur",
-            "seuil α",
-            "alpha",
-            "significatif",
-            "erreur de type I",
-            "erreur de type II",
-            "puissance",
-            "t de Student",
-            "type 1",
-            "type 2",
-            "risque alpha",
-            "bêta",
-            "significativité",
-            "seuil de signification",
-            "p-value"
-          ]
-        },
-        {
-          "id": "test-deux-modeles",
-          "titre": "Un test compare deux modèles",
-          "resume": "Prédire chaque étudiant par la moyenne de tous, ou par celle de son groupe. Le test se demande si l'erreur baisse plus que le hasard ne le ferait.",
+          "id": "modele",
+          "titre": "Qu'est-ce qu'un modèle ?",
+          "resume": "Un modèle simplifie pour prédire. Données = modèle + erreur, et le modèle le plus simple prédit la même valeur pour tous.",
           "motsCles": [
             "modèle",
-            "comparer deux modèles",
-            "erreur de prédiction",
-            "erreur totale",
-            "somme des carrés des erreurs",
+            "modèle nul",
             "prédiction",
-            "baisse d'erreur",
-            "moyenne du groupe",
-            "modèle compact",
-            "modèle augmenté",
-            "test et modèle",
-            "données = modèle + erreur"
+            "erreur",
+            "données = modèle + erreur",
+            "somme des carrés",
+            "moyenne"
           ]
-        }
-      ]
-    },
-    {
-      "id": "regression",
-      "couleur": "ambre",
-      "partie": "inference",
-      "titre": "Le modèle de régression",
-      "description": "Une droite qui prédit, l'erreur qu'elle laisse, et un groupe codé en 0 et 1.",
-      "notions": [
+        },
         {
           "id": "regression-droite",
           "titre": "Une droite qui prédit",
@@ -468,6 +409,129 @@
             "groupe",
             "régression",
             "t de Student"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estimer",
+      "couleur": "sarcelle",
+      "partie": "inference",
+      "titre": "Estimer",
+      "description": "Ce qu'un échantillon dit de la population, et la différence entre un paramètre et son estimation.",
+      "notions": [
+        {
+          "id": "inference-pourquoi",
+          "titre": "À quoi sert l'inférence ?",
+          "resume": "De l'échantillon à la population : pourquoi la moyenne varie d'un tirage à l'autre, et ce que l'inférence en fait.",
+          "motsCles": [
+            "inférence",
+            "statistiques inférentielles",
+            "variabilité d'échantillonnage",
+            "marge d'erreur",
+            "sondage",
+            "estimer",
+            "comparer",
+            "relier",
+            "prédire",
+            "intervalle de confiance",
+            "IC",
+            "confiance",
+            "IC 95 %"
+          ]
+        },
+        {
+          "id": "parametres-estimations",
+          "titre": "Paramètres et estimations",
+          "resume": "Le vrai paramètre de la population (β) reste inconnu. L'échantillon en donne une estimation (b), qui change d'un échantillon à l'autre.",
+          "motsCles": [
+            "paramètre",
+            "estimation",
+            "estimateur",
+            "β",
+            "bêta",
+            "erreur standard",
+            "population"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tester",
+      "couleur": "vert",
+      "partie": "inference",
+      "titre": "Tester une hypothèse",
+      "description": "Le cadre fréquentiste, ce que fait un test, ce que dit vraiment une p-valeur, et pourquoi un test compare deux modèles.",
+      "notions": [
+        {
+          "id": "deux-approches",
+          "titre": "Deux façons de raisonner",
+          "resume": "Approche fréquentiste ou bayésienne : deux sens du mot probabilité. Ce glossaire suit l'approche fréquentiste.",
+          "motsCles": [
+            "fréquentiste",
+            "bayésien",
+            "bayésienne",
+            "probabilité",
+            "approche"
+          ]
+        },
+        {
+          "id": "inference-test",
+          "titre": "Que fait un test ?",
+          "resume": "Le hasard seul pourrait-il produire l'écart observé ? La p-valeur, le seuil α et les erreurs de type I et II.",
+          "motsCles": [
+            "test",
+            "hypothèse nulle",
+            "H0",
+            "p-valeur",
+            "seuil α",
+            "alpha",
+            "significatif",
+            "erreur de type I",
+            "erreur de type II",
+            "puissance",
+            "t de Student",
+            "type 1",
+            "type 2",
+            "risque alpha",
+            "bêta",
+            "significativité",
+            "seuil de signification",
+            "p-value"
+          ]
+        },
+        {
+          "id": "lire-p-valeur",
+          "titre": "Lire une p-valeur",
+          "resume": "Fisher, Neyman et Pearson, et le mélange pratiqué aujourd'hui. Ce que la p-valeur dit, et ce qu'elle ne dit pas.",
+          "motsCles": [
+            "p-valeur",
+            "Fisher",
+            "Neyman",
+            "Pearson",
+            "hybride",
+            "compatibilité",
+            "décision",
+            "α"
+          ]
+        },
+        {
+          "id": "test-deux-modeles",
+          "titre": "Un test compare deux modèles",
+          "resume": "Prédire chaque étudiant par la moyenne de tous, ou par celle de son groupe. Le test se demande si l'erreur baisse plus que le hasard ne le ferait.",
+          "motsCles": [
+            "modèle",
+            "comparer deux modèles",
+            "erreur de prédiction",
+            "erreur totale",
+            "somme des carrés des erreurs",
+            "prédiction",
+            "baisse d'erreur",
+            "moyenne du groupe",
+            "modèle compact",
+            "modèle augmenté",
+            "test et modèle",
+            "données = modèle + erreur"
           ]
         }
       ]
@@ -622,9 +686,33 @@
       "description": "Le début du glossaire : la démarche, les données, les indices et les graphiques."
     },
     {
+      "id": "modeliser",
+      "titre": "Modéliser les données",
+      "description": "Avant toute inférence : ce qu'est un modèle, l'erreur qu'il laisse, une droite qui prédit et des groupes codés en 0 et 1."
+    },
+    {
       "id": "inference",
-      "titre": "Comprendre l'inférence",
-      "description": "À quoi sert l'inférence, ce que fait un test, et pourquoi le t de Student ou l'ANOVA sont des régressions, jusque dans la sortie de jamovi."
+      "titre": "De l'échantillon à la population",
+      "description": "L'inférence : estimer un paramètre, raisonner en fréquentiste, lire une p-valeur, et voir que les tests sont des modèles.",
+      "avantTitre": "Ce qu'il faut avoir compris avant",
+      "avant": [
+        {
+          "id": "population-echantillon",
+          "texte": "On n'interroge qu'un échantillon, et on voudrait parler de toute la population."
+        },
+        {
+          "id": "modele",
+          "texte": "Un modèle prédit, et ce qu'il ne prédit pas s'appelle l'erreur."
+        },
+        {
+          "id": "regression-droite",
+          "texte": "Une droite prédit une valeur à partir d'une autre, avec une pente et une ordonnée à l'origine."
+        },
+        {
+          "id": "coder-groupe",
+          "texte": "Un groupe se code en 0 et 1, et la pente devient l'écart entre les moyennes."
+        }
+      ]
     },
     {
       "id": "modeles",
@@ -633,20 +721,20 @@
       "avantTitre": "Ce qu'il faut avoir compris avant",
       "avant": [
         {
-          "id": "test-deux-modeles",
-          "texte": "Un test compare deux modèles : l'un suppose qu'il n'y a pas d'effet, l'autre en prévoit un."
-        },
-        {
-          "id": "regression-droite",
-          "texte": "Une droite peut servir de modèle : elle prédit une valeur à partir d'une autre."
+          "id": "parametres-estimations",
+          "texte": "Un paramètre de la population (β) est inconnu, l'échantillon en donne une estimation (b)."
         },
         {
           "id": "regression-erreur",
-          "texte": "Données = modèle + erreur, et l'erreur se mesure en additionnant des écarts au carré."
+          "texte": "L'erreur d'un modèle se mesure en additionnant des écarts au carré."
         },
         {
-          "id": "coder-groupe",
-          "texte": "Un groupe se code en 0 et 1, et la pente de la droite devient l'écart entre les moyennes."
+          "id": "lire-p-valeur",
+          "texte": "Une p-valeur dit à quel point les données sont surprenantes si l'hypothèse nulle est vraie."
+        },
+        {
+          "id": "test-deux-modeles",
+          "texte": "Un test compare deux modèles, l'un sans effet, l'autre avec."
         },
         {
           "id": "memes-chiffres",

@@ -14,7 +14,7 @@
 -->
 
 <section data-titre="L'essentiel">
-  <p>Revenons à l'étude des écrans au lit, avec 20 étudiants sans écran (7,3&nbsp;h de sommeil en moyenne) et 20 qui regardent un écran (6,4&nbsp;h). Dans « Un test compare deux modèles », le modèle 2 prédisait pour chaque étudiant la moyenne de son groupe. Peut-on l'écrire comme une droite, comme pour les heures de sommeil et la note&nbsp;?</p>
+  <p>Revenons à l'étude des écrans au lit, avec 20 étudiants sans écran (7,3&nbsp;h de sommeil en moyenne) et 20 qui regardent un écran (6,4&nbsp;h). Pour prédire le sommeil d'un étudiant, on peut donner la moyenne de son groupe, 7,3&nbsp;h ou 6,4&nbsp;h. Peut-on l'écrire comme une droite, comme pour les heures de sommeil et la note&nbsp;?</p>
   <p>Une droite a besoin de nombres en abscisse. Or « écran au lit » est une variable qualitative. On lui donne donc un code, 0 pour les étudiants sans écran et 1 pour les autres, comme dans « Coder une variable qualitative ». Ce code s'appelle une <strong>indicatrice</strong>.</p>
   <p>Chaque point est un étudiant, placé au-dessus du code de son groupe. Attrapez les deux points violets et posez la droite qui se trompe le moins. Essayez ensuite les autres codages.</p>
   <div data-widget="indicatrice" data-config='{"id": "indicatrice-ecrans"}'></div>
@@ -31,7 +31,7 @@
     </div>
   </div>
 
-  <p>Son erreur totale, 51,5, est celle du modèle 2. Le modèle avec les groupes était donc déjà une droite. Et la droite plate, qui prédit 6,85&nbsp;h pour tous, est le modèle 1. Se demander si les deux groupes diffèrent revient à se demander si la pente est différente de 0. C'est pour cela que le t de Student, celui qui suppose des variances égales dans les deux groupes, est une régression, comme le montrera le chapitre suivant.</p>
+  <p>Son erreur totale, 51,5, est celle que l'on obtient en prédisant pour chacun la moyenne de son groupe. Prédire par groupe, c'était donc déjà poser une droite. Et la droite plate, qui prédit 6,85&nbsp;h pour tous, est le modèle le plus simple, avec une erreur totale de 59,6. Se demander si les deux groupes diffèrent revient à se demander si la pente est différente de 0. C'est pour cela que le t de Student, celui qui suppose des variances égales dans les deux groupes, est une régression, comme le montrera la rubrique « De l'échantillon à la population ».</p>
   <p>Le choix du code change les nombres de l'équation, pas les prédictions. Avec les codes inversés, la pente devient +0,9. Avec 1 et 2, l'ordonnée à l'origine vaut 8,2, une valeur qui ne correspond à aucun groupe. Dans tous les cas, la droite passe par les deux moyennes et l'erreur totale reste 51,5. Le codage 0 et 1 est le plus utilisé parce qu'il rend les deux nombres faciles à lire.</p>
 </section>
 
@@ -53,7 +53,7 @@
         <p class="item" data-cat="0" data-expl="Une pente de 0 veut dire que la droite prédit la même valeur pour les deux groupes. Leurs moyennes sont donc égales.">Si la pente de la meilleure droite vaut 0, les deux groupes ont la même moyenne.</p>
         <p class="item" data-cat="1" data-expl="Avec les codes 1 et 2, aucun groupe n'est à 0. L'ordonnée à l'origine prolonge la droite jusqu'à 0 et ne correspond à aucun groupe.">Avec les codes 1 et 2, l'ordonnée à l'origine est la moyenne d'un des deux groupes.</p>
         <p class="item" data-cat="0" data-expl="La meilleure droite passe par la moyenne de chaque groupe. Elle prédit donc exactement ce que prédisait le modèle avec les groupes.">Avec une indicatrice, la meilleure droite fait les mêmes prédictions que la moyenne de chaque groupe.</p>
-        <p class="item" data-cat="1" data-expl="Avec une seule indicatrice, chaque étudiant vaut 0 ou 1, donc on ne peut distinguer que deux groupes. Pour trois groupes, il faut une indicatrice de plus. Le chapitre suivant le montre.">Avec une seule indicatrice, une droite peut passer par les moyennes de trois groupes.</p>
+        <p class="item" data-cat="1" data-expl="Avec une seule indicatrice, chaque étudiant vaut 0 ou 1, donc on ne peut distinguer que deux groupes. Pour trois groupes, il faut une indicatrice de plus. La notion « Trois groupes, ou une corrélation » le montre.">Avec une seule indicatrice, une droite peut passer par les moyennes de trois groupes.</p>
       </div>
     </div>
   </div>

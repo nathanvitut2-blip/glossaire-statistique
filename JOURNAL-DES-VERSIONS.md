@@ -8,6 +8,15 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.42 alpha · 14 décembre 2026
+
+Nouveau fil rouge après les notions de base, pour qu'aucune notion ne s'appuie sur une notion placée plus loin.
+
+- Cinq rubriques : « Les notions de base », « Modéliser les données » (le modèle, la droite, l'erreur, les groupes codés en 0 et 1, sans inférence), « De l'échantillon à la population » (estimer, puis tester), « Comparer des modèles » et l'entraînement.
+- Annoncées, à écrire : « Qu'est-ce qu'un modèle ? », « Paramètres et estimations », « Deux façons de raisonner » (approches fréquentiste et bayésienne), « Lire une p-valeur » (Fisher, Neyman-Pearson et leur mélange), puis la suite de « Comparer des modèles ».
+- Introductions et renvois réécrits selon le nouvel ordre ; les rappels « Ce qu'il faut avoir compris avant » ne font un lien que vers les notions déjà disponibles.
+- Notation : β pour un paramètre de la population, b pour son estimation (« Écrire les deux modèles »).
+
 ## 0.41 alpha · 14 décembre 2026
 
 La rubrique « Inférence » est coupée en deux.

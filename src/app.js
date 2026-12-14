@@ -300,7 +300,7 @@
       </main>`;
   }
 
-  // Les grandes rubriques de l'accueil : une carte par partie (« Les notions de base », « L'inférence statistique »).
+  // Les grandes rubriques de l'accueil : une carte par partie de sommaire.json.
   const parties = S.parties || [{ id: 'notions', titre: 'Les notions', description: '' }];
   const cartePartie = (pa, etape) => {
     const chs = S.chapitres.filter(ch => (ch.partie || parties[0].id) === pa.id);
@@ -326,7 +326,7 @@
           ${pa.description ? `<p class="lead">${esc(pa.description)}</p>` : ''}
         </header>
         ${pa.avant ? `<section class="chapitre glass avant" data-teinte="orange"><header class="chap-tete"><div><h3>${esc(pa.avantTitre || 'Avant de commencer')}</h3></div></header>
-          <ul>${pa.avant.map(a => `<li><a href="#${a.id}">${esc(a.texte)}</a></li>`).join('')}</ul></section>` : ''}
+          <ul>${pa.avant.map(a => notions.some(n => n.id === a.id && n.dispo) ? `<li><a href="#${a.id}">${esc(a.texte)}</a></li>` : `<li>${esc(a.texte)}</li>`).join('')}</ul></section>` : ''}
         <div class="chapitres">
           ${S.chapitres.map((ch, i) => ({ ch, i })).filter(({ ch }) => (ch.partie || parties[0].id) === pa.id).map(({ ch, i }) => `
             <section class="chapitre glass" data-teinte="${esc(ch.couleur || 'bleu')}" aria-labelledby="chap-${i + 1}">
