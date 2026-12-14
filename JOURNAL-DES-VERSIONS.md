@@ -8,6 +8,11 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.44 alpha · 14 décembre 2026
+
+- Nouvelle notion « Paramètres et estimations », dans « De l'échantillon à la population » : le paramètre (β, fixe et inconnu) et son estimation (b, qui change d'un échantillon à l'autre), l'erreur standard, l'intervalle de confiance de la pente des 30 étudiants (0,83 à 2,12). Activité où l'on tire des échantillons de 10, 30 ou 100 étudiants et où leurs pentes s'empilent autour de la vraie pente, que l'on peut afficher ou cacher. Vocabulaire des logiciels (coefficients, colonnes Estimate et SE ou Std. Error, β standardisé des articles), tri « Paramètre ou estimation ? », quatre questions d'entraînement.
+- Correction (retour de l'auteur) : dans « Coder un groupe en 0 et 1 », les traits d'erreur s'arrêtaient à la hauteur prédite pour le groupe, alors que les points sont légèrement décalés autour de 0 et de 1 et que la droite penche. Ils s'arrêtent maintenant sur la droite, juste au-dessus ou au-dessous de chaque point. Le graphique a un peu de marge en haut et en bas pour que la droite reste entière.
+
 ## 0.43 alpha · 14 décembre 2026
 
 - Nouvelle notion « Qu'est-ce qu'un modèle ? », qui ouvre la rubrique « Modéliser les données » : données = modèle + erreur, erreur totale (somme des carrés), modèle nul. Activité où l'on cherche la prédiction unique qui se trompe le moins, avec la courbe de l'erreur totale, dont le fond est la moyenne. Lien avec la variance, vocabulaire des logiciels (résidu, modèle nul, `lm(note ~ 1)`), quatre questions d'entraînement.

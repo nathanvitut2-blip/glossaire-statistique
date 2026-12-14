@@ -1,0 +1,87 @@
+<!--
+  Notion « Paramètres et estimations » (rubrique « De l'échantillon à la population », après « À quoi sert l'inférence ? »)
+  Choix de fond :
+    - notation validée par l'auteur le 2026-12-14 : β (lettre grecque) pour le paramètre de la population, b pour son
+      estimation dans l'échantillon. Même logique que μ et m, σ et s ;
+    - on reprend la droite de « Une droite qui prédit » (b₁ = 1,48). Ses 30 notes sont tirées (droite.js) d'une population
+      où β₁ = 1,5, la même que celle du widget. Pour ces 30 étudiants : erreur standard 0,315, IC 95 % [0,83 ; 2,12] ;
+    - « estimations » (src/widgets/estimations.js) : échantillons de 10, 30 ou 100 étudiants. Erreur standard simulée
+      (20 000 tirages) : 0,52 pour 10, 0,27 pour 30, 0,15 pour 100 ;
+    - erreur standard = écart-type des estimations d'un échantillon à l'autre. Elle baisse comme 1/√n (4 fois plus de
+      personnes, erreur standard divisée par 2). Les logiciels l'estiment à partir d'un seul échantillon ;
+    - vocabulaire relié aux logiciels (demande de l'auteur) : colonnes Estimate et SE de jamovi en anglais, Estimate et
+      Std. Error dans R. Libellés de jamovi en français à vérifier sur le PC de l'auteur avant d'en citer.
+      Mise en garde : dans beaucoup d'articles, « β » désigne un coefficient standardisé, pas le paramètre ;
+    - estimateur (la règle de calcul) et estimation (le nombre obtenu) sont distingués une fois, sans insister.
+  Les questions d'entraînement sont dans contenu/quiz/parametres-estimations.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Dans « Une droite qui prédit », 30 étudiants donnaient la règle note = −1,03 + 1,48 × heures. Chaque heure de sommeil en plus allait avec 1,48 point de plus à l'examen. Mais ces 30 étudiants ne sont qu'un échantillon. Ce qui intéresse le chercheur, c'est la pente chez tous les étudiants, la population entière.</p>
+
+  <div class="carte-def" data-couleur="mediane">
+    <h3>Le paramètre</h3>
+    <p>Un <strong>paramètre</strong> est un nombre qui décrit la population, par exemple la vraie pente de la droite chez tous les étudiants. Il existe, il ne change pas, mais on ne peut presque jamais le connaître, parce qu'on ne mesure pas toute la population. On le note avec une lettre grecque, β₁ pour la pente.</p>
+  </div>
+
+  <div class="carte-def" data-couleur="moyenne">
+    <h3>L'estimation</h3>
+    <p>Une <strong>estimation</strong> est le nombre que l'on calcule dans l'échantillon pour s'approcher du paramètre. On la note avec une lettre latine, b₁ pour la pente. Elle change d'un échantillon à l'autre.</p>
+    <p class="exemple">Avec les 30 étudiants, b₁ = 1,48. C'est une estimation de β₁, la vraie pente, qui reste inconnue.</p>
+  </div>
+
+  <p>Ces 30 notes ont en fait été fabriquées à partir d'une population où la vraie pente vaut β₁ = 1,5. Dans une vraie recherche, on ne la connaît pas. Ici, on peut la montrer pour voir ce qui se passe. Tirez des échantillons et regardez la pente que chacun trouve.</p>
+  <div data-widget="estimations" data-config='{"id": "estimations-pente"}'></div>
+
+  <p>Chaque échantillon donne une pente un peu différente, comme les moyennes de « À quoi sert l'inférence ? ». Les estimations ne tombent presque jamais pile sur 1,5, mais elles se regroupent autour. En moyenne, elles visent juste.</p>
+
+  <div class="carte-def" data-couleur="mode">
+    <h3>L'erreur standard</h3>
+    <p>L'<strong>erreur standard</strong> d'une estimation est l'écart-type de ses valeurs d'un échantillon à l'autre. Elle dit de combien une estimation s'écarte, en général, du vrai paramètre. Plus elle est petite, plus une seule étude est précise.</p>
+    <p class="exemple">Pour la pente, l'erreur standard vaut environ 0,5 avec 10 étudiants, 0,27 avec 30 et 0,15 avec 100.</p>
+  </div>
+
+  <p>L'erreur standard baisse quand l'échantillon grandit, mais lentement. Il faut quatre fois plus de personnes pour la diviser par deux. Dans une vraie étude, on n'a qu'un échantillon et l'on ne peut pas le refaire 100 fois. Le logiciel estime donc l'erreur standard à partir de ce seul échantillon, en regardant la taille des erreurs du modèle, le nombre de personnes et l'étalement des heures de sommeil. Pour les 30 étudiants de « Une droite qui prédit », il trouve 0,32. C'est proche des 0,27 obtenus en refaisant l'étude, sans être identique, parce que cette erreur standard est elle-même une estimation.</p>
+  <p>Avec l'erreur standard, le logiciel construit un intervalle de confiance, en partant de b₁ et en ajoutant puis retirant environ deux erreurs standard. Pour les 30 étudiants, l'intervalle de confiance à 95&nbsp;% va de 0,83 à 2,12 point par heure de sommeil. Les valeurs de β₁ dans cet intervalle restent compatibles avec les données.</p>
+
+  <div class="carte-def" data-couleur="mediane">
+    <h3>Les mêmes idées, avec d'autres mots</h3>
+    <ul>
+      <li>La même distinction existe pour la moyenne et l'écart-type. La moyenne de la population se note μ, celle de l'échantillon m ou x̄. L'écart-type de la population se note σ, celui de l'échantillon s.</li>
+      <li>Les logiciels appellent souvent les b des <strong>coefficients</strong>. Dans jamovi en anglais, le tableau des coefficients de la régression les donne dans la colonne <em>Estimate</em>, et leur erreur standard dans la colonne <em>SE</em>. Dans R, la sortie de <code>summary(lm(note ~ heures))</code> les appelle <em>Estimate</em> et <em>Std. Error</em>.</li>
+      <li>Attention, dans beaucoup d'articles, « β » désigne un coefficient <strong>standardisé</strong>, calculé après avoir mis les variables sur la même échelle. Ce n'est pas le paramètre de la population. Lisez toujours ce que l'auteur entend par β.</li>
+      <li>On distingue parfois l'<strong>estimateur</strong>, la règle de calcul (par exemple « prendre la moyenne de l'échantillon »), et l'estimation, le nombre que cette règle donne pour un échantillon précis.</li>
+    </ul>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Paramètre ou estimation ?">
+      <p>Une équipe veut connaître le temps de réaction moyen des conducteurs français au volant. Elle fait passer un test à 80 conducteurs. Pour chaque nombre, dites s'il s'agit d'un paramètre ou d'une estimation.</p>
+      <div data-widget="classer" data-config='{"id": "parametres-tri", "libelle": "Nombre", "categories": ["Un paramètre", "Une estimation"], "consigne": "Paramètre de la population, ou estimation tirée de l’échantillon ?", "fin": {"parfait": "Parfait. Vous distinguez la population de l’échantillon.", "bien": "Très bien. Relisez les explications des nombres ratés.", "revoir": "Relisez les cartes « Le paramètre » et « L’estimation », puis retentez votre chance."}}'>
+        <p class="item" data-cat="1" data-expl="Elle est calculée sur les 80 conducteurs testés, donc dans l’échantillon. C’est une estimation, notée m.">La moyenne des 80 conducteurs, 742&nbsp;ms</p>
+        <p class="item" data-cat="0" data-expl="Elle porte sur tous les conducteurs français, que personne n’a tous testés. C’est un paramètre, noté μ, inconnu.">Le temps moyen de tous les conducteurs français</p>
+        <p class="item" data-cat="1" data-expl="Il est calculé sur les conducteurs testés. C’est une estimation, notée s.">L’écart-type des 80 temps mesurés</p>
+        <p class="item" data-cat="0" data-expl="La vraie pente dans la population est un paramètre, noté β₁. L’équipe ne la connaîtra jamais exactement.">De combien le temps change vraiment avec chaque année d’âge, chez tous les conducteurs</p>
+        <p class="item" data-cat="1" data-expl="Ce b₁ vient de la droite calculée sur les 80 conducteurs. Un autre échantillon donnerait une autre valeur.">b₁ = 3,2&nbsp;ms de plus par année d’âge, dans la sortie du logiciel</p>
+        <p class="item" data-cat="0" data-expl="Une lettre grecque désigne un paramètre de la population. Ici, β₀ est la vraie ordonnée à l’origine.">β₀ dans le modèle temps = β₀ + β₁ × âge + erreur</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Un cuisinier goûte une cuillère de soupe pour savoir si toute la marmite est assez salée. Le goût de la cuillère est une estimation. Le goût de la marmite entière est le paramètre. Une autre cuillère donnerait un goût un peu différent, surtout si la soupe est mal remuée.</p>
+  <p>Avec une seule cuillère, le cuisinier peut se tromper. Avec un bol entier, il se trompera moins. C'est l'erreur standard qui baisse quand l'échantillon grandit.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Un <strong>paramètre</strong> décrit la population. Il est fixe mais inconnu, et se note avec une lettre grecque (β, μ, σ).</li>
+    <li>Une <strong>estimation</strong> se calcule dans l'échantillon. Elle change d'un échantillon à l'autre, et se note avec une lettre latine (b, m, s).</li>
+    <li>Les estimations se regroupent autour du paramètre, sans tomber pile dessus.</li>
+    <li>L'<strong>erreur standard</strong> est l'écart-type des estimations d'un échantillon à l'autre. Elle baisse quand l'échantillon grandit, et il faut quatre fois plus de personnes pour la diviser par deux.</li>
+    <li>Dans les sorties des logiciels, les b sont appelés coefficients, et leur erreur standard figure juste à côté.</li>
+  </ul>
+</section>

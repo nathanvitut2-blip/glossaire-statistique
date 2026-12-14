@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   const W = (window.Widgets = window.Widgets || {});
-  const X0 = -0.5, X1 = 2.5, Y0 = 4, Y1 = 10;
+  const X0 = -0.5, X1 = 2.5, Y0 = 3.5, Y1 = 10.5, H0 = 4, H1 = 10;   // graphique un peu plus haut que la course des poignées : la droite reste visible au droit des points décalés
   const CODAGES = [{ s: 0, a: 1, lib: '0 et 1' }, { s: 1, a: 0, lib: '1 et 0' }, { s: 1, a: 2, lib: '1 et 2' }];
   const f1 = v => (Math.round(v * 10) / 10).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace('-', '−');
   const f2 = v => v.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -65,7 +65,7 @@
     const Y = v => G.yAxe - (clamp(v) - Y0) / (Y1 - Y0) * G.hPlot;
     const set = (v, t) => { racine.querySelector(`[data-v="${v}"]`).textContent = t; };
     const bouger = (cle, v) => {
-      v = Math.round(clamp(v) * 10) / 10;
+      v = Math.round(Math.min(H1, Math.max(H0, v)) * 10) / 10;
       if (cle === 's') ps = v; else pa = v;
       touche = true;
       if (meilleure()) fait.main = true;
@@ -75,7 +75,7 @@
     function dessiner() {
       const foc = svg.contains(document.activeElement) ? document.activeElement.dataset.h : null;
       svg.textContent = '';
-      for (let v = Y0 + 1; v < Y1; v++) {
+      for (let v = 5; v <= 10; v++) {
         el('line', { class: 'en-grille', x1: G.px, x2: G.px + G.pw, y1: Y(v), y2: Y(v) }, svg);
         el('text', { class: 'axe-lib en-yl', x: G.px + 2, y: Y(v) - 4 }, svg).textContent = v + ' h';
       }
@@ -87,11 +87,12 @@
       const groupes = [{ cle: 's', nom: 'Sans écran', classe: 'gx-aucune', v: sans, code: c().s, p: ps },
         { cle: 'a', nom: 'Écran au lit', classe: 'gx-classique', v: avec, code: c().a, p: pa }];
       groupes.forEach(g => {
-        const x0 = G.X(g.code), y = Y(g.p);
+        const x0 = G.X(g.code);
         el('text', { class: 'axe-lib in-nom ' + g.classe, x: x0, y: G.yAxe + 40 }, svg).textContent = g.nom;
         g.v.forEach((v, i) => {   // colonne de points, légèrement décalés pour ne pas se cacher
           const x = x0 + ((i % 5) - 2) * (G.etroit ? 5 : 8);
-          el('line', { class: 'er-trait', x1: x, x2: x, y1: Y(v), y2: y }, svg);
+          // le trait s'arrête sur la droite, à la hauteur du point décalé, pour ne jamais la traverser
+          el('line', { class: 'er-trait', x1: x, x2: x, y1: Y(v), y2: Y(pred(g.code + (x - x0) / G.pw * (X1 - X0))) }, svg);
           el('circle', { class: 'in-pt ' + g.classe, cx: x, cy: Y(v), r: 4.5 }, svg);
         });
       });
@@ -101,7 +102,7 @@
         el('circle', { class: 'in-origine', cx: G.X(0), cy: Y(origine()), r: 4 }, svg);
         el('text', { class: 'axe-lib in-orig-lib', x: G.X(0) - 14, y: Y(origine()) + 4 }, svg).textContent = f1(origine());
       }
-      groupes.forEach(g => W.drPoignee(svg, G.X(g.code), Y(g.p), g.cle, `Sommeil prédit pour le groupe ${g.nom.toLowerCase()}`, g.p, Y0, Y1));
+      groupes.forEach(g => W.drPoignee(svg, G.X(g.code), Y(g.p), g.cle, `Sommeil prédit pour le groupe ${g.nom.toLowerCase()}`, g.p, H0, H1));
       if (foc) svg.querySelector(`[data-h="${foc}"]`).focus();
 
       const pe = pente(), t = total(), m = meilleure();

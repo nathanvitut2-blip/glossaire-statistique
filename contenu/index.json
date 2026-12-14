@@ -818,8 +818,8 @@
       "paramètre",
       "paramètres"
     ],
-    "notion": "ecrire-modeles",
-    "def": "Un nombre inconnu d'un modèle, comme b₀ ou b₁, que l'on estime à partir des données.",
+    "notion": "parametres-estimations",
+    "def": "Un nombre qui décrit la population, fixe mais inconnu, comme la vraie pente β₁. On le note avec une lettre grecque.",
     "en": "parameter"
   },
   {
@@ -851,5 +851,35 @@
     "notion": "modele",
     "def": "Le nom que donnent les logiciels à l'erreur d'une personne, sa valeur observée moins sa valeur prédite.",
     "en": "residual"
+  },
+  {
+    "terme": "estimation",
+    "formes": [
+      "estimation",
+      "estimations"
+    ],
+    "notion": "parametres-estimations",
+    "def": "Le nombre calculé dans l'échantillon pour s'approcher d'un paramètre, comme la pente b₁. Il change d'un échantillon à l'autre.",
+    "en": "estimate"
+  },
+  {
+    "terme": "erreur standard",
+    "formes": [
+      "erreur standard",
+      "erreurs standard"
+    ],
+    "notion": "parametres-estimations",
+    "def": "L'écart-type d'une estimation d'un échantillon à l'autre. Elle baisse quand l'échantillon grandit.",
+    "en": "standard error"
+  },
+  {
+    "terme": "estimateur",
+    "formes": [
+      "estimateur",
+      "estimateurs"
+    ],
+    "notion": "parametres-estimations",
+    "def": "La règle de calcul qui donne une estimation, par exemple « prendre la moyenne de l'échantillon ».",
+    "en": "estimator"
   }
 ]

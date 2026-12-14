@@ -4634,6 +4634,9 @@ a.renvoi:hover, a.renvoi:focus-visible { text-decoration-style: solid; text-deco
 /* Activités ajoutées en 0.35 : fin */
 .w-cloche .dr-poignee[data-h="moy"] .dr-bouton { fill: var(--c-moyenne); }
 /* Graduations verticales à droite dans les graphiques de la régression : à gauche, « Tom » les cachait (0.35) */
+/* « estimations » (Paramètres et estimations) : la vraie droite de la population, en tirets, sur demande */
+.w-dr .es-vraie { stroke: var(--c-mediane); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linecap: round; }
+.es-voir { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer; }
 .w-dr .w-svg .en-yr { text-anchor: end; paint-order: stroke; stroke: var(--glass-strong); stroke-width: 4px; stroke-linejoin: round; }
 
 /* Tiroir « Modifier les données » : début */
