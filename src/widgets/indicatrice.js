@@ -95,7 +95,8 @@
           el('circle', { class: 'in-pt ' + g.classe, cx: x, cy: Y(v), r: 4.5 }, svg);
         });
       });
-      el('line', { class: 'dr-droite', x1: G.X(X0), y1: Y(pred(X0)), x2: G.X(X1), y2: Y(pred(X1)) }, svg);
+      const [va, vb] = W.drVisible(X0, X1, pred, Y0, Y1);
+      el('line', { class: 'dr-droite', x1: G.X(va), y1: Y(pred(va)), x2: G.X(vb), y2: Y(pred(vb)) }, svg);
       if (c().s && c().a) {   // aucun groupe au code 0 : on montre où la droite coupe l'axe
         el('circle', { class: 'in-origine', cx: G.X(0), cy: Y(origine()), r: 4 }, svg);
         el('text', { class: 'axe-lib in-orig-lib', x: G.X(0) - 14, y: Y(origine()) + 4 }, svg).textContent = f1(origine());

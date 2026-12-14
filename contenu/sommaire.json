@@ -25,7 +25,7 @@
     ],
     "formulaire": ""
   },
-  "version": "0.42 alpha",
+  "version": "0.43 alpha",
   "entrainement": {
     "titre": "Testez vos connaissances",
     "court": "S'entraîner",
@@ -688,7 +688,30 @@
     {
       "id": "modeliser",
       "titre": "Modéliser les données",
-      "description": "Avant toute inférence : ce qu'est un modèle, l'erreur qu'il laisse, une droite qui prédit et des groupes codés en 0 et 1."
+      "description": "Avant toute inférence : ce qu'est un modèle, l'erreur qu'il laisse, une droite qui prédit et des groupes codés en 0 et 1.",
+      "avantTitre": "Ce qu'il faut avoir compris avant",
+      "avant": [
+        {
+          "id": "vd-vi",
+          "texte": "La variable dépendante (VD) est celle que l'on cherche à expliquer, la variable indépendante (VI) celle qui pourrait l'influencer."
+        },
+        {
+          "id": "moyenne-mediane-mode",
+          "texte": "La moyenne résume toute une série par une seule valeur."
+        },
+        {
+          "id": "variance-ecart-type",
+          "texte": "La variance est la moyenne des écarts à la moyenne élevés au carré."
+        },
+        {
+          "id": "graphiques-quantitatives",
+          "texte": "Un nuage de points montre comment deux variables quantitatives varient ensemble."
+        },
+        {
+          "id": "codage",
+          "texte": "Une variable qualitative peut se coder en chiffres, sans que ces chiffres aient une valeur."
+        }
+      ]
     },
     {
       "id": "inference",

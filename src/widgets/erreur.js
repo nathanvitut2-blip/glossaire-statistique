@@ -81,7 +81,8 @@
         else el('line', { class: 'er-trait', x1: x, x2: x, y1, y2 }, svg);
       });
       DONNEES.forEach(p => el('circle', { class: 'dr-pt', cx: G.X(p[0]), cy: Y(p[1]), r: 4.5 }, svg));
-      el('line', { class: 'dr-droite', x1: G.X(X0), y1: Y(pred(X0)), x2: G.X(X1), y2: Y(pred(X1)) }, svg);
+      const [va, vb] = W.drVisible(X0, X1, pred, Y0, Y1);
+      el('line', { class: 'dr-droite', x1: G.X(va), y1: Y(pred(va)), x2: G.X(vb), y2: Y(pred(vb)) }, svg);
       [['a', A], ['b', B]].forEach(([cle, h]) => W.drPoignee(svg, G.X(h), Y(cle === 'a' ? a : b), cle, `Droite à ${f1(h)} h de sommeil, note prédite`, cle === 'a' ? a : b, 0, 20));
       if (foc) svg.querySelector(`[data-h="${foc}"]`).focus();
 

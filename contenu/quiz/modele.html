@@ -1,0 +1,60 @@
+<!-- Questions d'entraînement de la notion « Qu'est-ce qu'un modèle ? » (modele). Même format que les autres fichiers de quiz. -->
+<div class="question">
+  <p class="enonce">Un modèle prédit 14 au score d'anxiété de Karim, qui a obtenu 11. Que vaut l'erreur de Karim ?</p>
+  <ol class="choix">
+    <li data-correct>−3</li>
+    <li>+3</li>
+    <li>11</li>
+    <li>25</li>
+  </ol>
+  <p class="explication">L'erreur est la valeur observée moins la valeur prédite, 11 − 14 = −3. Le modèle a prédit trop haut pour Karim.</p>
+  <div class="rappel">
+    <p>Données = modèle + erreur, donc erreur = valeur observée − valeur prédite.</p>
+    <p class="exemple">Léa a eu 12 et le modèle lui prédit 10. Son erreur vaut +2.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">On veut prédire la même valeur pour tous les participants d'une étude, en rendant la somme des erreurs au carré la plus petite possible. Quelle valeur faut-il prédire ?</p>
+  <ol class="choix">
+    <li data-correct>La moyenne</li>
+    <li>La médiane</li>
+    <li>Le mode</li>
+    <li>La plus grande valeur</li>
+  </ol>
+  <p class="explication">Avec la somme des carrés, la moyenne est toujours la valeur unique qui se trompe le moins. C'est le modèle nul.</p>
+  <div class="rappel">
+    <p>Le modèle nul prédit la moyenne pour tout le monde.</p>
+    <p class="exemple">Pour 30 notes de moyenne 9,7, prédire 9,7 à tous donne une erreur totale de 339,4. Prédire 10, la médiane, donne 341,5.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Pourquoi élève-t-on les erreurs au carré avant de les additionner ?</p>
+  <ol class="choix">
+    <li data-correct>Pour que les erreurs positives et négatives ne s'annulent pas</li>
+    <li>Pour obtenir un résultat dans l'unité de la variable</li>
+    <li>Pour que les grandes erreurs comptent moins</li>
+    <li>Parce que les erreurs sont toujours négatives</li>
+  </ol>
+  <p class="explication">Sans les carrés, les erreurs au-dessus et au-dessous de la prédiction se compenseraient. Les carrés les rendent toutes positives, et font peser plus lourd les grandes erreurs.</p>
+  <div class="rappel">
+    <p>L'erreur totale est la somme des erreurs au carré.</p>
+    <p class="exemple">Des erreurs de +2 et −2 s'annulent si on les additionne, mais donnent 4 + 4 = 8 au carré.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Sur 20 participants, l'erreur totale du modèle nul vaut 180. Que vaut la variance de la variable, calculée en divisant par n ?</p>
+  <ol class="choix">
+    <li data-correct>9</li>
+    <li>180</li>
+    <li>3</li>
+    <li>3 600</li>
+  </ol>
+  <p class="explication">La variance est l'erreur totale du modèle nul divisée par le nombre de participants, 180 / 20 = 9.</p>
+  <div class="rappel">
+    <p>La variance est l'erreur moyenne du modèle qui prédit la moyenne pour tous.</p>
+    <p class="exemple">Pour 30 notes, 339,4 / 30 = 11,3, la variance des notes.</p>
+  </div>
+</div>

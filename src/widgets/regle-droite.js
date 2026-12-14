@@ -76,7 +76,8 @@
       }
       axe();
       el('line', { class: 'rd-zero', x1: G.X(0), x2: G.X(0), y1: G.hautLib, y2: G.yAxe }, svg);
-      el('line', { class: 'dr-droite', x1: G.X(M.min), y1: Y(pred(M.min)), x2: G.X(M.max), y2: Y(pred(M.max)) }, svg);
+      const [va, vb] = W.drVisible(M.min, M.max, pred, M.y0, M.y1);
+      el('line', { class: 'dr-droite', x1: G.X(va), y1: Y(pred(va)), x2: G.X(vb), y2: Y(pred(vb)) }, svg);
       [['a', 0], ['b', M.xb]].forEach(([cle, x]) => W.drPoignee(svg, G.X(x), Y(cle === 'a' ? a : b), cle, `Droite pour ${x}${cfg.mode === 'groupes' ? '' : ' h'}, ${M.predit}`, cle === 'a' ? a : b, M.y0, M.y1));
       if (foc) svg.querySelector(`[data-h="${foc}"]`).focus();
 

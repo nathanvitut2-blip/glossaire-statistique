@@ -65,6 +65,15 @@
     });
   };
 
+  // Bornes en x de la partie visible de la droite f entre x0 et x1, quand ses valeurs restent entre lo et hi.
+  // Sans elle, les bouts de la droite étaient ramenés au bord du graphique et la droite ne passait plus par les poignées.
+  W.drVisible = function (x0, x1, f, lo, hi) {
+    const m = (f(x1) - f(x0)) / (x1 - x0);
+    if (!m) return [x0, x1];
+    const xa = x0 + (lo - f(x0)) / m, xb = x0 + (hi - f(x0)) / m;
+    return [Math.max(x0, Math.min(xa, xb)), Math.min(x1, Math.max(xa, xb))];
+  };
+
   W.droite = function (racine, cfg) {
     const el = W.svg;
     let a = my, b = my, touche = false;   // notes prédites pour 4,5 h et 9,5 h (les poignées)
@@ -119,7 +128,8 @@
       }
       W.infAxe(svg, G, { pas: 0.5, pasLib: 1, nom: 'heures de sommeil la veille de l’examen', fmt: String });
       DONNEES.forEach(p => el('circle', { class: 'dr-pt', cx: G.X(p[0]), cy: Y(p[1]), r: 4.5 }, svg));
-      el('line', { class: 'dr-droite', x1: G.X(X0), y1: Y(pred(X0)), x2: G.X(X1), y2: Y(pred(X1)) }, svg);
+      const [va, vb] = W.drVisible(X0, X1, pred, Y0, Y1);
+      el('line', { class: 'dr-droite', x1: G.X(va), y1: Y(pred(va)), x2: G.X(vb), y2: Y(pred(vb)) }, svg);
       NOUVEAUX.forEach(([nom, h]) => {
         const cx = G.X(h), cy = Y(pred(h));
         el('line', { class: 'dr-lecture', x1: cx, x2: cx, y1: G.yAxe, y2: cy }, svg);

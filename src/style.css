@@ -4870,3 +4870,6 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.01em; }
 .chapitre.avant { margin-bottom: 1rem; }
 .chapitre.avant ul { margin: 0.5rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; }
 .chapitre.avant a { color: inherit; text-decoration-color: var(--cc, currentColor); }
+.garde-test { margin-top: 24px; }
+/* « modele » : la cuvette de l'erreur totale */
+.w-er .mo-courbe { fill: none; stroke: var(--c-moyenne); stroke-width: 2.5; stroke-linecap: round; }

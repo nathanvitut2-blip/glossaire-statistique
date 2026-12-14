@@ -256,10 +256,10 @@
   }
 
   // Carte qui mène à l'espace d'entraînement (accueil, et fin de chaque notion).
-  function carteTest(lien, titre, description, meta, classe, etape) {
+  function carteTest(lien, titre, description, meta, classe) {
     return `<a class="carte-test glass ${classe || ''}" data-teinte="vert" data-nouveau-test href="${lien}">
       <span class="ct-icone">${ICONES.tester}</span>
-      <span class="ct-texte">${etape ? `<span class="ct-etape">Rubrique ${etape}</span>` : ''}<span class="ct-titre">${esc(titre)}</span><span class="ct-desc">${esc(description)}</span>${meta ? `<span class="ct-meta">${meta}</span>` : ''}</span>
+      <span class="ct-texte"><span class="ct-titre">${esc(titre)}</span><span class="ct-desc">${esc(description)}</span>${meta ? `<span class="ct-meta">${meta}</span>` : ''}</span>
       <span class="btn primaire">Commencer</span>
     </a>`;
   }
@@ -291,12 +291,15 @@
           ${atout('vert', 'verifier', 'Vous vérifiez', 'Des questions pour savoir où vous en êtes, avec un petit rappel à chaque erreur.')}
         </ul>
         <section class="garde-parcours" aria-labelledby="garde-titre">
-          <h2 id="garde-titre">${['Zéro','Une','Deux','Trois','Quatre','Cinq'][parties.length + (nq ? 1 : 0)] || parties.length + (nq ? 1 : 0)} rubriques, dans cet ordre</h2>
+          <h2 id="garde-titre">${['Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'][parties.length - 1] || parties.length} rubriques, dans cet ordre</h2>
           <div class="grandes-rubriques">
             ${parties.map((pa, i) => cartePartie(pa, i + 1)).join('')}
-            ${nq ? carteTest('#tester', E.titre, E.description, `${pluriel(nq, 'question')} sur ${pluriel(Object.keys(b).length, 'notion')}`, '', parties.length + 1) : ''}
           </div>
         </section>
+        ${nq ? `<section class="garde-parcours garde-test" aria-labelledby="garde-test">
+          <h2 id="garde-test">Et à tout moment, entraînez-vous</h2>
+          ${carteTest('#tester', E.titre, E.description, `${pluriel(nq, 'question')} sur ${pluriel(Object.keys(b).length, 'notion')}`, '')}
+        </section>` : ''}
       </main>`;
   }
 
@@ -325,7 +328,7 @@
           <h1>${esc(pa.titre)}</h1>
           ${pa.description ? `<p class="lead">${esc(pa.description)}</p>` : ''}
         </header>
-        ${pa.avant ? `<section class="chapitre glass avant" data-teinte="orange"><header class="chap-tete"><div><h3>${esc(pa.avantTitre || 'Avant de commencer')}</h3></div></header>
+        ${pa.avant ? `<section class="chapitre glass avant" data-teinte="${esc((S.chapitres.find(ch => ch.partie === pa.id) || {}).couleur || 'bleu')}"><header class="chap-tete"><div><h3>${esc(pa.avantTitre || 'Avant de commencer')}</h3></div></header>
           <ul>${pa.avant.map(a => notions.some(n => n.id === a.id && n.dispo) ? `<li><a href="#${a.id}">${esc(a.texte)}</a></li>` : `<li>${esc(a.texte)}</li>`).join('')}</ul></section>` : ''}
         <div class="chapitres">
           ${S.chapitres.map((ch, i) => ({ ch, i })).filter(({ ch }) => (ch.partie || parties[0].id) === pa.id).map(({ ch, i }) => `

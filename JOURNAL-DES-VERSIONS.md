@@ -8,6 +8,13 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.43 alpha · 14 décembre 2026
+
+- Nouvelle notion « Qu'est-ce qu'un modèle ? », qui ouvre la rubrique « Modéliser les données » : données = modèle + erreur, erreur totale (somme des carrés), modèle nul. Activité où l'on cherche la prédiction unique qui se trompe le moins, avec la courbe de l'erreur totale, dont le fond est la moyenne. Lien avec la variance, vocabulaire des logiciels (résidu, modèle nul, `lm(note ~ 1)`), quatre questions d'entraînement.
+- Correction (retour de l'auteur) : dans les activités où l'on déplace une droite, ses bouts étaient ramenés au bord du graphique, si bien qu'elle ne passait plus par les poignées et que les erreurs semblaient la traverser. La droite s'arrête maintenant au bord du graphique en gardant sa pente (« Une droite qui prédit », « Mesurer l'erreur », « Coder un groupe en 0 et 1 », « Poser la droite d'une règle »).
+- Accueil : quatre rubriques numérotées, et l'entraînement à part, sous « Et à tout moment, entraînez-vous ».
+- Rappel « Ce qu'il faut avoir compris avant » aussi en tête de « Modéliser les données ».
+
 ## 0.42 alpha · 14 décembre 2026
 
 Nouveau fil rouge après les notions de base, pour qu'aucune notion ne s'appuie sur une notion placée plus loin.

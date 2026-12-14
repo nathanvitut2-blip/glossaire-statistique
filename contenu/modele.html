@@ -1,0 +1,80 @@
+<!--
+  Notion « Qu'est-ce qu'un modèle ? » (première notion de la rubrique « Modéliser les données »)
+  Choix de fond :
+    - aucune inférence ici : on reste dans l'échantillon. Un modèle est une règle qui donne une prédiction pour
+      chaque personne ; données = modèle + erreur ; l'erreur totale est la somme des carrés des erreurs ;
+    - le modèle le plus simple prédit la même valeur pour tous. Le modèle nul prédit la VD par sa propre moyenne,
+      sans regarder aucune autre variable (point précisé à l'auteur le 2026-12-14) ;
+    - « modele » (src/widgets/modele.js) : les 30 notes de « Une droite qui prédit » (W.droiteDonnees), sans les
+      heures de sommeil. Moyenne 9,73 ; erreur totale 339,4 à 9,7 ; médiane 10, erreur totale 341,5 ; 15 → 1 171,5.
+      339,4 / 30 = 11,3, la variance des notes (division par n, comme dans « Variance et écart-type ») ;
+    - vocabulaire relié aux logiciels (demande de l'auteur) : résidu, valeur prédite (fitted value), modèle nul
+      (intercept-only model), lm(note ~ 1) dans R. Libellés de jamovi en français à vérifier avant d'en citer.
+    - « Donnée, prédiction ou erreur ? » est un « classer ».
+  Les questions d'entraînement sont dans contenu/quiz/modele.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>En psychologie, on cherche souvent à prédire une variable, comme la note d'un étudiant à l'examen ou le temps de réaction d'un participant. Personne ne la prédit parfaitement. Un <strong>modèle</strong> est une règle qui donne, pour chaque personne, une valeur prédite. Il simplifie volontairement la réalité, en gardant l'essentiel et en laissant le reste de côté.</p>
+
+  <div class="carte-def" data-couleur="moyenne">
+    <h3>Données = modèle + erreur</h3>
+    <p>Chaque valeur observée se coupe en deux morceaux. Il y a ce que le modèle prédit, et l'écart qui reste, appelé l'<strong>erreur</strong>. L'erreur vaut donc la valeur observée moins la valeur prédite.</p>
+    <p class="exemple">Léa a eu 12 à l'examen. Si le modèle lui prédit 10, son erreur vaut +2, et 12 = 10 + 2. Pour Tom, qui a eu 7, l'erreur vaut −3.</p>
+  </div>
+
+  <p>Une erreur peut être positive ou négative. Pour juger un modèle sur tout un groupe, on élève chaque erreur au carré, puis on additionne. On obtient l'<strong>erreur totale</strong>, ou somme des carrés. Les carrés empêchent les erreurs positives et négatives de s'annuler, et ils pèsent plus lourd quand une erreur est grande.</p>
+
+  <p>Commençons par le modèle le plus simple possible. On ne sait rien des étudiants, ni leurs heures de sommeil, ni leurs révisions. On prédit donc <strong>la même note pour tous</strong>. Mais laquelle&nbsp;? Voici les notes de 30 étudiants. Attrapez le point violet, déplacez la ligne, et cherchez la note prédite qui se trompe le moins.</p>
+  <div data-widget="modele" data-config='{"id": "modele-nul"}'></div>
+
+  <p>La meilleure valeur est la <strong>moyenne</strong> des notes, 9,7. Ce n'est pas un hasard. Quand l'erreur se mesure par la somme des carrés, la moyenne est toujours la valeur unique qui se trompe le moins. La médiane, elle, fait un peu moins bien ici (341,5 contre 339,4).</p>
+  <p>Divisez l'erreur totale de ce modèle par le nombre d'étudiants&nbsp;: 339,4 / 30 = 11,3. C'est exactement la variance des notes, vue dans « Variance et écart-type ». La variance est donc l'erreur moyenne du modèle le plus simple.</p>
+
+  <div class="carte-def" data-couleur="mode">
+    <h3>Le modèle nul</h3>
+    <p>Le modèle qui prédit la moyenne pour tout le monde s'appelle le <strong>modèle nul</strong>. Il prédit la variable dépendante par sa propre moyenne, sans regarder aucune autre variable. Il sert de point de départ. Un modèle plus riche, qui tient compte par exemple des heures de sommeil, devra se tromper moins que lui pour être utile.</p>
+    <p class="exemple">Pour les 30 notes, le modèle nul s'écrit note = 9,7 + erreur. Son erreur totale, 339,4, est la référence à battre.</p>
+  </div>
+
+  <div class="carte-def" data-couleur="mediane">
+    <h3>Les mêmes idées, avec d'autres mots</h3>
+    <ul>
+      <li>Dans les logiciels et les articles, l'erreur d'une personne s'appelle souvent un <strong>résidu</strong> (en anglais, <em>residual</em>), et la valeur prédite une <em>fitted value</em>.</li>
+      <li>L'erreur totale apparaît dans les tableaux de résultats sous le nom de somme des carrés, sur la ligne des résidus.</li>
+      <li>Le modèle nul est aussi appelé modèle vide (en anglais, <em>null model</em> ou <em>intercept-only model</em>). Dans R, il s'écrit <code>lm(note ~ 1)</code>, et son seul coefficient est la moyenne.</li>
+      <li>Le statisticien George Box a résumé l'idée en une phrase restée célèbre&nbsp;: tous les modèles sont faux, mais certains sont utiles.</li>
+    </ul>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Donnée, prédiction ou erreur ?">
+      <p>Dans une étude sur le temps de réaction, le modèle prédit 520&nbsp;ms pour chaque participant. Inès a mis 560&nbsp;ms, et Hugo 490&nbsp;ms. Pour chaque nombre, dites ce qu'il représente.</p>
+      <div data-widget="classer" data-config='{"id": "modele-dpe", "libelle": "Nombre", "categories": ["Une donnée", "Une prédiction", "Une erreur"], "consigne": "Que représente ce nombre ?", "fin": {"parfait": "Parfait. Vous savez couper une donnée en prédiction et erreur.", "bien": "Très bien. Relisez les explications des nombres ratés.", "revoir": "Relisez la carte « Données = modèle + erreur », puis retentez votre chance."}}'>
+        <p class="item" data-cat="0" data-expl="C’est le temps mesuré pour Inès, une donnée.">560&nbsp;ms, le temps d’Inès</p>
+        <p class="item" data-cat="1" data-expl="Le modèle donne la même valeur à tout le monde. 520&nbsp;ms est sa prédiction pour Inès comme pour Hugo.">520&nbsp;ms, la valeur que le modèle donne à Hugo</p>
+        <p class="item" data-cat="2" data-expl="560 − 520 = +40. Inès a été plus lente que prévu, son erreur est positive.">+40&nbsp;ms pour Inès</p>
+        <p class="item" data-cat="2" data-expl="490 − 520 = −30. Hugo a été plus rapide que prévu, son erreur est négative.">−30&nbsp;ms pour Hugo</p>
+        <p class="item" data-cat="0" data-expl="C’est le temps mesuré pour Hugo, une donnée.">490&nbsp;ms, le temps de Hugo</p>
+        <p class="item" data-cat="1" data-expl="C’est la moyenne de tous les participants, donc la prédiction du modèle nul pour chacun.">La moyenne de tous les participants, si le modèle est le modèle nul</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Pour prévoir la température de demain sans aucun bulletin météo, la meilleure réponse unique est la moyenne des jours de ce mois-ci. Vous vous tromperez presque chaque jour, de quelques degrés au-dessus ou au-dessous. Mais en moyenne, aucune autre valeur fixe ne fera mieux.</p>
+  <p>Si vous apprenez qu'un orage arrive, vous ajustez votre prévision. C'est l'idée de toute la suite. On ajoute de l'information au modèle, et l'on regarde de combien l'erreur baisse.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Un <strong>modèle</strong> est une règle qui donne une valeur prédite pour chaque personne. Il simplifie la réalité.</li>
+    <li>Données = modèle + erreur. L'<strong>erreur</strong> (ou résidu) est la valeur observée moins la valeur prédite.</li>
+    <li>L'<strong>erreur totale</strong> est la somme des erreurs au carré. Plus elle est petite, mieux le modèle prédit.</li>
+    <li>Quand on prédit la même valeur pour tous, la moyenne est la valeur qui rend l'erreur totale la plus petite. Ce modèle s'appelle le <strong>modèle nul</strong>.</li>
+    <li>L'erreur totale du modèle nul, divisée par le nombre de personnes, est la variance.</li>
+  </ul>
+</section>

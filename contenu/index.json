@@ -686,7 +686,7 @@
       "erreur de prédiction",
       "erreurs de prédiction"
     ],
-    "notion": "test-deux-modeles",
+    "notion": "modele",
     "def": "L'écart entre la valeur réelle d'un individu et la valeur que le modèle prédit pour lui. L'erreur totale additionne les carrés de ces écarts.",
     "en": "prediction error"
   },
@@ -696,7 +696,7 @@
       "modèle statistique",
       "modèles statistiques"
     ],
-    "notion": "test-deux-modeles",
+    "notion": "modele",
     "def": "Une façon de prédire chaque valeur, par exemple la moyenne de tous ou la moyenne du groupe. Un bon modèle laisse peu d'erreur.",
     "en": "statistical model"
   },
@@ -831,5 +831,25 @@
     "notion": "ecrire-modeles",
     "def": "Deux modèles dont l'un est un cas particulier de l'autre. On obtient le modèle compact en fixant un ou plusieurs paramètres du modèle augmenté.",
     "en": "nested models"
+  },
+  {
+    "terme": "modèle nul",
+    "formes": [
+      "modèle nul",
+      "modèles nuls"
+    ],
+    "notion": "modele",
+    "def": "Le modèle qui prédit la même valeur pour tous, la moyenne de la variable, sans tenir compte d'aucune autre variable.",
+    "en": "null model, intercept-only model"
+  },
+  {
+    "terme": "résidu",
+    "formes": [
+      "résidu",
+      "résidus"
+    ],
+    "notion": "modele",
+    "def": "Le nom que donnent les logiciels à l'erreur d'une personne, sa valeur observée moins sa valeur prédite.",
+    "en": "residual"
   }
 ]
