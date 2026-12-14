@@ -8,6 +8,14 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.41 alpha · 14 décembre 2026
+
+La rubrique « Inférence » est coupée en deux.
+
+- « Comprendre l'inférence » garde les huit notions existantes (pourquoi l'inférence, test, régression, tests = régressions).
+- « Comparer des modèles » devient une rubrique à part, avec un rappel « Ce qu'il faut avoir compris avant » en tête. Ses notions arrivent une à une.
+- L'accueil passe à quatre rubriques numérotées.
+
 ## 0.40.2 alpha · 14 décembre 2026
 
 Retour de l'auteur : dans les activités sur les captures de jamovi, les deux sorties étaient petites dans un grand encadré presque vide.

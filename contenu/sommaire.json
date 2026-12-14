@@ -25,7 +25,7 @@
     ],
     "formulaire": ""
   },
-  "version": "0.40.2 alpha",
+  "version": "0.41 alpha",
   "entrainement": {
     "titre": "Testez vos connaissances",
     "court": "S'entraîner",
@@ -512,9 +512,9 @@
     {
       "id": "comparer-modeles",
       "couleur": "orange",
-      "partie": "inference",
+      "partie": "modeles",
       "titre": "Comparer des modèles",
-      "description": "Le cadre général, puis la taille de l'effet et les conditions du modèle.",
+      "description": "Le cadre général (compact contre augmenté, PRE et F), puis la taille de l'effet et les conditions du modèle.",
       "notions": [
         {
           "id": "comparer-deux",
@@ -567,8 +567,36 @@
     },
     {
       "id": "inference",
-      "titre": "L'inférence statistique",
-      "description": "De l'échantillon à la population : à quoi sert l'inférence, et comment les tests reposent sur des modèles. Les notions arrivent une à une."
+      "titre": "Comprendre l'inférence",
+      "description": "À quoi sert l'inférence, ce que fait un test, et pourquoi le t de Student ou l'ANOVA sont des régressions, jusque dans la sortie de jamovi."
+    },
+    {
+      "id": "modeles",
+      "titre": "Comparer des modèles",
+      "description": "La démarche pour décider si un modèle plus riche vaut la peine : modèle compact contre augmenté, réduction de l'erreur, taille de l'effet et conditions.",
+      "avantTitre": "Ce qu'il faut avoir compris avant",
+      "avant": [
+        {
+          "id": "test-deux-modeles",
+          "texte": "Un test compare deux modèles : l'un suppose qu'il n'y a pas d'effet, l'autre en prévoit un."
+        },
+        {
+          "id": "regression-droite",
+          "texte": "Une droite peut servir de modèle : elle prédit une valeur à partir d'une autre."
+        },
+        {
+          "id": "regression-erreur",
+          "texte": "Données = modèle + erreur, et l'erreur se mesure en additionnant des écarts au carré."
+        },
+        {
+          "id": "coder-groupe",
+          "texte": "Un groupe se code en 0 et 1, et la pente de la droite devient l'écart entre les moyennes."
+        },
+        {
+          "id": "memes-chiffres",
+          "texte": "Le t de Student, l'ANOVA et la régression donnent les mêmes chiffres."
+        }
+      ]
     }
   ]
 }

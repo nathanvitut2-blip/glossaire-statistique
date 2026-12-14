@@ -4865,3 +4865,8 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.01em; }
 .garde-parcours { display: flex; flex-direction: column; gap: 16px; }
 .garde-parcours h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); padding: 0 4px; }
 .ct-etape { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cc-texte, var(--cc)); }
+
+/* Rappel en tête de la rubrique « Comparer des modèles » */
+.chapitre.avant { margin-bottom: 1rem; }
+.chapitre.avant ul { margin: 0.5rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; }
+.chapitre.avant a { color: inherit; text-decoration-color: var(--cc, currentColor); }
