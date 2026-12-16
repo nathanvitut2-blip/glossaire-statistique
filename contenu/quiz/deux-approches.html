@@ -1,0 +1,60 @@
+<!-- Questions d'entraînement de la notion « Deux façons de raisonner » (deux-approches). Même format que les autres fichiers de quiz. -->
+<div class="question">
+  <p class="enonce">Dans l'approche fréquentiste, que veut dire « la probabilité d'obtenir face est de 50 % » pour une pièce ?</p>
+  <ol class="choix">
+    <li data-correct>Sur un très grand nombre de lancers, la moitié environ tombent sur face</li>
+    <li>On est confiant à moitié que le prochain lancer donnera face</li>
+    <li>Sur deux lancers, exactement un tombera sur face</li>
+    <li>La pièce a une chance sur deux d'être truquée</li>
+  </ol>
+  <p class="explication">En fréquentiste, une probabilité est une fréquence sur un très grand nombre de répétitions. Sur deux lancers seulement, on peut très bien obtenir deux fois face.</p>
+  <div class="rappel">
+    <p>Fréquentiste : une probabilité est la part des fois où un résultat arrive, si l'on refait l'expérience un très grand nombre de fois.</p>
+    <p class="exemple">« 70 % de risque de pluie » veut dire qu'il a plu 7 fois sur 10 lors des jours qui ressemblaient à demain.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Un article sur le lien entre le stress et le sommeil écrit : « Il y a 95 % de chances que la pente soit comprise entre −0,8 et −0,2. » De quelle approche vient cette phrase ?</p>
+  <ol class="choix">
+    <li data-correct>De l'approche bayésienne</li>
+    <li>De l'approche fréquentiste</li>
+    <li>Des deux à la fois</li>
+    <li>D'aucune, c'est une erreur dans les deux cas</li>
+  </ol>
+  <p class="explication">La phrase donne une probabilité au paramètre lui-même. Cela n'a de sens qu'en bayésien, avec un intervalle de crédibilité. Un intervalle de confiance fréquentiste ne se lit pas ainsi, parce que son 95 % parle de la méthode.</p>
+  <div class="rappel">
+    <p>Seule l'approche bayésienne donne une probabilité au paramètre.</p>
+    <p class="exemple">« Vu les données, la probabilité que la pente soit positive est de 97 % » est une phrase bayésienne.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une étude sur la mémoire obtient p = 0,03. Un étudiant conclut : « Il y a 3 % de chances que l'hypothèse nulle soit vraie. » Pourquoi est-ce faux ?</p>
+  <ol class="choix">
+    <li data-correct>La p-valeur suppose H₀ vraie, elle ne donne pas la probabilité de H₀</li>
+    <li>Il aurait fallu dire 97 % de chances que H₀ soit vraie</li>
+    <li>Une p-valeur de 0,03 n'est pas significative</li>
+    <li>La p-valeur donne la probabilité que H₁ soit fausse</li>
+  </ol>
+  <p class="explication">La p-valeur se calcule en supposant H₀ vraie. Elle dit à quelle fréquence on obtiendrait un résultat au moins aussi extrême dans ce cas. La probabilité que H₀ soit vraie est une question bayésienne, à laquelle une p-valeur ne répond pas.</p>
+  <div class="rappel">
+    <p>« Quelle est la probabilité que H₀ soit vraie ? » est une question bayésienne.</p>
+    <p class="exemple">Avec p = 0,03, un écart au moins aussi grand apparaîtrait environ 3 fois sur 100 si H₀ était vraie.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Dans une analyse bayésienne, comment s'appelle l'idée de départ sur le paramètre, avant de voir les données ?</p>
+  <ol class="choix">
+    <li data-correct>La distribution a priori</li>
+    <li>La distribution a posteriori</li>
+    <li>L'hypothèse nulle</li>
+    <li>Le facteur de Bayes</li>
+  </ol>
+  <p class="explication">On part d'une distribution a priori, que les données mettent à jour. Le résultat est la distribution a posteriori.</p>
+  <div class="rappel">
+    <p>A priori + données → a posteriori.</p>
+    <p class="exemple">Un médecin a une idée de départ sur la maladie d'un patient, puis le résultat d'un test la renforce ou l'affaiblit.</p>
+  </div>
+</div>

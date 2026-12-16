@@ -881,5 +881,90 @@
     "notion": "parametres-estimations",
     "def": "La règle de calcul qui donne une estimation, par exemple « prendre la moyenne de l'échantillon ».",
     "en": "estimator"
+  },
+  {
+    "terme": "approche fréquentiste",
+    "formes": [
+      "approche fréquentiste",
+      "fréquentiste",
+      "fréquentistes"
+    ],
+    "notion": "deux-approches",
+    "def": "La façon de raisonner où une probabilité est une fréquence sur un très grand nombre de répétitions. Le paramètre est fixe et n'a pas de probabilité.",
+    "en": "frequentist approach"
+  },
+  {
+    "terme": "approche bayésienne",
+    "formes": [
+      "approche bayésienne",
+      "bayésienne",
+      "bayésien",
+      "bayésiens",
+      "bayésiennes"
+    ],
+    "notion": "deux-approches",
+    "def": "La façon de raisonner où une probabilité est un degré de confiance. On met à jour une idée de départ sur le paramètre avec les données.",
+    "en": "Bayesian approach"
+  },
+  {
+    "terme": "distribution a priori",
+    "formes": [
+      "distribution a priori",
+      "distributions a priori"
+    ],
+    "notion": "deux-approches",
+    "def": "En bayésien, l'idée de départ sur le paramètre, avant de voir les données.",
+    "en": "prior distribution"
+  },
+  {
+    "terme": "distribution a posteriori",
+    "formes": [
+      "distribution a posteriori",
+      "distributions a posteriori"
+    ],
+    "notion": "deux-approches",
+    "def": "En bayésien, l'idée sur le paramètre une fois mise à jour par les données.",
+    "en": "posterior distribution"
+  },
+  {
+    "terme": "intervalle de crédibilité",
+    "formes": [
+      "intervalle de crédibilité",
+      "intervalles de crédibilité"
+    ],
+    "notion": "deux-approches",
+    "def": "En bayésien, un intervalle où le paramètre a une probabilité donnée de se trouver, compte tenu de l'a priori.",
+    "en": "credible interval"
+  },
+  {
+    "terme": "facteur de Bayes",
+    "formes": [
+      "facteur de Bayes",
+      "facteurs de Bayes"
+    ],
+    "notion": "deux-approches",
+    "def": "Le rapport entre la probabilité des données sous deux hypothèses. Un facteur de 6 veut dire des données six fois plus probables sous l'une que sous l'autre.",
+    "en": "Bayes factor"
+  },
+  {
+    "terme": "hybride de Fisher et Neyman-Pearson",
+    "formes": [
+      "hybride imparfait",
+      "hybride de Fisher et Neyman-Pearson"
+    ],
+    "notion": "lire-p-valeur",
+    "def": "Le mélange pratiqué dans la plupart des articles. On rapporte la p-valeur exacte, comme Fisher, et on la compare à α, comme Neyman et Pearson.",
+    "en": "Fisher–Neyman-Pearson hybrid (NHST)"
+  },
+  {
+    "terme": "compatibilité avec H₀",
+    "formes": [
+      "compatibilité avec H₀",
+      "compatibles avec H₀",
+      "compatible avec H₀"
+    ],
+    "notion": "lire-p-valeur",
+    "def": "La lecture de Fisher : plus la p-valeur est petite, moins les données s'accordent avec l'hypothèse nulle.",
+    "en": "compatibility with the null hypothesis"
   }
 ]

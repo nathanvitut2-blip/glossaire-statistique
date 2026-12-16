@@ -328,8 +328,7 @@
           <h1>${esc(pa.titre)}</h1>
           ${pa.description ? `<p class="lead">${esc(pa.description)}</p>` : ''}
         </header>
-        ${pa.avant ? `<section class="chapitre glass avant" data-teinte="${esc((S.chapitres.find(ch => ch.partie === pa.id) || {}).couleur || 'bleu')}"><header class="chap-tete"><div><h3>${esc(pa.avantTitre || 'Avant de commencer')}</h3></div></header>
-          <ul>${pa.avant.map(a => notions.some(n => n.id === a.id && n.dispo) ? `<li><a href="#${a.id}">${esc(a.texte)}</a></li>` : `<li>${esc(a.texte)}</li>`).join('')}</ul></section>` : ''}
+        ${encadreAvant(pa.avant, (S.chapitres.find(ch => ch.partie === pa.id) || {}).couleur, pa.avantTitre)}
         <div class="chapitres">
           ${S.chapitres.map((ch, i) => ({ ch, i })).filter(({ ch }) => (ch.partie || parties[0].id) === pa.id).map(({ ch, i }) => `
             <section class="chapitre glass" data-teinte="${esc(ch.couleur || 'bleu')}" aria-labelledby="chap-${i + 1}">
@@ -361,6 +360,10 @@
   }
 
   // choixGaleries : l'activité affichée dans chaque galerie, gardée dans l'historique (bouton Retour).
+  // Rappel « Ce qu'il faut avoir compris avant » d'une rubrique ou d'une notion (champ « avant » de sommaire.json)
+  const encadreAvant = (avant, teinte, titre) => avant ? `<section class="chapitre glass avant" data-teinte="${esc(teinte || 'bleu')}"><header class="chap-tete"><div><h3>${esc(titre || "Ce qu'il faut avoir compris avant")}</h3></div></header>
+          <ul>${avant.map(a => notions.some(n => n.id === a.id && n.dispo) ? `<li><a href="#${a.id}">${esc(a.texte)}</a></li>` : `<li>${esc(a.texte)}</li>`).join('')}</ul></section>` : '';
+
   function vueNotion(n, choixGaleries) {
     const source = document.createElement('div');
     source.innerHTML = C[n.id];
@@ -392,6 +395,7 @@
               <h1>${esc(n.titre)}</h1>
               <p class="lead">${esc(n.resume)}</p>
             </header>
+            ${encadreAvant(n.avant, n.teinte)}
             <div class="sections"></div>
             ${nq ? carteTest('#tester/' + n.id, 'Testez-vous sur cette notion', `${pluriel(nq, 'question')}, et un petit rappel avec un exemple de la vie de tous les jours à chaque erreur.`, metaTest(n), 'vers-test') : ''}
             <nav class="suite" aria-label="Notions voisines">

@@ -1,0 +1,60 @@
+<!-- Questions d'entraînement de la notion « Lire une p-valeur » (lire-p-valeur). Même format que les autres fichiers de quiz. -->
+<div class="question">
+  <p class="enonce">Une équipe compare deux méthodes de révision et fixe α = 5 % avant l'étude. Elle obtient p = 0,051. Que conclut-elle en suivant Neyman et Pearson ?</p>
+  <ol class="choix">
+    <li data-correct>Elle ne rejette pas H₀</li>
+    <li>Elle rejette H₀, car 0,051 est très proche de 0,05</li>
+    <li>Le résultat est « marginalement significatif »</li>
+    <li>Elle passe α à 10 % pour pouvoir conclure</li>
+  </ol>
+  <p class="explication">Pour Neyman et Pearson, seule compte la comparaison avec α. 0,051 est au-dessus de 0,05, donc on ne rejette pas H₀. Parler de résultat « marginalement significatif » ou changer α après coup fait perdre la garantie sur les erreurs.</p>
+  <div class="rappel">
+    <p>Neyman et Pearson : α est fixé d'avance, et seule compte la question « p est-il sous α ? ».</p>
+    <p class="exemple">Avec α = 5 %, p = 0,048 fait rejeter H₀ et p = 0,052 non, même si les deux valeurs sont proches.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Deux études sur l'attention obtiennent p = 0,002 et p = 0,04. Comment Fisher les aurait-il lues ?</p>
+  <ol class="choix">
+    <li data-correct>Les données de la première sont moins compatibles avec H₀ que celles de la seconde</li>
+    <li>Les deux résultats se valent, puisqu'ils sont tous deux sous 0,05</li>
+    <li>L'effet de la première étude est vingt fois plus grand</li>
+    <li>H₀ a 0,2 % de chances d'être vraie dans la première étude</li>
+  </ol>
+  <p class="explication">Pour Fisher, la p-valeur est une mesure graduée de la compatibilité des données avec H₀. Plus elle est petite, moins les données sont compatibles. Elle ne mesure ni la taille de l'effet, ni la probabilité que H₀ soit vraie.</p>
+  <div class="rappel">
+    <p>Fisher lit la p-valeur comme une mesure graduée, de 1 (parfaitement compatible avec H₀) à presque 0.</p>
+    <p class="exemple">p = 0,003 est un signal plus fort contre H₀ que p = 0,04.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une chercheuse obtient p = 0,07 dans une étude sur l'estime de soi. Avant l'étude, elle avait fixé α = 5 %. Elle décide alors de prendre α = 10 %. Pourquoi est-ce un problème ?</p>
+  <ol class="choix">
+    <li data-correct>Choisir α après avoir vu p fait perdre la garantie sur le taux d'erreurs</li>
+    <li>α ne peut jamais valoir 10 %</li>
+    <li>Une p-valeur de 0,07 est toujours significative</li>
+    <li>Ce n'est pas un problème, α peut changer à tout moment</li>
+  </ol>
+  <p class="explication">La règle de Neyman et Pearson ne garantit son taux d'erreur que si α est fixé avant de voir les données. Si l'on choisit α en fonction de p, on peut toujours conclure, et la règle ne protège plus de rien.</p>
+  <div class="rappel">
+    <p>α se fixe avant l'étude, en même temps que la puissance et le nombre de participants.</p>
+    <p class="exemple">Un détecteur de fumée a un seuil réglé une fois pour toutes, pas ajusté après chaque alarme.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une très grande étude sur 20 000 personnes trouve p &lt; 0,001 pour le lien entre café et mémoire. Que peut-on en déduire ?</p>
+  <ol class="choix">
+    <li data-correct>Les données sont très peu compatibles avec l'absence de lien, mais le lien peut être minuscule</li>
+    <li>Le lien entre café et mémoire est forcément fort</li>
+    <li>Il y a moins de 0,1 % de chances que l'absence de lien soit vraie</li>
+    <li>Le café améliore la mémoire de tout le monde</li>
+  </ol>
+  <p class="explication">Une p-valeur ne mesure ni la taille d'un effet ni son importance. Avec 20 000 personnes, un lien minuscule suffit à donner une très petite p-valeur. Elle ne donne pas non plus la probabilité que H₀ soit vraie.</p>
+  <div class="rappel">
+    <p>Une p-valeur ne mesure ni la taille de l'effet, ni son importance (ASA, 2016).</p>
+    <p class="exemple">Avec beaucoup de participants, un écart sans intérêt pratique peut donner p &lt; 0,001.</p>
+  </div>
+</div>

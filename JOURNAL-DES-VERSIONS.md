@@ -8,6 +8,16 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.46 alpha · 16 décembre 2026
+
+- Nouvelle notion « Lire une p-valeur » : la lecture graduée de Fisher (compatibilité des données avec H₀), la règle de décision de Neyman et Pearson (α et puissance fixés d'avance, taux d'erreur garanti à long terme), le mélange des articles (« hybride imparfait » selon Lakens, 2021) et les six principes de l'ASA (Wasserstein et Lazar, 2016). Activité où cinq équipes obtiennent cinq p-valeurs, lues des deux façons, avec un seuil α à fixer avant et une mise en garde si on le change après coup. Tri « Fisher ou Neyman et Pearson ? » et quatre questions d'entraînement.
+- « Que fait un test ? » renvoie désormais à « Lire une p-valeur » pour les deux écoles.
+
+## 0.45 alpha · 16 décembre 2026
+
+- Rappels « Ce qu'il faut avoir compris avant » en tête de chaque notion qui s'appuie sur une autre : une à trois idées essentielles, chacune avec un lien vers la notion où elle est expliquée.
+- Nouvelle notion « Deux façons de raisonner » : les deux sens du mot probabilité (fréquence ou degré de confiance), a priori et a posteriori, intervalle de confiance et intervalle de crédibilité, facteur de Bayes. Le glossaire suit l'approche fréquentiste. Tri « Fréquentiste ou bayésien ? » et quatre questions d'entraînement.
+
 ## 0.44 alpha · 14 décembre 2026
 
 - Nouvelle notion « Paramètres et estimations », dans « De l'échantillon à la population » : le paramètre (β, fixe et inconnu) et son estimation (b, qui change d'un échantillon à l'autre), l'erreur standard, l'intervalle de confiance de la pente des 30 étudiants (0,83 à 2,12). Activité où l'on tire des échantillons de 10, 30 ou 100 étudiants et où leurs pentes s'empilent autour de la vraie pente, que l'on peut afficher ou cacher. Vocabulaire des logiciels (coefficients, colonnes Estimate et SE ou Std. Error, β standardisé des articles), tri « Paramètre ou estimation ? », quatre questions d'entraînement.

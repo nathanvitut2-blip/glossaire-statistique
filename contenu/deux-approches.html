@@ -1,0 +1,86 @@
+<!--
+  Notion « Deux façons de raisonner » (rubrique « De l'échantillon à la population », chapitre « Tester »)
+  Choix de fond (validés par l'auteur le 2026-12-14) :
+    - courte : quelques paragraphes et un tri, pas plus. L'approche bayésienne est présentée pour que les étudiants
+      la reconnaissent dans un article, pas pour qu'ils la pratiquent ;
+    - le cœur est la différence entre deux sens du mot probabilité. Fréquentiste : la fréquence d'un résultat si l'on
+      refaisait l'étude un très grand nombre de fois ; le paramètre est fixe et n'a pas de probabilité. Bayésien :
+      un degré de confiance, qui peut porter sur le paramètre lui-même ; a priori + données → a posteriori ;
+    - on prépare « Lire une p-valeur » : « la probabilité que H₀ soit vraie » est une question bayésienne, à laquelle
+      une p-valeur ne répond pas ;
+    - mêmes chiffres que « Paramètres et estimations » (pente du sommeil, b₁ = 1,48, IC 95 % de 0,83 à 2,12) ;
+    - logiciels : JASP propose les deux versions de la plupart des analyses. Libellés de jamovi non cités ;
+    - « Fréquentiste ou bayésien ? » est un « classer ».
+  Les questions d'entraînement sont dans contenu/quiz/deux-approches.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Avec les 30 étudiants de « Une droite qui prédit », la pente estimée vaut b₁ = 1,48 point par heure de sommeil. La vraie pente β₁, celle de la population, reste inconnue. Pour dire quelque chose de β₁ à partir de b₁, il faut parler de probabilités. Or le mot probabilité a deux sens en statistique, et chacun a donné une façon de raisonner.</p>
+
+  <div class="duo">
+    <div class="carte-def" data-couleur="moyenne">
+      <h3>L'approche fréquentiste</h3>
+      <p>Une probabilité est une <strong>fréquence</strong>. C'est la part des fois où un résultat se produit, si l'on refait la même expérience un très grand nombre de fois. Le paramètre β₁ est fixe. Il n'a donc pas de probabilité, il vaut ce qu'il vaut. Ce qui varie, ce sont les échantillons et leurs estimations.</p>
+      <p class="exemple">Elle demande par exemple à quelle fréquence on trouverait une pente aussi forte que 1,48 dans un échantillon de 30, si β₁ valait 0.</p>
+    </div>
+    <div class="carte-def" data-couleur="mode">
+      <h3>L'approche bayésienne</h3>
+      <p>Une probabilité est un <strong>degré de confiance</strong> dans une affirmation, compte tenu de ce que l'on sait. On peut alors donner une probabilité au paramètre lui-même. On part d'une idée de départ sur β₁, la distribution <em>a priori</em>, et les données la mettent à jour. On obtient la distribution <em>a posteriori</em>.</p>
+      <p class="exemple">Elle demande par exemple quelle est la probabilité que β₁ soit plus grand que 0, vu les données.</p>
+    </div>
+  </div>
+
+  <p>Les deux approches ne posent donc pas la même question. L'approche fréquentiste demande ce que les données auraient l'air d'être si une hypothèse sur le paramètre était vraie. L'approche bayésienne demande ce que l'on peut croire du paramètre, une fois les données vues. Elle porte le nom de Thomas Bayes, un pasteur et mathématicien anglais du XVIII<sup>e</sup> siècle.</p>
+
+  <p>Ce glossaire suit l'<strong>approche fréquentiste</strong>. C'est celle de la grande majorité des articles de psychologie, des cours de licence et des analyses par défaut de jamovi. La p-valeur, le seuil α et l'intervalle de confiance en viennent tous. Il vaut quand même la peine de connaître l'autre approche, pour deux raisons.</p>
+  <ul>
+    <li>Vous la croiserez dans des articles récents, avec ses propres mots, comme « a posteriori », « intervalle de crédibilité » ou « facteur de Bayes ».</li>
+    <li>Beaucoup d'erreurs de lecture viennent d'une question bayésienne posée à un résultat fréquentiste. « Quelle est la probabilité que H₀ soit vraie&nbsp;? » est une question bayésienne. Une p-valeur n'y répond pas.</li>
+  </ul>
+
+  <div class="carte-def" data-couleur="mediane">
+    <h3>Un intervalle, deux lectures</h3>
+    <p>Pour les 30 étudiants, l'intervalle de confiance à 95&nbsp;% de la pente va de 0,83 à 2,12. En lecture fréquentiste, le 95&nbsp;% parle de la méthode. Si l'on refaisait l'étude un très grand nombre de fois, 95&nbsp;% des intervalles calculés ainsi contiendraient β₁. Pour cet intervalle-là, β₁ y est ou n'y est pas.</p>
+    <p>L'approche bayésienne calcule un <strong>intervalle de crédibilité</strong>. Lui se lit directement comme « β₁ a 95&nbsp;% de chances d'être entre ces bornes », compte tenu de l'a priori choisi. Avec beaucoup de données et un a priori peu informatif, les deux intervalles donnent souvent des bornes proches, mais ils ne disent pas la même chose.</p>
+  </div>
+
+  <div class="carte-def" data-couleur="mediane">
+    <h3>Les mêmes idées, avec d'autres mots</h3>
+    <ul>
+      <li>En anglais, on parle de <em>frequentist</em> et de <em>Bayesian statistics</em>, de <em>prior</em> et de <em>posterior</em>, et de <em>credible interval</em> pour l'intervalle de crédibilité.</li>
+      <li>Le <strong>facteur de Bayes</strong> (<em>Bayes factor</em>, noté BF₁₀) compare deux hypothèses. Un BF₁₀ de 6 veut dire que les données sont six fois plus probables si H₁ est vraie que si H₀ l'est.</li>
+      <li>Le logiciel JASP, proche de jamovi, propose les deux versions de la plupart des analyses, l'une à côté de l'autre.</li>
+    </ul>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Fréquentiste ou bayésien ?">
+      <p>Une équipe étudie le lien entre l'anxiété et la note à un examen. Voici des phrases tirées de différents articles sur ce sujet. Pour chacune, dites de quelle approche elle vient.</p>
+      <div data-widget="classer" data-config='{"id": "deux-approches-tri", "libelle": "Phrase", "categories": ["Fréquentiste", "Bayésienne"], "consigne": "De quelle approche vient cette phrase ?", "fin": {"parfait": "Parfait. Vous reconnaissez les deux façons de raisonner.", "bien": "Très bien. Relisez les explications des phrases ratées.", "revoir": "Relisez les deux cartes « L’approche fréquentiste » et « L’approche bayésienne », puis retentez votre chance."}}'>
+        <p class="item" data-cat="0" data-expl="La p-valeur se calcule en supposant H₀ vraie et en imaginant l’étude refaite un grand nombre de fois. C’est le raisonnement fréquentiste.">« La pente est significative, p = 0,003. »</p>
+        <p class="item" data-cat="1" data-expl="Donner une probabilité au paramètre lui-même n’a de sens que dans l’approche bayésienne.">« Il y a 97 % de chances que la pente soit négative. »</p>
+        <p class="item" data-cat="1" data-expl="Partir d’une idée de départ sur le paramètre, puis la mettre à jour avec les données, c’est la démarche bayésienne.">« Nous avons choisi une distribution a priori centrée sur 0. »</p>
+        <p class="item" data-cat="0" data-expl="L’intervalle de confiance vient de l’approche fréquentiste. Son 95 % parle de la méthode, pas de cet intervalle précis.">« Intervalle de confiance à 95 % de la pente : de −2,1 à −0,4. »</p>
+        <p class="item" data-cat="1" data-expl="Le facteur de Bayes compare la probabilité des données sous deux hypothèses. C’est un outil bayésien.">« Le facteur de Bayes vaut 12 en faveur d’un lien. »</p>
+        <p class="item" data-cat="0" data-expl="Le seuil α fixé d’avance et la décision de rejeter H₀ viennent de l’approche fréquentiste.">« Avec α = 5 %, nous rejetons l’hypothèse nulle. »</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>La météo annonce 70&nbsp;% de risque de pluie demain. On peut le lire de deux façons. Sur un grand nombre de jours qui ressemblent à demain, il a plu 7 fois sur 10. C'est la lecture fréquentiste. Ou bien le prévisionniste est assez confiant qu'il pleuvra, à hauteur de 70&nbsp;%. C'est la lecture bayésienne.</p>
+  <p>Un médecin raisonne souvent à la façon bayésienne sans le dire. Avant un test, il a une idée de la probabilité qu'un patient soit malade, selon son âge et ses symptômes. Le résultat du test vient ensuite renforcer ou affaiblir cette idée.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>En <strong>fréquentiste</strong>, une probabilité est une fréquence sur un très grand nombre de répétitions. Le paramètre est fixe et n'a pas de probabilité.</li>
+    <li>En <strong>bayésien</strong>, une probabilité est un degré de confiance. On met à jour une idée de départ (a priori) avec les données, pour obtenir l'a posteriori.</li>
+    <li>La p-valeur, le seuil α et l'intervalle de confiance sont fréquentistes. L'intervalle de crédibilité et le facteur de Bayes sont bayésiens.</li>
+    <li>« Quelle est la probabilité que H₀ soit vraie ? » est une question bayésienne, et une p-valeur n'y répond pas.</li>
+    <li>Ce glossaire, comme la plupart des articles de psychologie, suit l'approche fréquentiste.</li>
+  </ul>
+</section>

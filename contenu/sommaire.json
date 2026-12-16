@@ -25,7 +25,7 @@
     ],
     "formulaire": ""
   },
-  "version": "0.44 alpha",
+  "version": "0.46 alpha",
   "entrainement": {
     "titre": "Testez vos connaissances",
     "court": "S'entraîner",
@@ -108,6 +108,12 @@
           "motsCles": [
             "statistiques descriptives",
             "pourquoi les statistiques"
+          ],
+          "avant": [
+            {
+              "id": "demarche-scientifique",
+              "texte": "Une recherche part d'une question, formule une hypothèse, puis récolte des données pour la mettre à l'épreuve."
+            }
           ]
         }
       ],
@@ -181,6 +187,12 @@
             "zéro absolu",
             "Celsius",
             "kelvin"
+          ],
+          "avant": [
+            {
+              "id": "vd-vi",
+              "texte": "La variable dépendante est ce que l'on mesure, la variable indépendante ce que l'on fait varier ou ce qui distingue les groupes."
+            }
           ]
         },
         {
@@ -193,6 +205,12 @@
             "indicatrices",
             "rang",
             "numéro"
+          ],
+          "avant": [
+            {
+              "id": "echelles",
+              "texte": "Une variable qualitative range les personnes dans des catégories, une variable quantitative les mesure avec un nombre."
+            }
           ]
         }
       ],
@@ -216,6 +234,12 @@
             "valeur typique",
             "unimodale",
             "multimodale"
+          ],
+          "avant": [
+            {
+              "id": "echelles",
+              "texte": "Une variable quantitative se mesure avec un nombre, une variable qualitative avec une catégorie."
+            }
           ]
         },
         {
@@ -238,6 +262,12 @@
             "Excel",
             "jamovi",
             "QUARTILE"
+          ],
+          "avant": [
+            {
+              "id": "moyenne-mediane-mode",
+              "texte": "La médiane coupe les valeurs rangées dans l'ordre en deux moitiés de même taille."
+            }
           ]
         },
         {
@@ -257,6 +287,16 @@
             "jamovi",
             "ECARTYPE",
             "écart type"
+          ],
+          "avant": [
+            {
+              "id": "moyenne-mediane-mode",
+              "texte": "La moyenne est la somme des valeurs divisée par leur nombre."
+            },
+            {
+              "id": "etendue-quartiles",
+              "texte": "Deux séries de même centre peuvent être plus ou moins dispersées."
+            }
           ]
         },
         {
@@ -271,6 +311,16 @@
             "assomptions",
             "QI",
             "68 %"
+          ],
+          "avant": [
+            {
+              "id": "moyenne-mediane-mode",
+              "texte": "La moyenne résume le centre d'une série."
+            },
+            {
+              "id": "variance-ecart-type",
+              "texte": "L'écart-type mesure l'écart typique des valeurs à la moyenne."
+            }
           ]
         }
       ],
@@ -293,6 +343,12 @@
             "axe",
             "légende",
             "redondance"
+          ],
+          "avant": [
+            {
+              "id": "moyenne-mediane-mode",
+              "texte": "Un indicateur comme la moyenne résume une série en un seul nombre, et laisse de côté une partie de l'information."
+            }
           ]
         },
         {
@@ -308,6 +364,12 @@
             "effectif",
             "pourcentage",
             "modalité"
+          ],
+          "avant": [
+            {
+              "id": "echelles",
+              "texte": "Une variable qualitative range les personnes dans des catégories, avec ou sans ordre."
+            }
           ]
         },
         {
@@ -324,6 +386,16 @@
             "classes",
             "corrélation",
             "valeur atypique"
+          ],
+          "avant": [
+            {
+              "id": "echelles",
+              "texte": "Une variable quantitative se mesure avec un nombre."
+            },
+            {
+              "id": "etendue-quartiles",
+              "texte": "Les quartiles coupent les valeurs rangées dans l'ordre en quatre parts de même taille."
+            }
           ]
         },
         {
@@ -339,6 +411,16 @@
             "atypique",
             "erreur de saisie",
             "chevauchement"
+          ],
+          "avant": [
+            {
+              "id": "vd-vi",
+              "texte": "La variable indépendante définit les conditions, et l'on compare la variable dépendante entre elles."
+            },
+            {
+              "id": "variance-ecart-type",
+              "texte": "L'écart-type mesure la dispersion des valeurs autour de la moyenne."
+            }
           ]
         }
       ],
@@ -363,6 +445,20 @@
             "données = modèle + erreur",
             "somme des carrés",
             "moyenne"
+          ],
+          "avant": [
+            {
+              "id": "vd-vi",
+              "texte": "La variable dépendante est celle que l'on cherche à expliquer ou à prédire."
+            },
+            {
+              "id": "moyenne-mediane-mode",
+              "texte": "La moyenne est la somme des valeurs divisée par leur nombre."
+            },
+            {
+              "id": "variance-ecart-type",
+              "texte": "La variance est la moyenne des écarts à la moyenne élevés au carré."
+            }
           ]
         },
         {
@@ -379,6 +475,16 @@
             "ordonnée à l'origine",
             "extrapolation",
             "régression linéaire"
+          ],
+          "avant": [
+            {
+              "id": "modele",
+              "texte": "Données = modèle + erreur. Le modèle nul prédit la moyenne pour tout le monde."
+            },
+            {
+              "id": "graphiques-quantitatives",
+              "texte": "Un nuage de points montre deux variables quantitatives à la fois, un point par personne."
+            }
           ]
         },
         {
@@ -395,6 +501,16 @@
             "expliquer",
             "résidu",
             "résidus"
+          ],
+          "avant": [
+            {
+              "id": "modele",
+              "texte": "L'erreur est la valeur observée moins la valeur prédite, et l'erreur totale additionne les erreurs au carré."
+            },
+            {
+              "id": "regression-droite",
+              "texte": "Une droite prédit la note à partir des heures de sommeil, avec une pente et une ordonnée à l'origine."
+            }
           ]
         },
         {
@@ -409,6 +525,16 @@
             "groupe",
             "régression",
             "t de Student"
+          ],
+          "avant": [
+            {
+              "id": "codage",
+              "texte": "Une variable qualitative peut se coder avec des nombres, par exemple 0 et 1."
+            },
+            {
+              "id": "regression-droite",
+              "texte": "La pente dit de combien la prédiction change quand la variable augmente de 1."
+            }
           ]
         }
       ]
@@ -438,6 +564,16 @@
             "IC",
             "confiance",
             "IC 95 %"
+          ],
+          "avant": [
+            {
+              "id": "population-echantillon",
+              "texte": "On étudie un échantillon pour en tirer des conclusions sur une population plus large."
+            },
+            {
+              "id": "moyenne-mediane-mode",
+              "texte": "La moyenne résume le centre d'une série."
+            }
           ]
         },
         {
@@ -452,6 +588,16 @@
             "bêta",
             "erreur standard",
             "population"
+          ],
+          "avant": [
+            {
+              "id": "inference-pourquoi",
+              "texte": "D'un échantillon à l'autre, les résultats changent par le seul hasard du tirage."
+            },
+            {
+              "id": "regression-droite",
+              "texte": "La pente d'une droite dit de combien la prédiction change quand la variable augmente de 1."
+            }
           ]
         }
       ]
@@ -473,6 +619,12 @@
             "bayésienne",
             "probabilité",
             "approche"
+          ],
+          "avant": [
+            {
+              "id": "parametres-estimations",
+              "texte": "Un paramètre de la population est fixe mais inconnu, et l'échantillon en donne une estimation."
+            }
           ]
         },
         {
@@ -498,6 +650,16 @@
             "significativité",
             "seuil de signification",
             "p-value"
+          ],
+          "avant": [
+            {
+              "id": "parametres-estimations",
+              "texte": "Une estimation change d'un échantillon à l'autre, même quand le paramètre ne bouge pas."
+            },
+            {
+              "id": "deux-approches",
+              "texte": "L'approche fréquentiste raisonne sur ce qui arriverait si l'on refaisait l'étude un très grand nombre de fois."
+            }
           ]
         },
         {
@@ -513,6 +675,12 @@
             "compatibilité",
             "décision",
             "α"
+          ],
+          "avant": [
+            {
+              "id": "inference-test",
+              "texte": "La p-valeur est la probabilité d'obtenir un écart au moins aussi grand que celui observé, si H₀ est vraie."
+            }
           ]
         },
         {
@@ -532,6 +700,16 @@
             "modèle augmenté",
             "test et modèle",
             "données = modèle + erreur"
+          ],
+          "avant": [
+            {
+              "id": "coder-groupe",
+              "texte": "Un groupe codé 0 ou 1 entre dans une droite, et sa pente est l'écart entre les deux groupes."
+            },
+            {
+              "id": "inference-test",
+              "texte": "Un test calcule une p-valeur, en supposant d'abord que H₀ est vraie."
+            }
           ]
         }
       ]
@@ -555,6 +733,16 @@
             "F",
             "degrés de liberté",
             "p-valeur"
+          ],
+          "avant": [
+            {
+              "id": "test-deux-modeles",
+              "texte": "Un test compare un modèle compact, la même prédiction pour tous, et un modèle augmenté, une prédiction par groupe."
+            },
+            {
+              "id": "coder-groupe",
+              "texte": "Coder un groupe en 0 et 1 permet de le placer dans une régression."
+            }
           ]
         },
         {
@@ -569,6 +757,16 @@
             "indicatrice",
             "régression",
             "jamovi"
+          ],
+          "avant": [
+            {
+              "id": "memes-chiffres",
+              "texte": "Le t de Student donne les mêmes chiffres que la régression avec un groupe codé 0 et 1."
+            },
+            {
+              "id": "regression-droite",
+              "texte": "Une droite peut prédire une variable quantitative à partir d'une autre."
+            }
           ]
         }
       ]
@@ -598,6 +796,16 @@
             "lm",
             "anova",
             "blocs"
+          ],
+          "avant": [
+            {
+              "id": "test-deux-modeles",
+              "texte": "Un test compare un modèle compact et un modèle augmenté."
+            },
+            {
+              "id": "parametres-estimations",
+              "texte": "β désigne un paramètre de la population, b son estimation dans l'échantillon."
+            }
           ]
         },
         {

@@ -1,0 +1,98 @@
+<!--
+  Notion « Lire une p-valeur » (rubrique « De l'échantillon à la population », chapitre « Tester », après « Que fait un test ? »)
+  Choix de fond (demande de l'auteur, 2026-12-14) :
+    - deux lectures de la même p-valeur. Fisher : mesure continue de la compatibilité des données avec H₀ (Greenland
+      et al., 2016, cités par Lakens, 2021, p. 639). Neyman et Pearson (1933) : règle de décision qui contrôle les
+      erreurs à long terme, α et puissance fixés d'avance, seule compte la comparaison p ≤ α ;
+    - le mélange pratiqué en psychologie : Lakens (2021, p. 640) parle d'un « hybride imparfait » et cite Dienes (2008)
+      pour qui la logique de Neyman-Pearson sous-tend les statistiques des revues de psychologie. Sa conclusion
+      (p. 645) : pas besoin d'alternative aux p-valeurs, mais de p-valeurs bien utilisées ;
+    - les six principes de l'ASA (Wasserstein et Lazar, 2016) résumés dans « Ce que la p-valeur ne dit pas » ;
+    - « Que fait un test ? » a déjà un tri juste/faux sur les erreurs de lecture : pas de doublon ici ;
+    - « lecture-p » (src/widgets/lecture-p.js) : cinq équipes qui refont l'étude des écrans, p = 0,003 ; 0,021 ;
+      0,048 ; 0,052 ; 0,31. Jade (0,048) et Yanis (0,052) : même lecture de Fisher, décisions opposées à α = 5 % ;
+    - « Fisher ou Neyman et Pearson ? » est un « classer ».
+  Les questions d'entraînement sont dans contenu/quiz/lire-p-valeur.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Dans « Que fait un test ? », la p-valeur était la probabilité d'obtenir un écart au moins aussi grand que celui observé, si H₀ est vraie et si les conditions du test sont respectées. Cette définition ne change pas. Mais ce que l'on <strong>fait</strong> de la p-valeur dépend de l'école que l'on suit. Deux écoles se sont opposées dans les années 1920 et 1930, et les articles d'aujourd'hui mélangent les deux.</p>
+
+  <div class="duo">
+    <div class="carte-def" data-couleur="mediane">
+      <h3>Fisher, une mesure graduée</h3>
+      <p>Pour le statisticien Ronald Fisher, la p-valeur dit à quel point les données sont <strong>compatibles avec H₀</strong>. Elle va de 1, parfaitement compatibles, à presque 0, très peu compatibles. Plus elle est petite, plus les données surprennent si H₀ est vraie. Le seuil de 0,05 n'était pour lui qu'un repère commode. Le chercheur juge la p-valeur avec ce qu'il sait du domaine, et attend que d'autres expériences confirment.</p>
+      <p class="exemple">p = 0,003 est un signal plus fort contre H₀ que p = 0,04.</p>
+    </div>
+    <div class="carte-def" data-couleur="mode">
+      <h3>Neyman et Pearson, une règle de décision</h3>
+      <p>Pour Jerzy Neyman et Egon Pearson, un test sert à <strong>décider</strong> comment agir, sans jamais savoir si H₀ est vraie. On fixe avant l'étude le seuil α, la puissance voulue et donc le nombre de participants. Ensuite, une seule question compte. La p-valeur est-elle sous α&nbsp;? La règle garantit qu'à long terme, sur un très grand nombre d'études, on ne se trompera pas trop souvent.</p>
+      <p class="exemple">Avec α = 5&nbsp;%, p = 0,003 et p = 0,04 mènent à la même décision, rejeter H₀.</p>
+    </div>
+  </div>
+
+  <p>Cinq équipes ont refait l'étude des écrans au lit, chacune avec ses propres étudiants. Chaque équipe a obtenu sa p-valeur. Fixez le seuil α, puis lisez chaque étude des deux façons.</p>
+  <div data-widget="lecture-p" data-config='{"id": "lecture-p", "etudes": [{"qui": "Nora", "p": 0.003}, {"qui": "Tom", "p": 0.021}, {"qui": "Jade", "p": 0.048}, {"qui": "Yanis", "p": 0.052}, {"qui": "Lina", "p": 0.31}]}'></div>
+
+  <p>Jade et Yanis montrent le point de friction. Pour Fisher, 0,048 et 0,052 disent presque la même chose. Pour Neyman et Pearson avec α = 5&nbsp;%, l'une rejette H₀ et l'autre non, et c'est voulu. La règle ne regarde pas la valeur exacte. En échange, elle garantit le taux d'erreur, à condition que α ait été fixé <strong>avant</strong> de voir les données.</p>
+
+  <div class="carte-def" data-couleur="moyenne">
+    <h3>Le mélange des articles</h3>
+    <p>Dans la plupart des articles de psychologie, on rapporte la p-valeur exacte, comme Fisher, et on la compare à α = 5&nbsp;%, comme Neyman et Pearson. Le chercheur Daniël Lakens parle d'un <strong>hybride imparfait</strong> des deux écoles. Le mélange devient trompeur quand on prend le meilleur des deux sans leurs règles. On parle alors d'un effet « marginalement significatif » pour p = 0,06, on change α après coup, ou l'on lit une très petite p-valeur comme la preuve d'un grand effet.</p>
+    <p class="exemple">Pour Lakens, le problème ne vient pas des p-valeurs elles-mêmes, mais de leur usage. Une p-valeur bien utilisée suppose un seuil et un nombre de participants fixés d'avance, et une conclusion à la hauteur de ce qu'elle mesure.</p>
+  </div>
+
+  <div class="carte-def" data-couleur="mediane">
+    <h3>Ce que la p-valeur ne dit pas</h3>
+    <p>En 2016, l'association américaine de statistique (ASA) a publié six principes sur les p-valeurs. En voici l'essentiel.</p>
+    <ul>
+      <li>Une p-valeur peut indiquer à quel point les données sont incompatibles avec un modèle, celui de H₀.</li>
+      <li>Elle ne donne ni la probabilité que H₀ soit vraie, ni la probabilité que le résultat soit dû au seul hasard.</li>
+      <li>Une conclusion ne devrait pas reposer seulement sur le passage d'un seuil.</li>
+      <li>Il faut tout rapporter, y compris les analyses qui n'ont rien donné.</li>
+      <li>Une p-valeur ne mesure ni la taille d'un effet, ni son importance.</li>
+      <li>Seule, une p-valeur est une mesure médiocre des preuves concernant une hypothèse.</li>
+    </ul>
+  </div>
+
+  <div class="carte-def" data-couleur="mediane">
+    <h3>Les mêmes idées, avec d'autres mots</h3>
+    <ul>
+      <li>En anglais, on parle de <em>p-value</em>, de <em>null hypothesis significance testing</em> (NHST) pour le mélange pratiqué, et de <em>compatibility</em> pour la lecture de Fisher.</li>
+      <li>Dans jamovi, la colonne des p-valeurs s'appelle <em>p</em>, et dans la sortie de <code>summary()</code> de R, <em>Pr(&gt;|t|)</em>. Une p-valeur affichée « &lt; ,001 » est simplement trop petite pour être écrite avec trois décimales.</li>
+      <li>Les étoiles que l'on voit dans certains tableaux (* pour p &lt; 0,05, ** pour p &lt; 0,01) sont un reste du mélange. Elles donnent une lecture graduée à une règle qui ne l'est pas.</li>
+    </ul>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Fisher ou Neyman et Pearson ?">
+      <p>Voici des phrases sur la façon d'utiliser une p-valeur. Pour chacune, dites de quelle école elle vient.</p>
+      <div data-widget="classer" data-config='{"id": "lire-p-tri", "libelle": "Phrase", "categories": ["Fisher", "Neyman et Pearson"], "consigne": "De quelle école vient cette phrase ?", "fin": {"parfait": "Parfait. Vous distinguez les deux lectures de la p-valeur.", "bien": "Très bien. Relisez les explications des phrases ratées.", "revoir": "Relisez les deux cartes « Fisher, une mesure graduée » et « Neyman et Pearson, une règle de décision », puis retentez votre chance."}}'>
+        <p class="item" data-cat="0" data-expl="Fisher lit la p-valeur comme une mesure graduée de la compatibilité avec H₀.">Plus la p-valeur est petite, moins les données sont compatibles avec l’hypothèse nulle.</p>
+        <p class="item" data-cat="1" data-expl="Neyman et Pearson fixent tout avant l’étude, pour que la règle de décision garde ses taux d’erreur.">Le seuil α et le nombre de participants sont fixés avant de récolter les données.</p>
+        <p class="item" data-cat="1" data-expl="Pour Neyman et Pearson, la valeur exacte de p ne compte pas. Seule compte la décision.">La seule question est de savoir si p est sous α.</p>
+        <p class="item" data-cat="0" data-expl="Une lecture graduée, sans décision tranchée, est celle de Fisher.">Avec p = 0,06, le signal contre H₀ est modeste, et d’autres études devront trancher.</p>
+        <p class="item" data-cat="1" data-expl="Le contrôle des erreurs à long terme est le but même de la démarche de Neyman et Pearson.">Sur un très grand nombre d’études où H₀ est vraie, la règle ne se trompe pas plus de 5 % des fois.</p>
+        <p class="item" data-cat="0" data-expl="Fisher voyait 0,05 comme un repère commode, à juger avec ce que l’on sait du domaine.">La p-valeur se juge avec ce que l’on sait du domaine, sans seuil unique pour toutes les études.</p>
+        <p class="item" data-cat="1" data-expl="Neyman et Pearson opposent deux hypothèses, H₀ et H₁, et prévoient la puissance du test contre H₁.">On met en balance deux hypothèses, H₀ et H₁, et l’on prévoit la puissance du test.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Un détecteur de fumée suit la logique de Neyman et Pearson. Le fabricant règle son seuil une fois pour toutes, en acceptant quelques fausses alarmes pour ne pas rater un vrai incendie. L'alarme sonne ou ne sonne pas, et l'on ne discute pas de savoir si elle a « presque » sonné.</p>
+  <p>Un pompier qui arrive sur place raisonne plutôt comme Fisher. Une légère odeur de brûlé, une fumée épaisse ou des flammes ne lui disent pas la même chose, et il ajuste son jugement à ce qu'il voit et à ce qu'il sait.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Pour <strong>Fisher</strong>, la p-valeur est une mesure graduée de la compatibilité des données avec H₀. Plus elle est petite, moins elles sont compatibles.</li>
+    <li>Pour <strong>Neyman et Pearson</strong>, le test est une règle de décision. α et le nombre de participants sont fixés d'avance, et seule compte la question « p est-il sous α ? ».</li>
+    <li>Les articles de psychologie mélangent les deux. Ce mélange reste correct si l'on fixe α avant l'étude et si l'on ne demande pas à p ce qu'elle ne mesure pas.</li>
+    <li>Une p-valeur ne donne ni la probabilité que H₀ soit vraie, ni la taille de l'effet.</li>
+    <li>Changer α après avoir vu les données, ou parler de résultat « presque significatif », fait perdre la garantie sur les erreurs.</li>
+  </ul>
+</section>
