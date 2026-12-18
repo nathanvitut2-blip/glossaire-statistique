@@ -4896,3 +4896,9 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.01em; }
 .w-pre .pre-tout { fill: var(--c-mediane); fill-opacity: 0.22; stroke: var(--c-mediane); stroke-opacity: 0.6; }
 .w-pre .pre-reste { fill: var(--c-mode); fill-opacity: 0.45; }
 .w-pre [data-verifier]:disabled { opacity: 0.5; cursor: default; }
+/* « ddl » (Paramètres et degrés de liberté) : PRE moyenne par taille d'échantillon, valeur attendue en tirets violets */
+.w-ddl .pre-compact { stroke: var(--c-mediane); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.w-ddl .ddl-col { fill: var(--c-moyenne); fill-opacity: 0.55; }
+.w-ddl .ddl-col.actif { fill-opacity: 0.9; }
+.w-ddl .ddl-attendu { stroke: var(--c-mode); stroke-width: 2.5; stroke-dasharray: 5 3; }
+.w-ddl .w-svg .ddl-val { font-weight: 700; fill: var(--fg); }

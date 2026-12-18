@@ -996,5 +996,26 @@
     "notion": "pre",
     "def": "En ANOVA, la PRE d'un facteur. La part de l'erreur que ce facteur fait disparaître, les autres restant dans le modèle.",
     "en": "partial eta squared"
+  },
+  {
+    "terme": "degrés de liberté",
+    "formes": [
+      "degrés de liberté",
+      "degré de liberté",
+      "ddl"
+    ],
+    "notion": "degres-liberte",
+    "def": "Ce qui reste des données une fois les paramètres estimés. Pour l'erreur, n − PA. Pour le gain, PA − PC.",
+    "en": "degrees of freedom (df)"
+  },
+  {
+    "terme": "variance corrigée",
+    "formes": [
+      "variance corrigée",
+      "estimateur sans biais de la variance"
+    ],
+    "notion": "degres-liberte",
+    "def": "L'erreur totale du modèle nul divisée par n − 1. Elle estime la variance de la population.",
+    "en": "sample variance (unbiased estimator)"
   }
 ]

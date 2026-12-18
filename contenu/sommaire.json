@@ -25,7 +25,7 @@
     ],
     "formulaire": ""
   },
-  "version": "0.47 alpha",
+  "version": "0.48 alpha",
   "entrainement": {
     "titre": "Testez vos connaissances",
     "court": "S'entraîner",
@@ -842,6 +842,16 @@
             "n-1",
             "PA",
             "PC"
+          ],
+          "avant": [
+            {
+              "id": "pre",
+              "texte": "La PRE est la part de l'erreur du modèle compact que le modèle augmenté fait disparaître."
+            },
+            {
+              "id": "ecrire-modeles",
+              "texte": "PA et PC comptent les paramètres estimés par le modèle augmenté et par le modèle compact."
+            }
           ]
         },
         {

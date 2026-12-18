@@ -1,0 +1,60 @@
+<!-- Questions d'entraînement de la notion « Paramètres et degrés de liberté » (degres-liberte). Même format que les autres fichiers de quiz. -->
+<div class="question">
+  <p class="enonce">Une psychologue compare le score de mémoire de trois groupes de 15 participants, chacun avec une méthode d'apprentissage. Le modèle augmenté prédit une moyenne par groupe, le modèle compact une moyenne pour tous. Quels sont les degrés de liberté du gain et de l'erreur ?</p>
+  <ol class="choix">
+    <li data-correct>2 et 42</li>
+    <li>3 et 45</li>
+    <li>1 et 44</li>
+    <li>2 et 44</li>
+  </ol>
+  <p class="explication">PA = 3 (une moyenne par groupe) et PC = 1. Le gain a PA − PC = 2 degrés de liberté, l'erreur n − PA = 45 − 3 = 42.</p>
+  <div class="rappel">
+    <p>Degrés de liberté du gain = PA − PC, de l'erreur = n − PA.</p>
+    <p class="exemple">Écran au lit, 40 étudiants, PA = 2 et PC = 1 : « ddl 1 et 38 » dans jamovi.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Un étudiant fait passer un questionnaire d'anxiété à 3 amis et trouve une droite qui retire 60 % de l'erreur pour prédire l'anxiété à partir de l'âge. Que faut-il en penser ?</p>
+  <ol class="choix">
+    <li data-correct>Avec 3 personnes, une droite retire en moyenne la moitié de l'erreur même sans aucun lien</li>
+    <li>L'âge explique sûrement 60 % de l'anxiété dans la population</li>
+    <li>Une PRE de 0,60 est toujours significative</li>
+    <li>La droite est forcément fausse, puisque la PRE dépasse 0,5</li>
+  </ol>
+  <p class="explication">Une droite estime 2 paramètres. Avec 3 personnes, il ne reste qu'un degré de liberté pour l'erreur, et sans aucun lien la PRE vaut en moyenne 1 / (n − 1) = 0,5. Un gain de 60 % ne dit presque rien ici.</p>
+  <div class="rappel">
+    <p>Sans lien, la PRE d'une droite contre le modèle nul vaut en moyenne 1 / (n − 1).</p>
+    <p class="exemple">Avec 2 étudiants, la droite passe par les deux points et la PRE vaut toujours 1.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Pourquoi jamovi divise-t-il l'erreur totale par n − 1, et non par n, pour calculer la variance d'un échantillon ?</p>
+  <ol class="choix">
+    <li data-correct>Parce que les erreurs autour de la moyenne de l'échantillon sont un peu trop petites pour estimer la variance de la population</li>
+    <li>Parce qu'il retire la plus grande valeur de l'échantillon</li>
+    <li>Parce que n − 1 donne toujours un nombre entier</li>
+    <li>Parce que la moyenne de l'échantillon est toujours fausse</li>
+  </ol>
+  <p class="explication">La moyenne de l'échantillon est la valeur qui colle le mieux à cet échantillon. Les erreurs mesurées autour d'elle sont donc un peu plus petites qu'autour de la vraie moyenne. Diviser par n − 1, les degrés de liberté du modèle nul, corrige ce défaut en moyenne.</p>
+  <div class="rappel">
+    <p>Le modèle nul emprunte 1 paramètre, la moyenne. Il reste n − 1 degrés de liberté.</p>
+    <p class="exemple">Pour 30 notes, 339,4 / 30 = 11,3 décrit l'échantillon, et 339,4 / 29 = 11,7 estime la variance de la population.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Dans une régression du bien-être sur l'âge et le revenu, chez 50 personnes, combien de degrés de liberté reste-t-il pour l'erreur ?</p>
+  <ol class="choix">
+    <li data-correct>47</li>
+    <li>48</li>
+    <li>49</li>
+    <li>50</li>
+  </ol>
+  <p class="explication">Le modèle estime 3 paramètres, l'ordonnée à l'origine et une pente par variable. 50 − 3 = 47.</p>
+  <div class="rappel">
+    <p>Degrés de liberté de l'erreur = n − PA, avec PA le nombre de paramètres estimés.</p>
+    <p class="exemple">Une droite chez 30 étudiants : 30 − 2 = 28 degrés de liberté.</p>
+  </div>
+</div>

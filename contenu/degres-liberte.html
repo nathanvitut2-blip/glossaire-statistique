@@ -1,0 +1,85 @@
+<!--
+  Notion « Paramètres et degrés de liberté » (rubrique « Comparer des modèles », après « Combien d'erreur en moins ? »)
+  Choix de fond :
+    - chaque paramètre estimé est « emprunté » aux données : il ajuste le modèle à l'échantillon. PA et PC comme dans
+      « Écrire les deux modèles ». ddl de l'erreur = n − PA, ddl du gain = PA − PC (Judd, McClelland et Ryan) ;
+    - sans aucun lien, la PRE moyenne vaut (PA − PC) / (n − PC), soit 1 / (n − 1) pour une droite contre le modèle nul ;
+      « ddl » (src/widgets/ddl.js) le montre par simulation (pointure sans lien avec la note) ;
+    - chiffres des sorties de jamovi déjà montrées : écrans ddl 1 et 38 (t : 38) ; musique 2 et 87 ; sommeil 1 et 28
+      (corrélation : 28). Libellés français de jamovi vérifiés sur les captures : « ddl », « ddl1 », « ddl2 » ;
+    - n − 1 : le modèle nul emprunte la moyenne de l'échantillon, qui colle mieux à l'échantillon que μ. Diviser
+      l'erreur totale par n − 1 corrige ce biais en moyenne. 339,4 / 30 = 11,3 ; 339,4 / 29 = 11,7. C'est la promesse
+      faite dans « Variance et écart-type » ;
+    - « Combien de degrés de liberté ? » est un « classer ».
+  Les questions d'entraînement sont dans contenu/quiz/degres-liberte.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Dans « Combien d'erreur en moins ? », la pointure, sans aucun lien avec la note, retirait quand même 2&nbsp;% de l'erreur. Ce petit gain ne vient pas de la population. Il vient de la droite, qui s'ajuste à l'échantillon. Pour juger une PRE, il faut donc savoir combien le modèle s'est servi des données.</p>
+
+  <div class="carte-def" data-couleur="moyenne">
+    <h3>Ce qu'un modèle emprunte aux données</h3>
+    <p>Chaque paramètre que l'on estime est calculé sur l'échantillon, pour que le modèle colle au mieux à ces données-là. Plus un modèle a de paramètres, plus il peut suivre les petites irrégularités de l'échantillon, même celles qui ne viennent que du hasard.</p>
+    <p class="exemple">Le modèle nul estime 1 paramètre, la moyenne. Une droite en estime 2, l'ordonnée à l'origine et la pente. Un modèle à trois groupes en estime 3, une moyenne par groupe.</p>
+  </div>
+
+  <p>Prenons le cas extrême. Avec 2 étudiants seulement, une droite passe exactement par les deux points. Son erreur vaut 0, et la PRE vaut 1, même si la variable n'a rien à voir avec la note. Tirez des étudiants dans une population où la pointure n'a aucun lien avec la note, et comparez les tailles d'échantillon.</p>
+  <div data-widget="ddl" data-config='{"id": "ddl-pointure"}'></div>
+
+  <p>Sans aucun lien, la PRE n'est jamais nulle, mais elle grossit quand il reste peu de personnes par rapport aux paramètres. Pour une droite comparée au modèle nul, elle vaut en moyenne 1 / (n − 1), soit 0,5 avec 3 personnes et 0,03 avec 30. Ce qui compte, c'est ce qui reste une fois les paramètres estimés.</p>
+
+  <div class="carte-def" data-couleur="mode">
+    <h3>Les degrés de liberté</h3>
+    <p>Les <strong>degrés de liberté de l'erreur</strong> sont le nombre de personnes moins le nombre de paramètres du modèle augmenté, n − PA. C'est ce qui reste pour juger l'erreur. Les <strong>degrés de liberté du gain</strong> sont le nombre de paramètres ajoutés, PA − PC.</p>
+    <p class="exemple">Écran au lit, 40 étudiants, PA = 2 et PC = 1. Le gain a 2 − 1 = 1 degré de liberté, l'erreur 40 − 2 = 38. C'est le « ddl 1 et 38 » de la régression dans jamovi, et le « ddl 38 » du t de Student.</p>
+  </div>
+
+  <p>Les mêmes comptes se retrouvent dans toutes les sorties vues jusqu'ici. Pour la musique et le temps de réaction, 90 participants et trois groupes donnent PA = 3 et PC = 1, donc 2 et 87 degrés de liberté. Pour le sommeil et la note, 30 étudiants et une droite donnent 1 et 28. Sans lien dans la population, la PRE moyenne vaut (PA − PC) / (n − PC). Le F de « Le F, un gain par paramètre » se sert de ces deux nombres pour juger si une PRE dépasse ce que le hasard donne.</p>
+
+  <div class="carte-def" data-couleur="mediane">
+    <h3>Pourquoi diviser par n − 1&nbsp;?</h3>
+    <p>Dans « Variance et écart-type », la variance divisait l'erreur totale du modèle nul par n. Elle décrit bien l'échantillon. Mais pour <strong>estimer</strong> la variance de la population, il y a un piège. L'erreur est mesurée autour de la moyenne de l'échantillon, et cette moyenne est justement la valeur qui colle le mieux à l'échantillon. Les erreurs sont donc un peu plus petites qu'autour de la vraie moyenne μ.</p>
+    <p>Le modèle nul a emprunté 1 paramètre, il reste n − 1 degrés de liberté. Diviser par n − 1 au lieu de n corrige ce défaut en moyenne. C'est ce que font jamovi et la fonction ECARTYPE d'Excel.</p>
+    <p class="exemple">Pour les 30 notes, 339,4 / 30 = 11,3 décrit l'échantillon, et 339,4 / 29 = 11,7 estime la variance de la population.</p>
+  </div>
+
+  <div class="carte-def" data-couleur="mediane">
+    <h3>Les mêmes idées, avec d'autres mots</h3>
+    <ul>
+      <li>Dans jamovi en français, les degrés de liberté s'appellent « ddl ». L'ANOVA les donne en deux colonnes, « ddl1 » pour le gain et « ddl2 » pour l'erreur. En anglais et dans R, on écrit <em>df</em> (<em>degrees of freedom</em>), et <code>anova(compact, augmente)</code> affiche <em>Res.Df</em>, les degrés de liberté de l'erreur de chaque modèle.</li>
+      <li>Judd, McClelland et Ryan écrivent n − PA et PA − PC, comme ici.</li>
+      <li>La variance divisée par n − 1 s'appelle variance corrigée, ou estimateur sans biais de la variance. On la note souvent s², et σ² désigne la variance de la population.</li>
+    </ul>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Combien de degrés de liberté ?">
+      <p>Pour chaque étude, comptez les paramètres du modèle augmenté, puis retirez-les du nombre de participants. Combien de degrés de liberté reste-t-il pour l’erreur&nbsp;?</p>
+      <div data-widget="classer" data-config='{"id": "ddl-tri", "libelle": "Étude", "categories": ["18", "57", "98"], "consigne": "Degrés de liberté de l’erreur ?", "fin": {"parfait": "Parfait. Vous savez compter les degrés de liberté.", "bien": "Très bien. Relisez les explications des études ratées.", "revoir": "Relisez la carte « Les degrés de liberté », puis retentez votre chance."}}'>
+        <p class="item" data-cat="0" data-expl="Une droite estime 2 paramètres. 20 − 2 = 18.">Régression de la note sur les heures de révision, chez 20 étudiants</p>
+        <p class="item" data-cat="0" data-expl="Une corrélation revient à une droite, donc 2 paramètres. 20 − 2 = 18, comme le « ddl » d’une corrélation dans jamovi.">Corrélation entre le stress et le sommeil, chez 20 personnes</p>
+        <p class="item" data-cat="1" data-expl="Trois groupes, donc trois moyennes, soit 3 paramètres. 60 − 3 = 57.">ANOVA à un facteur sur trois groupes de 20 participants</p>
+        <p class="item" data-cat="1" data-expl="Une ordonnée à l’origine et deux pentes, soit 3 paramètres. 60 − 3 = 57, comme pour trois groupes.">Régression du bien-être sur l’âge et le revenu, chez 60 personnes</p>
+        <p class="item" data-cat="2" data-expl="Deux groupes, donc 2 paramètres. 100 − 2 = 98.">t de Student sur deux groupes de 50 participants</p>
+        <p class="item" data-cat="2" data-expl="Une droite, donc 2 paramètres. 100 − 2 = 98.">Régression de la mémoire sur l’âge, chez 100 personnes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Un tailleur qui fait un costume sur mesure pour un seul client peut l'ajuster parfaitement à chaque détail de sa silhouette. Le costume tombe à merveille sur ce client, mais il n'apprend rien sur la façon d'habiller les autres. Plus il a de mesures à prendre et moins il a de clients, plus il colle à des détails qui ne se répètent pas.</p>
+  <p>En statistique, c'est pareil. Un modèle avec beaucoup de paramètres et peu de personnes colle à l'échantillon, au point de prendre le hasard pour un vrai lien. Les degrés de liberté comptent ce qui reste pour juger.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>Chaque paramètre estimé ajuste le modèle à l'échantillon. Avec assez de paramètres, un modèle colle aux données même sans aucun lien.</li>
+    <li>Degrés de liberté de l'erreur = n − PA. Degrés de liberté du gain = PA − PC.</li>
+    <li>Sans lien dans la population, la PRE vaut en moyenne (PA − PC) / (n − PC), d'autant plus que n est petit.</li>
+    <li>Les « ddl » des sorties de jamovi sont ces deux nombres, par exemple 1 et 38 pour deux groupes de 20.</li>
+    <li>Pour estimer la variance d'une population, on divise l'erreur totale du modèle nul par n − 1, ses degrés de liberté.</li>
+  </ul>
+</section>
