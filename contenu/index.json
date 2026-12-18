@@ -1017,5 +1017,36 @@
     "notion": "degres-liberte",
     "def": "L'erreur totale du modèle nul divisée par n − 1. Elle estime la variance de la population.",
     "en": "sample variance (unbiased estimator)"
+  },
+  {
+    "terme": "F",
+    "formes": [
+      "F de Fisher",
+      "statistique F",
+      "test F"
+    ],
+    "notion": "test-f",
+    "def": "Le gain par paramètre ajouté, divisé par l'erreur qui reste par degré de liberté. Il tourne autour de 1 si le paramètre ajouté ne sert à rien.",
+    "en": "F statistic"
+  },
+  {
+    "terme": "loi F",
+    "formes": [
+      "loi F",
+      "distribution F"
+    ],
+    "notion": "test-f",
+    "def": "La distribution des F que donne le hasard seul. Sa forme dépend des deux nombres de degrés de liberté.",
+    "en": "F distribution"
+  },
+  {
+    "terme": "carré moyen",
+    "formes": [
+      "carré moyen",
+      "carrés moyens"
+    ],
+    "notion": "test-f",
+    "def": "Une somme des carrés divisée par ses degrés de liberté. Le F est le rapport de deux carrés moyens.",
+    "en": "mean square"
   }
 ]

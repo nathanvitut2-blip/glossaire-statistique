@@ -1,0 +1,82 @@
+<!--
+  Notion « Le F, un gain par paramètre » (rubrique « Comparer des modèles », après « Paramètres et degrés de liberté »)
+  Choix de fond :
+    - F = [PRE / (PA − PC)] / [(1 − PRE) / (n − PA)] = [(erreur C − erreur A) / (PA − PC)] / [erreur A / (n − PA)],
+      le F* de Judd, McClelland et Ryan. Sous H₀, un paramètre inutile retire en moyenne autant d'erreur qu'un degré de
+      liberté de l'erreur, d'où un F proche de 1 ;
+    - chiffres des sorties de jamovi déjà montrées : écran au lit PRE 0,136, ddl 1 et 38, F 5,98 = 2,44², p 0,019 ;
+      sommeil 0,439, 1 et 28, F 21,9 = 4,684², p < 0,001 ; musique 0,114, 2 et 87, F 5,57, p 0,005 ; pointure 0,021,
+      1 et 28, F 0,60, p 0,44 (calculs de src/widgets/test-f.js, fonction bêta incomplète) ;
+    - même PRE et n différent : F et p changent. Pont vers « La taille de l'effet » ;
+    - vocabulaire : carré moyen (Mean Square) ; anova(compact, augmente) dans R (Res.Df, RSS, Df, Sum of Sq, F, Pr(>F)).
+      Libellés de jamovi en français vérifiés sur les captures : F, ddl1, ddl2, p. Le reste n'est cité qu'en anglais ;
+    - « Compact ou augmenté ? » est un « classer ». p des items : F(1, 18) = 3,1 → 0,095 ; F(3, 96) = 2,9 → 0,039 ;
+      F(2, 50) = 0,8 → 0,455.
+  Les questions d'entraînement sont dans contenu/quiz/test-f.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Une PRE dit combien d'erreur le modèle augmenté fait disparaître. Les degrés de liberté disent combien de paramètres il a ajoutés et combien de personnes il reste pour juger. Le <strong>F</strong> réunit les deux pour répondre à la question de départ. Le gain est-il plus grand que ce que le hasard donne&nbsp;?</p>
+
+  <div class="carte-def" data-couleur="mode">
+    <h3>Le F</h3>
+    <p>On partage le gain entre les paramètres ajoutés, et l'erreur qui reste entre ses degrés de liberté. Le F est le rapport des deux.</p>
+    <p class="exemple">F = [PRE / (PA − PC)] / [(1 − PRE) / (n − PA)]</p>
+    <p>Pour l'écran au lit, PRE = 0,136, avec 1 et 38 degrés de liberté. F = (0,136 / 1) / (0,864 / 38) = 5,98. Le paramètre ajouté retire presque six fois plus d'erreur qu'un degré de liberté de l'erreur qui reste.</p>
+  </div>
+
+  <p>Pourquoi comparer à l'erreur qui reste&nbsp;? Si le paramètre ajouté ne sert à rien dans la population, il ne retire que du hasard. Il en retire alors à peu près autant qu'un degré de liberté de l'erreur, et le F tourne autour de 1. Un F nettement au-dessus de 1 veut dire que le paramètre retire bien plus d'erreur que le hasard seul ne le ferait.</p>
+  <p>Reste à dire ce que « nettement » veut dire. Comme dans « Que fait un test ? », on regarde les F que donne le hasard seul. Leur distribution s'appelle la <strong>loi F</strong>, et sa forme dépend des deux nombres de degrés de liberté. La part des F au moins aussi grands que celui observé est la p-valeur. Choisissez une étude et regardez son F se construire.</p>
+  <div data-widget="test-f" data-config='{"id": "f-quatre"}'></div>
+
+  <p>Si p est sous le seuil α fixé d'avance, on retient le modèle augmenté. Sinon, on garde le modèle compact, ce qui ne prouve pas que le paramètre ajouté vaut 0. Toute la démarche de « Un test compare deux modèles » tient ainsi en un seul nombre, qui marche pour deux groupes, trois groupes ou une droite.</p>
+
+  <div class="carte-def" data-couleur="moyenne">
+    <h3>F et t, la même chose</h3>
+    <p>Quand le modèle augmenté n'ajoute qu'un paramètre, le F est le carré du t. Les deux tests donnent la même p-valeur.</p>
+    <p class="exemple">Écran au lit, t = 2,44 et F = 2,44² = 5,98, avec p = 0,019 dans les deux cas. Sommeil et note, t = 4,684 et F = 21,9.</p>
+  </div>
+
+  <p>Gardez la même PRE et changez seulement le nombre de personnes, et le F change. Avec plus de personnes, il reste plus de degrés de liberté, l'erreur par degré de liberté baisse et le F monte. Une même PRE peut donc être significative dans une grande étude et ne pas l'être dans une petite. La p-valeur dit si un gain dépasse le hasard, pas s'il est grand. C'est le sujet de « La taille de l'effet ».</p>
+
+  <div class="carte-def" data-couleur="mediane">
+    <h3>Les mêmes idées, avec d'autres mots</h3>
+    <ul>
+      <li>On écrit le résultat F(1, 38) = 5,98, p = 0,019, avec les deux nombres de degrés de liberté entre parenthèses. Dans jamovi en français, ils apparaissent dans les colonnes « ddl1 » et « ddl2 », ou sur la ligne du test de la régression.</li>
+      <li>Une erreur divisée par ses degrés de liberté s'appelle un <strong>carré moyen</strong> (<em>mean square</em>). Le F d'une table d'ANOVA est le carré moyen de l'effet divisé par le carré moyen de l'erreur. C'est le même calcul qu'ici, écrit avec les erreurs totales au lieu de la PRE.</li>
+      <li>Dans R, <code>anova(compact, augmente)</code> affiche pour chaque modèle ses degrés de liberté (<em>Res.Df</em>) et son erreur totale (<em>RSS</em>), puis le gain (<em>Sum of Sq</em>), le F et la p-valeur (<em>Pr(&gt;F)</em>).</li>
+      <li>La loi F porte l'initiale de Ronald Fisher. Judd, McClelland et Ryan notent F* le F calculé à partir de la PRE.</li>
+    </ul>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="Compact ou augmenté ?">
+      <p>Voici des résultats tirés de différentes études, chacune avec un seuil α de 5&nbsp;% fixé d’avance. Pour chacun, dites quel modèle on retient.</p>
+      <div data-widget="classer" data-config='{"id": "f-tri", "libelle": "Résultat", "categories": ["Le modèle compact", "Le modèle augmenté"], "consigne": "Quel modèle retient-on ?", "fin": {"parfait": "Parfait. Vous savez lire un F.", "bien": "Très bien. Relisez les explications des résultats ratés.", "revoir": "Relisez la carte « Le F », puis retentez votre chance."}}'>
+        <p class="item" data-cat="1" data-expl="p = 0,019 est sous 0,05. Le gain dépasse ce que le hasard donne, on retient le modèle augmenté.">Écran au lit et sommeil, F(1, 38) = 5,98, p = 0,019</p>
+        <p class="item" data-cat="1" data-expl="p = 0,005 est sous 0,05. Les trois groupes n’ont pas tous la même moyenne, on retient le modèle augmenté.">Musique et temps de réaction, F(2, 87) = 5,57, p = 0,005</p>
+        <p class="item" data-cat="0" data-expl="F est sous 1. Le gain est plus petit que ce que le hasard donne en moyenne, et p = 0,44.">Pointure et note, F(1, 28) = 0,60, p = 0,44</p>
+        <p class="item" data-cat="0" data-expl="F dépasse 1, mais p = 0,095 est au-dessus de 0,05. Le gain n’est pas assez rare pour écarter le hasard.">Méditation et stress, F(1, 18) = 3,1, p = 0,095</p>
+        <p class="item" data-cat="1" data-expl="p = 0,039 est sous 0,05. Le modèle augmenté a ajouté 3 paramètres, et leur gain dépasse quand même le hasard.">Quatre méthodes de lecture, F(3, 96) = 2,9, p = 0,039</p>
+        <p class="item" data-cat="0" data-expl="Un F sous 1 donne toujours une grande p-valeur, ici 0,45. On garde le modèle compact.">Trois horaires de cours et attention, F(2, 50) = 0,8</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Une entreprise embauche une nouvelle personne et regarde si les ventes montent. Un salarié de plus fait toujours un peu de chiffre, rien qu'en étant là. La vraie question est de savoir s'il en fait plus qu'un salarié moyen de l'équipe. Si le nouveau vendeur rapporte six fois ce que rapporte un vendeur habituel, l'embauche est un succès.</p>
+  <p>Le F fait la même comparaison. Il divise ce que rapporte chaque paramètre ajouté par ce que « rapporte » en moyenne un degré de liberté de l'erreur.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>F = [PRE / (PA − PC)] / [(1 − PRE) / (n − PA)]. C'est le gain par paramètre ajouté, divisé par l'erreur qui reste par degré de liberté.</li>
+    <li>Si le paramètre ajouté ne sert à rien, F tourne autour de 1.</li>
+    <li>La p-valeur est la part des F au moins aussi grands que le F observé dans la loi F, quand le hasard seul joue. Si p ≤ α, on retient le modèle augmenté.</li>
+    <li>Avec un seul paramètre ajouté, F = t², et les deux tests donnent la même p-valeur.</li>
+    <li>À PRE égale, plus il y a de personnes, plus F est grand et p petit. La p-valeur ne mesure pas la taille du gain.</li>
+  </ul>
+</section>

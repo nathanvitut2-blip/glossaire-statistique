@@ -8,6 +8,10 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.49 alpha · 18 décembre 2026
+
+- Nouvelle notion « Le F, un gain par paramètre » : le F comme gain par paramètre ajouté divisé par l'erreur qui reste par degré de liberté, la loi F et la p-valeur, F = t² quand un seul paramètre est ajouté, et l'effet du nombre de personnes à PRE égale. Activité qui construit le F de quatre études déjà rencontrées (écran au lit F(1, 38) = 5,98, p = 0,019 ; musique F(2, 87) = 5,57, p = 0,005 ; sommeil et note ; pointure et note), avec la courbe de la loi F et la possibilité de doubler ou de diviser par deux le nombre de personnes. Vocabulaire des sorties (ddl1, ddl2, carré moyen, sortie de R), tri « Compact ou augmenté ? » et quatre questions d'entraînement.
+
 ## 0.48 alpha · 18 décembre 2026
 
 - Nouvelle notion « Paramètres et degrés de liberté » : ce qu'un modèle emprunte aux données, degrés de liberté de l'erreur (n − PA) et du gain (PA − PC), lien avec les « ddl » des sorties de jamovi, et la raison de la division par n − 1 promise dans « Variance et écart-type ». Activité où l'on tire des échantillons de 2 à 30 étudiants sans aucun lien entre pointure et note, pour voir la PRE gonfler quand il reste peu de degrés de liberté (en moyenne 1 / (n − 1)). Tri « Combien de degrés de liberté ? » et quatre questions d'entraînement.

@@ -1,0 +1,60 @@
+<!-- Questions d'entraînement de la notion « Le F, un gain par paramètre » (test-f). Même format que les autres fichiers de quiz. -->
+<div class="question">
+  <p class="enonce">Une régression du stress sur le nombre d'heures de travail, chez 80 salariés, donne une PRE de 0,13 par rapport au modèle nul. Que vaut F ?</p>
+  <ol class="choix">
+    <li data-correct>Environ 11,7</li>
+    <li>Environ 0,15</li>
+    <li>Environ 10,4</li>
+    <li>Environ 1,3</li>
+  </ol>
+  <p class="explication">PA − PC = 1 et n − PA = 80 − 2 = 78. F = (0,13 / 1) / (0,87 / 78) = 0,13 / 0,0112 ≈ 11,7.</p>
+  <div class="rappel">
+    <p>F = [PRE / (PA − PC)] / [(1 − PRE) / (n − PA)].</p>
+    <p class="exemple">Écran au lit : (0,136 / 1) / (0,864 / 38) = 5,98.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une étude sur la motivation compare deux modèles et obtient F(1, 48) = 0,7. Que peut-on dire ?</p>
+  <ol class="choix">
+    <li data-correct>Le paramètre ajouté retire moins d'erreur que ce que le hasard donne en moyenne, on garde le modèle compact</li>
+    <li>Le modèle augmenté est meilleur, puisque F est positif</li>
+    <li>Le résultat est significatif, puisque F est sous 1</li>
+    <li>Le paramètre ajouté vaut exactement 0 dans la population</li>
+  </ol>
+  <p class="explication">Sans aucun effet, F tourne autour de 1. Un F sous 1 donne une grande p-valeur. On garde le modèle compact, sans prouver pour autant que le paramètre vaut 0.</p>
+  <div class="rappel">
+    <p>Si le paramètre ajouté ne sert à rien, F tourne autour de 1.</p>
+    <p class="exemple">Pointure et note : F(1, 28) = 0,60, p = 0,44.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Un t de Student sur deux groupes donne t(38) = 3. Que donnerait la régression avec le groupe codé 0 et 1 ?</p>
+  <ol class="choix">
+    <li data-correct>F(1, 38) = 9, avec la même p-valeur</li>
+    <li>F(1, 38) = 3, avec la même p-valeur</li>
+    <li>F(2, 38) = 9, avec une p-valeur plus petite</li>
+    <li>Un résultat différent, car la régression n'est pas un test</li>
+  </ol>
+  <p class="explication">Avec un seul paramètre ajouté, F = t² = 9, avec 1 et 38 degrés de liberté. Les deux tests donnent la même p-valeur.</p>
+  <div class="rappel">
+    <p>Quand PA − PC = 1, F = t².</p>
+    <p class="exemple">Écran au lit : t = 2,44 et F = 5,98, p = 0,019 dans les deux cas.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Deux études sur le lien entre sommeil et humeur trouvent la même PRE, 0,05. La première a 20 participants, la seconde 400. Laquelle a le plus grand F ?</p>
+  <ol class="choix">
+    <li data-correct>Celle à 400 participants</li>
+    <li>Celle à 20 participants</li>
+    <li>Les deux ont le même F, puisque la PRE est la même</li>
+    <li>On ne peut pas savoir sans la p-valeur</li>
+  </ol>
+  <p class="explication">Avec plus de personnes, il reste plus de degrés de liberté pour l'erreur, l'erreur par degré de liberté baisse et F monte. Ici, F ≈ 0,9 pour 20 participants et F ≈ 20,9 pour 400.</p>
+  <div class="rappel">
+    <p>À PRE égale, plus il y a de personnes, plus F est grand et p petit.</p>
+    <p class="exemple">La p-valeur dit si un gain dépasse le hasard, pas s'il est grand.</p>
+  </div>
+</div>

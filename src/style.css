@@ -4902,3 +4902,16 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.01em; }
 .w-ddl .ddl-col.actif { fill-opacity: 0.9; }
 .w-ddl .ddl-attendu { stroke: var(--c-mode); stroke-width: 2.5; stroke-dasharray: 5 3; }
 .w-ddl .w-svg .ddl-val { font-weight: 700; fill: var(--fg); }
+/* « test-f » (Le F, un gain par paramètre) : la fraction du F, puis la loi F et sa queue violette */
+.tf-calcul { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 0.7fr); align-items: center; gap: 10px; }
+.tf-calcul .tf-bloc h3 { font-size: 0.85rem; margin: 0; }
+.tf-calcul .tf-bloc p { margin: 0.35rem 0 0; font-variant-numeric: tabular-nums; line-height: 1.5; }
+.tf-calcul .tf-bloc[data-k="moyenne"] strong { color: var(--c-moyenne); }
+.tf-calcul .tf-bloc[data-k="mediane"] strong { color: var(--c-mediane); }
+.tf-calcul .tf-f strong { color: var(--c-mode); font: 700 1.6rem var(--font-display); }
+.tf-div { font: 700 1.6rem var(--font-display); color: var(--muted); text-align: center; }
+@media (max-width: 640px) { .tf-calcul { grid-template-columns: 1fr; } .tf-div { line-height: 1; } }
+.w-tf .tf-courbe { fill: none; stroke: var(--fg); stroke-opacity: 0.7; stroke-width: 2; }
+.w-tf .tf-queue { fill: var(--c-mode); fill-opacity: 0.35; }
+.w-tf .tf-bord { fill: none; stroke: var(--c-mode); stroke-width: 4; stroke-linecap: round; }
+.w-tf .w-svg .tf-p { text-anchor: start; fill: var(--c-mode); font-weight: 750; paint-order: stroke; stroke: var(--glass-strong); stroke-width: 4px; stroke-linejoin: round; }
