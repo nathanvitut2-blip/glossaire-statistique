@@ -8,6 +8,10 @@
 
 Le deuxième chiffre avance à chaque jalon livré (0.1, 0.2, 0.3…). Un troisième chiffre sert aux petites corrections (0.2.1). Après 0.9 vient 0.10 : on compte les versions, ce ne sont pas des nombres à virgule. Le numéro est affiché en bas de chaque page, et chaque version livrée est copiée dans `versions/`.
 
+## 0.47 alpha · 18 décembre 2026
+
+- Nouvelle notion « Combien d'erreur en moins ? », dans « Comparer des modèles » : la réduction proportionnelle de l'erreur (PRE), égale au R² quand le modèle compact est le modèle nul, reliée au ΔR², à l'η² partiel et à la sortie de R. Activité où l'on estime à l'œil la PRE de trois études (sommeil et note 44 %, écran au lit 14 %, pointure et note 2 %) avant de vérifier. Tri « PRE juste ou fausse ? » et quatre questions d'entraînement.
+
 ## 0.46 alpha · 16 décembre 2026
 
 - Nouvelle notion « Lire une p-valeur » : la lecture graduée de Fisher (compatibilité des données avec H₀), la règle de décision de Neyman et Pearson (α et puissance fixés d'avance, taux d'erreur garanti à long terme), le mélange des articles (« hybride imparfait » selon Lakens, 2021) et les six principes de l'ASA (Wasserstein et Lazar, 2016). Activité où cinq équipes obtiennent cinq p-valeurs, lues des deux façons, avec un seuil α à fixer avant et une mise en garde si on le change après coup. Tri « Fisher ou Neyman et Pearson ? » et quatre questions d'entraînement.

@@ -966,5 +966,35 @@
     "notion": "lire-p-valeur",
     "def": "La lecture de Fisher : plus la p-valeur est petite, moins les données s'accordent avec l'hypothèse nulle.",
     "en": "compatibility with the null hypothesis"
+  },
+  {
+    "terme": "PRE",
+    "formes": [
+      "PRE",
+      "réduction proportionnelle de l'erreur"
+    ],
+    "notion": "pre",
+    "def": "La part de l'erreur du modèle compact que le modèle augmenté fait disparaître, de 0 à 1.",
+    "en": "proportional reduction in error (PRE)"
+  },
+  {
+    "terme": "ΔR²",
+    "formes": [
+      "ΔR²",
+      "variation du R²"
+    ],
+    "notion": "pre",
+    "def": "L'augmentation du R² quand on ajoute une ou plusieurs variables à un modèle.",
+    "en": "R² change (ΔR²)"
+  },
+  {
+    "terme": "η² partiel",
+    "formes": [
+      "η² partiel",
+      "êta carré partiel"
+    ],
+    "notion": "pre",
+    "def": "En ANOVA, la PRE d'un facteur. La part de l'erreur que ce facteur fait disparaître, les autres restant dans le modèle.",
+    "en": "partial eta squared"
   }
 ]

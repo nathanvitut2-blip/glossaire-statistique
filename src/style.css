@@ -4891,3 +4891,8 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.01em; }
 .w-lp .lp-carte[data-k="mediane"] { border-left: 4px solid var(--c-mediane); }
 .w-lp .lp-carte[data-k="mode"] { border-left: 4px solid var(--c-mode); }
 .w-lp .lp-carte p { margin: 0.4rem 0 0; line-height: 1.5; }
+/* « pre » (Combien d'erreur en moins ?) : compact en tirets sarcelle, barre de l'erreur du compact, part qui reste en violet */
+.w-pre .pre-compact { stroke: var(--c-mediane); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.w-pre .pre-tout { fill: var(--c-mediane); fill-opacity: 0.22; stroke: var(--c-mediane); stroke-opacity: 0.6; }
+.w-pre .pre-reste { fill: var(--c-mode); fill-opacity: 0.45; }
+.w-pre [data-verifier]:disabled { opacity: 0.5; cursor: default; }

@@ -1,0 +1,82 @@
+<!--
+  Notion « Combien d'erreur en moins ? » (rubrique « Comparer des modèles », après « Écrire les deux modèles »)
+  Choix de fond :
+    - PRE = (erreur du compact − erreur de l'augmenté) / erreur du compact, le « proportional reduction in error »
+      de Judd, McClelland et Ryan (SSE(C), SSE(A)). Reliée au vocabulaire actuel (demande de l'auteur) : R² quand le
+      compact est le modèle nul, ΔR² quand on ajoute une variable à un modèle qui en a déjà, η² partiel en ANOVA,
+      anova(compact, augmente) dans R. Libellés de jamovi en français à vérifier avant d'en citer ;
+    - chiffres : sommeil et note 339,4 → 190,3, PRE 0,439 ; écran au lit 59,6 → 51,5, PRE 0,136 (R² ,136 de jamovi,
+      « Les mêmes chiffres partout ») ; pointure et note (pointures tirées sans lien, graine 26) PRE 0,021 ;
+    - la PRE n'est jamais négative entre modèles emboîtés, et presque jamais 0 : il faut le F pour savoir si elle
+      dépasse ce que le hasard donne. On l'annonce sans l'expliquer ;
+    - « pre » (src/widgets/pre.js) : estimer la PRE à l'œil sur une barre, puis vérifier. « PRE juste ou fausse ? »
+      est un « classer ».
+  Les questions d'entraînement sont dans contenu/quiz/pre.html.
+-->
+
+<section data-titre="L'essentiel">
+  <p>Dans « Écrire les deux modèles », chaque question de recherche devenait un modèle compact et un modèle augmenté. Le modèle augmenté a quelque chose en plus, une variable ou un groupe. Il se trompe donc moins. Reste à savoir <strong>de combien</strong>.</p>
+  <p>On compare leurs erreurs totales, les sommes des erreurs au carré vues dans « Mesurer l'erreur ». Pour les 30 étudiants de « Une droite qui prédit », le modèle compact prédit la même note pour tous, 9,7, et son erreur totale vaut 339,4. Le modèle augmenté tient compte des heures de sommeil, et son erreur totale tombe à 190,3. Il a fait disparaître 339,4 − 190,3 = 149,1 points d'erreur.</p>
+
+  <div class="carte-def" data-couleur="moyenne">
+    <h3>La réduction proportionnelle de l'erreur (PRE)</h3>
+    <p>La <strong>PRE</strong> est la part de l'erreur du modèle compact que le modèle augmenté fait disparaître.</p>
+    <p class="exemple">PRE = (erreur du compact − erreur de l'augmenté) / erreur du compact</p>
+    <p>Elle va de 0, aucun gain, à 1, plus aucune erreur. Pour le sommeil, PRE = 149,1 / 339,4 = 0,44. Tenir compte des heures de sommeil retire 44&nbsp;% de l'erreur.</p>
+  </div>
+
+  <p>Diviser par l'erreur du compact permet de comparer des études qui n'ont pas la même unité. Une erreur en points de note et une erreur en heures de sommeil ne se comparent pas, mais deux pourcentages, si. À vous d'estimer la PRE de trois études, d'abord à l'œil, puis en vérifiant.</p>
+  <div data-widget="pre" data-config='{"id": "pre-trois"}'></div>
+
+  <p>Quand le modèle compact est le modèle nul, la moyenne pour tous, la PRE est exactement le <strong>R²</strong> que donnent les logiciels. Pour l'écran au lit, PRE = (59,6 − 51,5) / 59,6 = 0,136, le R² de ,136 de la régression dans jamovi, vu dans « Les mêmes chiffres partout ». Le R² se lit donc comme la part de l'erreur du modèle nul que le modèle fait disparaître.</p>
+
+  <div class="carte-def" data-couleur="mode">
+    <h3>Une PRE n'est jamais nulle</h3>
+    <p>Entre deux modèles emboîtés, la PRE ne peut pas être négative. Le modèle augmenté peut toujours reprendre les prédictions du compact, en mettant à 0 le paramètre en plus. Il fait donc au moins aussi bien. Elle n'est presque jamais exactement 0 non plus, parce que la droite s'ajuste aux petites irrégularités de l'échantillon.</p>
+    <p class="exemple">La pointure n'a aucun lien avec la note, et pourtant sa droite retire 2&nbsp;% de l'erreur, par le seul hasard.</p>
+  </div>
+
+  <p>Une PRE de 44&nbsp;% ou de 14&nbsp;% est-elle alors assez grande pour croire à un lien dans la population&nbsp;? Cela dépend du nombre de personnes et du nombre de paramètres que le modèle augmenté a ajoutés. C'est l'objet de « Paramètres et degrés de liberté », puis de « Le F, un gain par paramètre ».</p>
+
+  <div class="carte-def" data-couleur="mediane">
+    <h3>Les mêmes idées, avec d'autres mots</h3>
+    <ul>
+      <li>PRE vient de l'anglais <em>proportional reduction in error</em>, le terme de Judd, McClelland et Ryan. Ils notent SSE(C) et SSE(A) les erreurs totales du compact et de l'augmenté (<em>sum of squared errors</em>).</li>
+      <li>Quand le compact est le modèle nul, la PRE est le <strong>R²</strong>, ou coefficient de détermination.</li>
+      <li>Quand le compact contient déjà des variables et que l'augmenté en ajoute une, la PRE n'est plus le R² du modèle. Dans les logiciels, elle se calcule à partir du <strong>ΔR²</strong>, l'augmentation du R², avec PRE = ΔR² / (1 − R² du compact). Dans jamovi, on l'obtient en entrant les variables par blocs dans la régression.</li>
+      <li>Dans une ANOVA, la PRE d'un facteur est son <strong>η² partiel</strong> (êta carré partiel).</li>
+      <li>Dans R, <code>anova(compact, augmente)</code> affiche les erreurs totales des deux modèles dans la colonne <em>RSS</em> (<em>residual sum of squares</em>).</li>
+    </ul>
+  </div>
+</section>
+
+<section data-titre="À vous de manipuler">
+  <div class="galerie" data-libelle="activité">
+    <div class="variante" data-titre="PRE juste ou fausse ?">
+      <p>Une équipe prédit le score de stress de 50 salariés. Le modèle compact prédit la moyenne pour tous. Le modèle augmenté tient compte du nombre d’heures de travail par semaine, et la PRE vaut 0,30. Pour chaque phrase, dites si elle est juste ou fausse.</p>
+      <div data-widget="classer" data-config='{"id": "pre-tri", "libelle": "Phrase", "categories": ["Juste", "Fausse"], "consigne": "Cette phrase est-elle juste ?", "fin": {"parfait": "Parfait. Vous savez lire une PRE.", "bien": "Très bien. Relisez les explications des phrases ratées.", "revoir": "Relisez la carte « La réduction proportionnelle de l’erreur », puis retentez votre chance."}}'>
+        <p class="item" data-cat="0" data-expl="La PRE est la part de l’erreur du compact que l’augmenté fait disparaître. Ici, 30 % de l’erreur disparaît.">Tenir compte des heures de travail retire 30&nbsp;% de l’erreur du modèle compact.</p>
+        <p class="item" data-cat="0" data-expl="Le modèle compact est le modèle nul. La PRE est alors exactement le R² de la régression.">Le R² de la régression du stress sur les heures de travail vaut 0,30.</p>
+        <p class="item" data-cat="1" data-expl="Le modèle augmenté garde 70 % de l’erreur du compact. Il ne se trompe pas dans 30 % des cas seulement, il se trompe moins en tout.">Le modèle augmenté ne se trompe que pour 30&nbsp;% des salariés.</p>
+        <p class="item" data-cat="1" data-expl="La PRE décrit l’échantillon. Pour savoir si elle dépasse ce que le hasard donnerait, il faut tenir compte du nombre de salariés et des paramètres ajoutés, avec le F.">Avec une PRE de 0,30, le lien existe forcément chez tous les salariés.</p>
+        <p class="item" data-cat="1" data-expl="Entre deux modèles emboîtés, la PRE ne peut pas être négative. L’augmenté peut toujours reprendre les prédictions du compact.">Avec une autre variable, la PRE aurait pu valoir −0,10.</p>
+        <p class="item" data-cat="0" data-expl="Sans aucun lien, la droite s’ajuste quand même un peu aux données, donc la PRE dépasse presque toujours 0.">Même si les heures de travail n’avaient aucun lien avec le stress, la PRE serait sans doute un peu au-dessus de 0.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titre="Dans la vie de tous les jours">
+  <p>Une application estime votre temps de trajet. Sans rien savoir, elle annonce le temps moyen, et se trompe souvent de dix minutes. Si elle tient compte de la circulation, ses erreurs fondent. On peut dire de combien, en pourcentage. C'est la PRE de l'information « circulation ».</p>
+  <p>Ajoutez la météo, et l'erreur baisse encore un peu. Mais une application qui tiendrait compte de la couleur de votre voiture gagnerait aussi quelques poussières, par pur hasard. D'où la question suivante, savoir quand un gain vaut la peine.</p>
+</section>
+
+<section data-titre="À retenir">
+  <ul class="a-retenir">
+    <li>La <strong>PRE</strong> est la part de l'erreur du modèle compact que le modèle augmenté fait disparaître. PRE = (erreur du compact − erreur de l'augmenté) / erreur du compact.</li>
+    <li>Elle va de 0 à 1 et n'a pas d'unité, ce qui permet de comparer des études différentes.</li>
+    <li>Quand le compact est le modèle nul, la PRE est le <strong>R²</strong> des logiciels. En ANOVA, c'est l'η² partiel.</li>
+    <li>Entre modèles emboîtés, la PRE n'est jamais négative, et presque jamais 0, même sans aucun lien dans la population.</li>
+    <li>Pour savoir si une PRE dépasse ce que le hasard donne, il faut tenir compte du nombre de personnes et de paramètres.</li>
+  </ul>
+</section>

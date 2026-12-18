@@ -25,7 +25,7 @@
     ],
     "formulaire": ""
   },
-  "version": "0.46 alpha",
+  "version": "0.47 alpha",
   "entrainement": {
     "titre": "Testez vos connaissances",
     "court": "S'entraîner",
@@ -818,6 +818,16 @@
             "R²",
             "ΔR²",
             "êta carré partiel"
+          ],
+          "avant": [
+            {
+              "id": "ecrire-modeles",
+              "texte": "Une question de recherche s'écrit comme un modèle compact et un modèle augmenté, le compact fixant un paramètre de l'augmenté."
+            },
+            {
+              "id": "regression-erreur",
+              "texte": "L'erreur totale d'un modèle est la somme des erreurs au carré."
+            }
           ]
         },
         {

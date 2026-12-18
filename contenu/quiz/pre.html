@@ -1,0 +1,60 @@
+<!-- Questions d'entraînement de la notion « Combien d'erreur en moins ? » (pre). Même format que les autres fichiers de quiz. -->
+<div class="question">
+  <p class="enonce">Pour prédire le temps de réaction de 40 participants, le modèle compact a une erreur totale de 200 et le modèle augmenté, qui tient compte de l'âge, une erreur totale de 150. Que vaut la PRE ?</p>
+  <ol class="choix">
+    <li data-correct>0,25</li>
+    <li>0,75</li>
+    <li>50</li>
+    <li>0,33</li>
+  </ol>
+  <p class="explication">PRE = (200 − 150) / 200 = 50 / 200 = 0,25. Tenir compte de l'âge retire un quart de l'erreur du modèle compact.</p>
+  <div class="rappel">
+    <p>PRE = (erreur du compact − erreur de l'augmenté) / erreur du compact.</p>
+    <p class="exemple">Pour le sommeil et la note, (339,4 − 190,3) / 339,4 = 0,44.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Une régression de l'anxiété sur le nombre d'heures d'écran donne R² = 0,18. Le modèle compact est le modèle nul. Que vaut la PRE ?</p>
+  <ol class="choix">
+    <li data-correct>0,18</li>
+    <li>0,82</li>
+    <li>0,42, la racine de 0,18</li>
+    <li>On ne peut pas la connaître sans les erreurs totales</li>
+  </ol>
+  <p class="explication">Quand le modèle compact est le modèle nul, la PRE est exactement le R². Tenir compte des heures d'écran retire 18 % de l'erreur.</p>
+  <div class="rappel">
+    <p>Compact = modèle nul, donc PRE = R².</p>
+    <p class="exemple">Pour l'écran au lit et le sommeil, PRE = 0,136, le R² de ,136 que donne jamovi.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Un étudiant ajoute à son modèle une variable sans aucun lien avec la VD, le mois de naissance des participants. Que va-t-il probablement observer ?</p>
+  <ol class="choix">
+    <li data-correct>Une PRE petite mais un peu au-dessus de 0</li>
+    <li>Une PRE exactement égale à 0</li>
+    <li>Une PRE négative</li>
+    <li>Une PRE de 1</li>
+  </ol>
+  <p class="explication">Le modèle augmenté s'ajuste un peu aux irrégularités de l'échantillon, même sans lien dans la population. La PRE est donc presque toujours un peu au-dessus de 0, et jamais négative entre modèles emboîtés.</p>
+  <div class="rappel">
+    <p>Entre modèles emboîtés, la PRE n'est jamais négative, et presque jamais exactement 0.</p>
+    <p class="exemple">La pointure n'a aucun lien avec la note, et sa droite retire pourtant 2 % de l'erreur.</p>
+  </div>
+</div>
+
+<div class="question">
+  <p class="enonce">Dans une ANOVA sur l'effet de trois méthodes d'apprentissage, le logiciel donne un η² partiel de 0,12 pour la méthode. Comment le lire ?</p>
+  <ol class="choix">
+    <li data-correct>Tenir compte de la méthode retire 12 % de l'erreur du modèle sans la méthode</li>
+    <li>12 % des participants ont profité de la méthode</li>
+    <li>La méthode a 12 % de chances d'avoir un effet</li>
+    <li>Le résultat est significatif au seuil de 12 %</li>
+  </ol>
+  <p class="explication">L'η² partiel d'un facteur est sa PRE. Il compare le modèle avec ce facteur au même modèle sans lui.</p>
+  <div class="rappel">
+    <p>En ANOVA, la PRE d'un facteur s'appelle η² partiel.</p>
+    <p class="exemple">Avec deux groupes codés 0 et 1, la PRE de l'écran au lit vaut 0,136.</p>
+  </div>
+</div>
